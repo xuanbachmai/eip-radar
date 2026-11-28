@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-11-28T07:58:12.651Z",
+  "generatedAt": "2026-11-28T20:15:10.509Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "1626e1f5e34407b955b546080d19732ad1f46d9a",
-    "treeSha": "059c30b445b49cd8244e9828c842a0e26d4b7b6f",
-    "committedAt": "2026-11-28T07:25:03Z"
+    "commitSha": "05c342fe9105140a92d231186402b38e61d7cdd6",
+    "treeSha": "61592af6e2ada5e9b5d8837de3f5ff06b253d7f0",
+    "committedAt": "2026-11-28T18:04:44Z"
   },
   "eips": [
     {
@@ -8699,7 +8699,7 @@
       "abstract": "This EIP introduces Block-Level Access Lists (BALs) that record all accounts and storage locations accessed during block execution, along with their post-execution values. BALs enable parallel disk reads, parallel transaction validation, parallel state root computation and executionless state updates.",
       "track": "verge",
       "trackSource": "override",
-      "blob": "3c4d4ad300e4946303db45710bba02cfb836f9eb"
+      "blob": "de85f49b81d41643db7b031c62c5a98d8c6b9c3b"
     },
     {
       "eip": 7932,
@@ -9467,7 +9467,7 @@
       "abstract": "Currently, SWAP* and DUP* instructions are limited to a stack depth of 16. Introduce three new instructions, SWAPN, DUPN and EXCHANGE which lift this limitation and allow accessing the stack at higher depths.",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "1698ab06ca6bfc66fd99f25594083b5709ba0fb6"
+      "blob": "69c0687f70154fdb2349eb815bc8b15b82ae294b"
     },
     {
       "eip": 8025,
@@ -11217,7 +11217,7 @@
       "abstract": "Replaces the single sender nonce of an EIP-8141 frame transaction with (nonce_keys, nonce_seq): a bounded set of nonce keys sharing one sequence number. nonce_keys == [] selects the legacy account nonce; each key selects an independent protocol-managed nonce sequence stored in a NONCE_MANAGER system contract. Transactions whose key sets do not overlap are replay-independent. This helps privacy…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "10bd1d84c9534c9db65f9ccbffcf8d5902b9c1ae"
+      "blob": "36174657719efcb0ea777a52a287f90dd3388c85"
     },
     {
       "eip": 8253,
@@ -12605,6 +12605,9 @@
         {
           "name": "Javad Rajabzadeh",
           "handle": "ja7ad"
+        },
+        {
+          "name": "Mohamad Hasan Bahari"
         }
       ],
       "status": "Draft",
@@ -12621,7 +12624,7 @@
       "abstract": "This EIP introduces a new opcode, RESERVOIR (0x4d), that pushes the state gas available to the executing frame which is not included in the value returned by GAS. For transactions that use the reservoir model of EIP-8037 this is the frame's state_gas_reservoir. Inside an EIP-8141 frame transaction it is the frame's state_gas_left. Together with GAS, the opcode lets contracts read their full…",
       "track": "splurge",
       "trackSource": "rule",
-      "blob": "78bd1c47ed09a2f97d5a4f3c29442ff1f583a5a1"
+      "blob": "4184bf32fee2ca9a26a8574a1437d5c42f527003"
     },
     {
       "eip": 8456,
@@ -20561,7 +20564,7 @@
     },
     {
       "eip": 7928,
-      "blob": "3c4d4ad300e4946303db45710bba02cfb836f9eb",
+      "blob": "de85f49b81d41643db7b031c62c5a98d8c6b9c3b",
       "title": "Block-Level Access Lists",
       "status": "Last Call",
       "type": "Standards Track",
@@ -20828,7 +20831,7 @@
     },
     {
       "eip": 8024,
-      "blob": "1698ab06ca6bfc66fd99f25594083b5709ba0fb6",
+      "blob": "69c0687f70154fdb2349eb815bc8b15b82ae294b",
       "title": "Backward Compatible SWAPN, DUPN, EXCHANGE",
       "status": "Last Call",
       "type": "Standards Track",
@@ -21389,7 +21392,7 @@
     },
     {
       "eip": 8250,
-      "blob": "10bd1d84c9534c9db65f9ccbffcf8d5902b9c1ae",
+      "blob": "36174657719efcb0ea777a52a287f90dd3388c85",
       "title": "Keyed Nonces for Frame Transactions",
       "status": "Draft",
       "type": "Standards Track",
@@ -21667,7 +21670,7 @@
     },
     {
       "eip": 8369,
-      "blob": "f76c4c162c40865ab48b7c8f7007953d72177841",
+      "blob": "1536045a10f4bb2db5f3b90ac236fad615250af8",
       "title": "VOPS Profiles for FOCIL Eligibility",
       "status": "Draft",
       "type": "Informational"
@@ -21818,7 +21821,7 @@
     },
     {
       "eip": 8455,
-      "blob": "78bd1c47ed09a2f97d5a4f3c29442ff1f583a5a1",
+      "blob": "4184bf32fee2ca9a26a8574a1437d5c42f527003",
       "title": "RESERVOIR Opcode",
       "status": "Draft",
       "type": "Standards Track",
