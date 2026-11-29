@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-11-28T20:15:10.509Z",
+  "generatedAt": "2026-11-29T07:38:28.971Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "05c342fe9105140a92d231186402b38e61d7cdd6",
-    "treeSha": "61592af6e2ada5e9b5d8837de3f5ff06b253d7f0",
-    "committedAt": "2026-11-28T18:04:44Z"
+    "commitSha": "228d5ae3cc4defbca331e71e8223aa8a1570ab07",
+    "treeSha": "b6ea3f4f9859de76b5622c5c5d8c586b1e8e2478",
+    "committedAt": "2026-11-29T07:01:21Z"
   },
   "eips": [
     {
@@ -21400,7 +21400,7 @@
     },
     {
       "eip": 8252,
-      "blob": "db35f703501c6ca40dd04dc366ed0c719de47149",
+      "blob": "0923c6f7f4a1a5fa2be29f478a6619ec60e7e404",
       "title": "Execution-Layer Reorg State Retention Window",
       "status": "Draft",
       "type": "Informational"
