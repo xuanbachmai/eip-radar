@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-11-29T07:38:28.971Z",
+  "generatedAt": "2026-11-30T08:37:23.298Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "228d5ae3cc4defbca331e71e8223aa8a1570ab07",
-    "treeSha": "b6ea3f4f9859de76b5622c5c5d8c586b1e8e2478",
-    "committedAt": "2026-11-29T07:01:21Z"
+    "commitSha": "4921e3152206def7607c068505c659970702042b",
+    "treeSha": "a63746addbc2bd67b3a0d87c35d9d66a10575f74",
+    "committedAt": "2026-11-30T08:12:09Z"
   },
   "eips": [
     {
@@ -8699,7 +8699,7 @@
       "abstract": "This EIP introduces Block-Level Access Lists (BALs) that record all accounts and storage locations accessed during block execution, along with their post-execution values. BALs enable parallel disk reads, parallel transaction validation, parallel state root computation and executionless state updates.",
       "track": "verge",
       "trackSource": "override",
-      "blob": "de85f49b81d41643db7b031c62c5a98d8c6b9c3b"
+      "blob": "774cdaa1827a964116e9f0dd7116a5b41f073e7e"
     },
     {
       "eip": 7932,
@@ -12405,7 +12405,7 @@
       "abstract": "Before the freeze, owners can migrate to quantum-resistant wallet code at the same address through EIP-8298. The freeze rejects transactions carrying protocol-validated secp256k1 signatures and removes the ecRecover precompile. An owner who missed migration can install successor code at the same address with a hash-based zero-knowledge proof of the wallet seed.",
       "track": "verge",
       "trackSource": "rule",
-      "blob": "e801244b809c7ac351b9794f41c60a1a3f6f74f5"
+      "blob": "af4fc27c6d93894cdbb632587edb1ce7cf392ca1"
     },
     {
       "eip": 8430,
@@ -20564,7 +20564,7 @@
     },
     {
       "eip": 7928,
-      "blob": "de85f49b81d41643db7b031c62c5a98d8c6b9c3b",
+      "blob": "774cdaa1827a964116e9f0dd7116a5b41f073e7e",
       "title": "Block-Level Access Lists",
       "status": "Last Call",
       "type": "Standards Track",
@@ -21749,7 +21749,7 @@
     },
     {
       "eip": 8425,
-      "blob": "e801244b809c7ac351b9794f41c60a1a3f6f74f5",
+      "blob": "af4fc27c6d93894cdbb632587edb1ce7cf392ca1",
       "title": "Quantum Freeze and Account Recovery",
       "status": "Draft",
       "type": "Standards Track",
