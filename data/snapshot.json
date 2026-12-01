@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-11-30T08:37:23.298Z",
+  "generatedAt": "2026-12-01T02:27:03.522Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "4921e3152206def7607c068505c659970702042b",
-    "treeSha": "a63746addbc2bd67b3a0d87c35d9d66a10575f74",
-    "committedAt": "2026-11-30T08:12:09Z"
+    "commitSha": "c902be284ac977106419e68c0816b9bbf7663909",
+    "treeSha": "a62415a43e0eb87c6eb053dd3686ce81ffe62fa8",
+    "committedAt": "2026-11-30T21:47:30Z"
   },
   "eips": [
     {
@@ -5804,18 +5804,19 @@
           "handle": "wemeetagain"
         }
       ],
-      "status": "Review",
+      "status": "Last Call",
       "type": "Standards Track",
       "category": "Core",
       "created": "2023-08-18",
       "requires": [
         7916
       ],
+      "lastCallDeadline": "2026-12-31",
       "discussionsTo": "https://ethereum-magicians.org/t/eip-7495-ssz-progressivecontainer/15476",
       "abstract": "This EIP introduces a new Simple Serialize (SSZ) type to represent containers with forward-compatible Merkleization: A given field is always assigned the same stable generalized index (gindex) even when different container versions append new fields or drop existing fields.",
       "track": "verge",
       "trackSource": "override",
-      "blob": "10f7fcdc7ae5bcdcabc2226f87099a8bc4d72fa2"
+      "blob": "607f199b91489a289502b748bb859b22cc669262"
     },
     {
       "eip": 7503,
@@ -6708,7 +6709,7 @@
           "handle": "wemeetagain"
         }
       ],
-      "status": "Review",
+      "status": "Last Call",
       "type": "Standards Track",
       "category": "Core",
       "created": "2024-04-15",
@@ -6717,11 +6718,12 @@
         7607,
         7916
       ],
+      "lastCallDeadline": "2026-12-31",
       "discussionsTo": "https://ethereum-magicians.org/t/eip-7688-forward-compatible-consensus-data-structures/19673",
       "abstract": "This EIP defines the changes needed to adopt ProgressiveContainer from EIP-7495 and ProgressiveList from EIP-7916 in consensus data structures. Only merkleization changes; serialization of affected types is unchanged.",
       "track": "verge",
       "trackSource": "override",
-      "blob": "bdb1119c814c032e65580118d64e12039eafe63b"
+      "blob": "f2bd022768aceab036dac0291f8d4ace323aa147"
     },
     {
       "eip": 7691,
@@ -8508,16 +8510,17 @@
           "handle": "etan-status"
         }
       ],
-      "status": "Review",
+      "status": "Last Call",
       "type": "Standards Track",
       "category": "Core",
       "created": "2025-03-24",
       "requires": [],
+      "lastCallDeadline": "2026-12-31",
       "discussionsTo": "https://ethereum-magicians.org/t/eip-7916-ssz-progressivebytelist/23254",
       "abstract": "This EIP introduces a new Merkle tree shape for Simple Serialize (SSZ) types that results in fewer hashes when only a small number of leaves is used. The new tree shape grows progressively with increased leaf count and no longer has a bounded capacity. It also offers forward compatibility: a given chunk index is always assigned the same stable generalized index (gindex) regardless of leaf count…",
       "track": "verge",
       "trackSource": "override",
-      "blob": "8c6869b3b516f895a3b1bfde7196d5ae4096a49e"
+      "blob": "9968de4a0057d616c32f2ebecc94bd9578d3a50c"
     },
     {
       "eip": 7917,
@@ -11782,7 +11785,7 @@
       "abstract": "This EIP introduces SETCODEFROM, an EVM instruction that sets the current account's code hash to the code hash of a source account with existing deployed code. The new code is visible to later code execution.",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "94f01555581bef0588f71aa8520b6c289c468890"
+      "blob": "186daa28f93bc30a45e2c9c5321a48eae837c663"
     },
     {
       "eip": 8304,
@@ -12107,7 +12110,7 @@
       "abstract": "This EIP introduces a new EVM opcode, TCREATE, where T stands for transient, providing an official, gas-efficient, and state-aware mechanism for deploying temporary contracts.",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "c2417fd47cd749c0c523627fc035d06cb19b36ec"
+      "blob": "d524a188a3c8c4b36c37a11a58952af95645e8c1"
     },
     {
       "eip": 8363,
@@ -12800,6 +12803,43 @@
       "track": "merge",
       "trackSource": "rule",
       "blob": "0f936215ba14d6107d473fe685b7e545d1df9711"
+    },
+    {
+      "eip": 8526,
+      "title": "SSZ Keccak Merkleization",
+      "description": "Keccak-256 based Merkleization for SSZ types",
+      "authors": [
+        {
+          "name": "Etan Kissling",
+          "handle": "etan-status"
+        },
+        {
+          "name": "Ben Adams",
+          "handle": "benaadams"
+        },
+        {
+          "name": "Tamaghna Choudhuri",
+          "handle": "RazorClient"
+        },
+        {
+          "name": "Kevaundray Wedderburn",
+          "handle": "kevaundray"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-11-30",
+      "requires": [
+        7495,
+        7916,
+        8016
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-8526-ssz-keccak-merkleization/30554",
+      "abstract": "This EIP introduces a hash keyword for composite Simple Serialize (SSZ) types that names the hash function of their Merkleization, and defines Keccak-256 as an alternative to SHA-256. The Merkle tree shape and the generalized indices of a type do not depend on its hash function.",
+      "track": "verge",
+      "trackSource": "rule",
+      "blob": "4b890940d8f3dd3be52bfd1564ccac5369a51f51"
     }
   ],
   "upgrades": [
@@ -13592,7 +13632,7 @@
       "name": "Glamsterdam",
       "kind": "meta",
       "metaEip": 7773,
-      "metaStatus": "Review",
+      "metaStatus": "Last Call",
       "mascot": "Polar bear 🐻‍❄️",
       "activations": [
         {
@@ -19489,9 +19529,9 @@
     },
     {
       "eip": 7495,
-      "blob": "10f7fcdc7ae5bcdcabc2226f87099a8bc4d72fa2",
+      "blob": "607f199b91489a289502b748bb859b22cc669262",
       "title": "SSZ ProgressiveContainer",
-      "status": "Review",
+      "status": "Last Call",
       "type": "Standards Track",
       "category": "Core"
     },
@@ -19890,9 +19930,9 @@
     },
     {
       "eip": 7688,
-      "blob": "bdb1119c814c032e65580118d64e12039eafe63b",
+      "blob": "f2bd022768aceab036dac0291f8d4ace323aa147",
       "title": "Forward Compatible Consensus Data Structures",
-      "status": "Review",
+      "status": "Last Call",
       "type": "Standards Track",
       "category": "Core"
     },
@@ -20095,9 +20135,9 @@
     },
     {
       "eip": 7773,
-      "blob": "a78ab57b16c8bcccec0175667f75115a8dc18971",
+      "blob": "b855be6de54138e2a8fb0354101b222fc4683ebc",
       "title": "Hardfork Meta - Glamsterdam",
-      "status": "Review",
+      "status": "Last Call",
       "type": "Meta"
     },
     {
@@ -20502,9 +20542,9 @@
     },
     {
       "eip": 7916,
-      "blob": "8c6869b3b516f895a3b1bfde7196d5ae4096a49e",
+      "blob": "9968de4a0057d616c32f2ebecc94bd9578d3a50c",
       "title": "SSZ ProgressiveList",
-      "status": "Review",
+      "status": "Last Call",
       "type": "Standards Track",
       "category": "Core"
     },
@@ -21526,7 +21566,7 @@
     },
     {
       "eip": 8298,
-      "blob": "94f01555581bef0588f71aa8520b6c289c468890",
+      "blob": "186daa28f93bc30a45e2c9c5321a48eae837c663",
       "title": "SETCODEFROM Code Reuse Instruction",
       "status": "Draft",
       "type": "Standards Track",
@@ -21622,7 +21662,7 @@
     },
     {
       "eip": 8360,
-      "blob": "c2417fd47cd749c0c523627fc035d06cb19b36ec",
+      "blob": "d524a188a3c8c4b36c37a11a58952af95645e8c1",
       "title": "TCREATE Opcode",
       "status": "Draft",
       "type": "Standards Track",
@@ -21897,6 +21937,14 @@
       "status": "Draft",
       "type": "Standards Track",
       "category": "Networking"
+    },
+    {
+      "eip": 8526,
+      "blob": "4b890940d8f3dd3be52bfd1564ccac5369a51f51",
+      "title": "SSZ Keccak Merkleization",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
     }
   ]
 }

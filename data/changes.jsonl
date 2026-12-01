@@ -251,3 +251,7 @@
 {"at":"2026-11-27T08:44:35.499Z","commit":"68db81b0a75edb0e16d8f181241f994875eba52d","type":"new_eip","eip":8442,"title":"64-bit Opcodes for the EVM","track":"splurge","status":"Draft"}
 {"at":"2026-11-27T08:44:35.499Z","commit":"68db81b0a75edb0e16d8f181241f994875eba52d","type":"new_eip","eip":8476,"title":"Permanent EOA Delegation Opt-Out","track":"splurge","status":"Draft"}
 {"at":"2026-11-27T08:44:35.499Z","commit":"68db81b0a75edb0e16d8f181241f994875eba52d","type":"new_eip","eip":8488,"title":"Versioned Opcodes for Gas Repricing","track":"splurge","status":"Draft"}
+{"at":"2026-12-01T02:27:03.522Z","commit":"c902be284ac977106419e68c0816b9bbf7663909","type":"status_change","eip":7495,"title":"SSZ ProgressiveContainer","track":"verge","from":"Review","to":"Last Call"}
+{"at":"2026-12-01T02:27:03.522Z","commit":"c902be284ac977106419e68c0816b9bbf7663909","type":"status_change","eip":7688,"title":"Forward Compatible Consensus Data Structures","track":"verge","from":"Review","to":"Last Call"}
+{"at":"2026-12-01T02:27:03.522Z","commit":"c902be284ac977106419e68c0816b9bbf7663909","type":"status_change","eip":7916,"title":"SSZ ProgressiveList","track":"verge","from":"Review","to":"Last Call"}
+{"at":"2026-12-01T02:27:03.522Z","commit":"c902be284ac977106419e68c0816b9bbf7663909","type":"new_eip","eip":8526,"title":"SSZ Keccak Merkleization","track":"verge","status":"Draft"}
