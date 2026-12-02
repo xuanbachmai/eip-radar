@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-01T02:27:03.522Z",
+  "generatedAt": "2026-12-02T02:54:17.921Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "c902be284ac977106419e68c0816b9bbf7663909",
-    "treeSha": "a62415a43e0eb87c6eb053dd3686ce81ffe62fa8",
-    "committedAt": "2026-11-30T21:47:30Z"
+    "commitSha": "f2a1996987ca6753f026f7265dfac9c036bcfa58",
+    "treeSha": "6271260279d8cd6f9972d9cffb0534230129b289",
+    "committedAt": "2026-12-01T19:58:57Z"
   },
   "eips": [
     {
@@ -9436,7 +9436,7 @@
       "abstract": "This EIP introduces a new Simple Serialize (SSZ) type to represent unions with forward-compatible Merkleization: A given field is always assigned the same stable generalized index (gindex) across all type options.",
       "track": "verge",
       "trackSource": "override",
-      "blob": "a4c8cb8dd5a48911bf5c0785f35a04743ce78232"
+      "blob": "6ca85810c9f636672298bf4849ca1f0ed0081b17"
     },
     {
       "eip": 8024,
@@ -11462,13 +11462,16 @@
           "handle": "wemeetagain"
         },
         {
-          "name": "Nico Flaig"
+          "name": "Nico Flaig",
+          "handle": "nflaig"
         },
         {
-          "name": "Felix Lange"
+          "name": "Felix Lange",
+          "handle": "fjl"
         },
         {
-          "name": "Justin Traglia"
+          "name": "Justin Traglia",
+          "handle": "jtraglia"
         }
       ],
       "status": "Last Call",
@@ -11486,7 +11489,7 @@
       "abstract": "This EIP introduces two EIP-7685 request types and corresponding predeploy contracts for EIP-7732 builders. A builder deposit contract handles initial registration and stake top-ups. A builder exit contract lets a builder's execution_address trigger a full exit. Both contracts follow the request-bus pattern of EIP-7002 and EIP-7251. Builders no longer onboard through the validator deposit flow or…",
       "track": "scourge",
       "trackSource": "override",
-      "blob": "0a763f9f61f2fa96dbafb1ecc66059c27e245407"
+      "blob": "70c281dbf4ae4faa93d4944c1f62f830fb7495dd"
     },
     {
       "eip": 8288,
@@ -20863,7 +20866,7 @@
     },
     {
       "eip": 8016,
-      "blob": "a4c8cb8dd5a48911bf5c0785f35a04743ce78232",
+      "blob": "6ca85810c9f636672298bf4849ca1f0ed0081b17",
       "title": "SSZ CompatibleUnion",
       "status": "Draft",
       "type": "Standards Track",
@@ -21510,7 +21513,7 @@
     },
     {
       "eip": 8282,
-      "blob": "0a763f9f61f2fa96dbafb1ecc66059c27e245407",
+      "blob": "70c281dbf4ae4faa93d4944c1f62f830fb7495dd",
       "title": "Builder Execution Requests",
       "status": "Last Call",
       "type": "Standards Track",
