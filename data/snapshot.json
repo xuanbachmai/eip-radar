@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-04T08:00:07.617Z",
+  "generatedAt": "2026-12-04T20:57:11.888Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "edba685d7f9a99910c0b5bb5d8c99ffd58e9f56d",
-    "treeSha": "bac82f2026ede7eed0d2d006e8027ae2d8358969",
-    "committedAt": "2026-12-03T16:48:39Z"
+    "commitSha": "2531ce094ea203db1999382143aa12b081b524e1",
+    "treeSha": "b12e50306e1b28df20f52abf1fcac113a9de13ab",
+    "committedAt": "2026-12-04T19:55:07Z"
   },
   "eips": [
     {
@@ -7953,7 +7953,7 @@
       "abstract": "This EIP extends EIP-7702 with an ECDSA-disabled delegation prefix 0xef0101 and a self-only EVM instruction SETSELFDELEGATE. EIP-7702 bootstraps delegation by writing 0xef0100 || delegate_address through the original EOA key. Delegated wallet code can then call SETSELFDELEGATE to write 0xef0101 || delegate_address, permanently disabling residual ECDSA authority while preserving code-controlled…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "a7f71c36afda1a9a78f476168d37b8463181b0aa"
+      "blob": "51325b10abbaeec54e6e3516cab8a119419b7ca5"
     },
     {
       "eip": 7862,
@@ -11788,10 +11788,10 @@
         8038
       ],
       "discussionsTo": "https://ethereum-magicians.org/t/eip-8298-setcodefrom-code-reuse-instruction/28779",
-      "abstract": "This EIP introduces SETCODEFROM, an EVM instruction that sets the current account's code hash to the code hash of a source account with existing deployed code. The new code is visible to later code execution.",
+      "abstract": "This EIP introduces SETCODEFROM, an EVM instruction that sets the current account's code hash to the code hash of a source account with existing deployed code. The change takes effect at the end of the transaction or, for an account under construction, when its creation completes. Only an account's own code can execute the instruction for it: the regular code it holds, the code it is delegated…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "95f25395d973632f929727b26006c6e299392699"
+      "blob": "4614b6e9d8e3e1082717c4f07971e7f1b6385cb8"
     },
     {
       "eip": 8304,
@@ -20424,7 +20424,7 @@
     },
     {
       "eip": 7851,
-      "blob": "a7f71c36afda1a9a78f476168d37b8463181b0aa",
+      "blob": "51325b10abbaeec54e6e3516cab8a119419b7ca5",
       "title": "Code-Controlled EOA Delegation",
       "status": "Draft",
       "type": "Standards Track",
@@ -21644,7 +21644,7 @@
     },
     {
       "eip": 8298,
-      "blob": "95f25395d973632f929727b26006c6e299392699",
+      "blob": "4614b6e9d8e3e1082717c4f07971e7f1b6385cb8",
       "title": "SETCODEFROM Code Reuse Instruction",
       "status": "Draft",
       "type": "Standards Track",
