@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-03T07:42:11.963Z",
+  "generatedAt": "2026-12-04T08:00:07.617Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "c00232c690242448ae15469acd4f2dcd550bc306",
-    "treeSha": "3e4ec37b8f8b5e2c628013affda160f20fa3405f",
-    "committedAt": "2026-12-03T06:51:25Z"
+    "commitSha": "edba685d7f9a99910c0b5bb5d8c99ffd58e9f56d",
+    "treeSha": "bac82f2026ede7eed0d2d006e8027ae2d8358969",
+    "committedAt": "2026-12-03T16:48:39Z"
   },
   "eips": [
     {
@@ -12712,6 +12712,40 @@
       "blob": "4072bf3b07333f1669870167b60ec035741bca24"
     },
     {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "description": "Execution layer triggered registration of post-quantum material for validators and builders",
+      "authors": [
+        {
+          "name": "Potuz",
+          "handle": "potuz"
+        },
+        {
+          "name": "Justin Traglia",
+          "handle": "jtraglia"
+        },
+        {
+          "name": "Ignacio Hagopian",
+          "handle": "jsign"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-11-02",
+      "requires": [
+        7002,
+        7251,
+        7685,
+        7732
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-8483-post-quantum-material-registration/30186",
+      "abstract": "This EIP adds an EIP-7685 request type and a predeploy contract with which the execution address in a validator's withdrawal credentials can commit 64 bytes of post-quantum (PQ) material for that validator. The consensus layer records the registered material. How it validates requests and records that material is specified in the consensus-specs repository. A second request type and predeploy…",
+      "track": "merge",
+      "trackSource": "rule",
+      "blob": "689e24377a3427415df096a078d7d70f94c1831f"
+    },
+    {
       "eip": 8488,
       "title": "Versioned Opcodes for Gas Repricing",
       "description": "V2 opcodes for EIP-8037/EIP-8038 schedule; new contracts only; versioned DELEGATECALL.",
@@ -12846,6 +12880,44 @@
       "track": "verge",
       "trackSource": "rule",
       "blob": "4b890940d8f3dd3be52bfd1564ccac5369a51f51"
+    },
+    {
+      "eip": 8530,
+      "title": "Post-Quantum Consensus Signatures",
+      "description": "Replace BLS with XMSS",
+      "authors": [
+        {
+          "name": "Justin Traglia",
+          "handle": "jtraglia"
+        },
+        {
+          "name": "Mikhail Kalinin",
+          "handle": "mkalinin"
+        },
+        {
+          "name": "Kevaundray Wedderburn",
+          "handle": "kevaundray"
+        },
+        {
+          "name": "Potuz",
+          "handle": "potuz"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-12-03",
+      "requires": [
+        7732,
+        8025,
+        8205,
+        8483
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-8530-post-quantum-consensus-signatures/30592",
+      "abstract": "This EIP replaces the Boneh-Lynn-Shacham (BLS) signature scheme with the eXtended Merkle Signature Scheme (XMSS) for consensus signatures. XMSS is a hash-based signature scheme that is believed to be post-quantum secure. Because XMSS has no native aggregation, scalable transparent argument of knowledge (STARK) proofs replace aggregate signatures. Before the fork, validators and builders submit…",
+      "track": "splurge",
+      "trackSource": "rule",
+      "blob": "3cd391bbf63ff7e0423c19c0d36d18d85082da50"
     }
   ],
   "upgrades": [
@@ -21905,6 +21977,14 @@
       "category": "Core"
     },
     {
+      "eip": 8483,
+      "blob": "689e24377a3427415df096a078d7d70f94c1831f",
+      "title": "Post-Quantum Material Registration",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
       "eip": 8488,
       "blob": "5e270678830bc119339477812584c55aac0f4343",
       "title": "Versioned Opcodes for Gas Repricing",
@@ -21948,6 +22028,14 @@
       "eip": 8526,
       "blob": "4b890940d8f3dd3be52bfd1564ccac5369a51f51",
       "title": "SSZ Keccak Merkleization",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
+      "eip": 8530,
+      "blob": "3cd391bbf63ff7e0423c19c0d36d18d85082da50",
+      "title": "Post-Quantum Consensus Signatures",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Core"

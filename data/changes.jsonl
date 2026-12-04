@@ -255,3 +255,5 @@
 {"at":"2026-12-01T02:27:03.522Z","commit":"c902be284ac977106419e68c0816b9bbf7663909","type":"status_change","eip":7688,"title":"Forward Compatible Consensus Data Structures","track":"verge","from":"Review","to":"Last Call"}
 {"at":"2026-12-01T02:27:03.522Z","commit":"c902be284ac977106419e68c0816b9bbf7663909","type":"status_change","eip":7916,"title":"SSZ ProgressiveList","track":"verge","from":"Review","to":"Last Call"}
 {"at":"2026-12-01T02:27:03.522Z","commit":"c902be284ac977106419e68c0816b9bbf7663909","type":"new_eip","eip":8526,"title":"SSZ Keccak Merkleization","track":"verge","status":"Draft"}
+{"at":"2026-12-04T08:00:07.617Z","commit":"edba685d7f9a99910c0b5bb5d8c99ffd58e9f56d","type":"new_eip","eip":8483,"title":"Post-Quantum Material Registration","track":"merge","status":"Draft"}
+{"at":"2026-12-04T08:00:07.617Z","commit":"edba685d7f9a99910c0b5bb5d8c99ffd58e9f56d","type":"new_eip","eip":8530,"title":"Post-Quantum Consensus Signatures","track":"splurge","status":"Draft"}
