@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-04T20:57:11.888Z",
+  "generatedAt": "2026-12-05T20:39:12.961Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "2531ce094ea203db1999382143aa12b081b524e1",
-    "treeSha": "b12e50306e1b28df20f52abf1fcac113a9de13ab",
-    "committedAt": "2026-12-04T19:55:07Z"
+    "commitSha": "7188434ff8a816c192663fb8b150ae344ad52fa3",
+    "treeSha": "75028c9c756f0f27785f292b22f0b12d75a6f0a3",
+    "committedAt": "2026-12-05T14:18:42Z"
   },
   "eips": [
     {
@@ -8382,7 +8382,7 @@
       "abstract": "This proposal introduces two opcodes, TXTRACE and EVENTDATACOPY, that let a contract inspect the outcome of the transaction executing it: the balance, storage, code, and nonce changes it produced, and the events it emitted. TXTRACE enumerates the full transaction state diff, and EVENTDATACOPY copies event data into memory. These opcodes are valid only inside an ASSERT frame, a new EIP-8141 frame…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "2eff6bf25be056fc3c3342d376865e0f684bc16b"
+      "blob": "98fa6ef28454b9c6a8c0947203d78ea637c68446"
     },
     {
       "eip": 7907,
@@ -10468,7 +10468,7 @@
       "abstract": "Adds a new transaction whose validity and gas payment can be defined abstractly. This is achieved by decomposing the transaction into a sequence of frames which are contract calls that validate the transaction, approve gas payment, and execute standard user operations.",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "9bc38a368881fa52e1a1a9970274e6511874d13f"
+      "blob": "c4c0e6c422e7b26ec80c61bb2e7549fa56c11f08"
     },
     {
       "eip": 8142,
@@ -11223,7 +11223,7 @@
       "abstract": "Replaces the single sender nonce of an EIP-8141 frame transaction with (nonce_keys, nonce_seq): a bounded set of nonce keys sharing one sequence number. nonce_keys == [] selects the legacy account nonce; each key selects an independent protocol-managed nonce sequence stored in a NONCE_MANAGER system contract. Transactions whose key sets do not overlap are replay-independent. This helps privacy…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "36174657719efcb0ea777a52a287f90dd3388c85"
+      "blob": "dbf71e94c81be44651f3b17efc2a55db3a6afd0b"
     },
     {
       "eip": 8253,
@@ -11520,7 +11520,7 @@
       "abstract": "This EIP extends EIP-8141 with a new frame mode that enables EVM-level aggregation of cryptographic signatures and STARK (Scalable Transparent ARguments of Knowledge) proofs. The scheme allows transactions to carry lightweight dependencies — (scheme, data_hash, verification_key_hash) triples — which are aggregated off-chain into a single recursive STARK. Block validity requires this recursive…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "611f58a8668bbffb798c3b3b073cfaa275265f34"
+      "blob": "4478997e2df763c121921fc63f160c948a1b91e1"
     },
     {
       "eip": 8289,
@@ -12879,7 +12879,7 @@
       "abstract": "This EIP introduces a hash keyword for composite Simple Serialize (SSZ) types that names the hash function of their Merkleization, and defines Keccak-256 as an alternative to SHA-256. The Merkle tree shape and the generalized indices of a type do not depend on its hash function.",
       "track": "verge",
       "trackSource": "rule",
-      "blob": "4b890940d8f3dd3be52bfd1564ccac5369a51f51"
+      "blob": "a884aef99c97c7e9439219e61540d7d10465b7ae"
     },
     {
       "eip": 8530,
@@ -20572,7 +20572,7 @@
     },
     {
       "eip": 7906,
-      "blob": "2eff6bf25be056fc3c3342d376865e0f684bc16b",
+      "blob": "98fa6ef28454b9c6a8c0947203d78ea637c68446",
       "title": "Transaction Assertions via State Diff Opcode",
       "status": "Draft",
       "type": "Standards Track",
@@ -21287,7 +21287,7 @@
     },
     {
       "eip": 8141,
-      "blob": "9bc38a368881fa52e1a1a9970274e6511874d13f",
+      "blob": "c4c0e6c422e7b26ec80c61bb2e7549fa56c11f08",
       "title": "Frame Transaction",
       "status": "Draft",
       "type": "Standards Track",
@@ -21510,7 +21510,7 @@
     },
     {
       "eip": 8250,
-      "blob": "36174657719efcb0ea777a52a287f90dd3388c85",
+      "blob": "dbf71e94c81be44651f3b17efc2a55db3a6afd0b",
       "title": "Keyed Nonces for Frame Transactions",
       "status": "Draft",
       "type": "Standards Track",
@@ -21596,7 +21596,7 @@
     },
     {
       "eip": 8288,
-      "blob": "611f58a8668bbffb798c3b3b073cfaa275265f34",
+      "blob": "4478997e2df763c121921fc63f160c948a1b91e1",
       "title": "In-mempool signature and proof aggregation",
       "status": "Draft",
       "type": "Standards Track",
@@ -22026,7 +22026,7 @@
     },
     {
       "eip": 8526,
-      "blob": "4b890940d8f3dd3be52bfd1564ccac5369a51f51",
+      "blob": "a884aef99c97c7e9439219e61540d7d10465b7ae",
       "title": "SSZ Keccak Merkleization",
       "status": "Draft",
       "type": "Standards Track",
