@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-06T07:44:44.486Z",
+  "generatedAt": "2026-12-06T20:40:12.029Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "2349232722d54d6f82db4ac339e05afa93b9aaff",
-    "treeSha": "ea4efc884c0a12807f814a2aaddb5c2d62416e1b",
-    "committedAt": "2026-12-06T03:34:49Z"
+    "commitSha": "b7d5b74681ef9605e315c39f0fa330dd8c2f0aee",
+    "treeSha": "f869623c76bb67c15f965283dc737cb83651bc1b",
+    "committedAt": "2026-12-06T12:12:44Z"
   },
   "eips": [
     {
@@ -21676,7 +21676,7 @@
     },
     {
       "eip": 8317,
-      "blob": "4d347202e4f1a3f5cd65ca45fb3f8766dd35d16f",
+      "blob": "2921a7713f0a5ede534a756d01d4cf529530a2e1",
       "title": "Contract Storage Layout Descriptor Format",
       "status": "Draft",
       "type": "Standards Track",
