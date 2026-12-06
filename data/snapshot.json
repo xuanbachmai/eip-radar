@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-05T20:39:12.961Z",
+  "generatedAt": "2026-12-06T07:44:44.486Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "7188434ff8a816c192663fb8b150ae344ad52fa3",
-    "treeSha": "75028c9c756f0f27785f292b22f0b12d75a6f0a3",
-    "committedAt": "2026-12-05T14:18:42Z"
+    "commitSha": "2349232722d54d6f82db4ac339e05afa93b9aaff",
+    "treeSha": "ea4efc884c0a12807f814a2aaddb5c2d62416e1b",
+    "committedAt": "2026-12-06T03:34:49Z"
   },
   "eips": [
     {
@@ -4978,6 +4978,7 @@
         2718,
         2930,
         4844,
+        6493,
         7495,
         7702,
         7916,
@@ -4988,7 +4989,7 @@
       "abstract": "This EIP defines a migration process of EIP-2718 Recursive-Length Prefix (RLP) transactions to Simple Serialize (SSZ).",
       "track": "verge",
       "trackSource": "override",
-      "blob": "a8700fe47085d240bb0351cefefad02c13116eb0"
+      "blob": "b02459c2ec7b8c50b8a03c327397b26457a43b2f"
     },
     {
       "eip": 6465,
@@ -5058,7 +5059,7 @@
       "abstract": "This EIP defines a migration process of EIP-2718 Recursive-Length Prefix (RLP) receipts to Simple Serialize (SSZ)",
       "track": "verge",
       "trackSource": "override",
-      "blob": "c21459260cf65fbe99b31fcdd8eabfc1b1dc3d12"
+      "blob": "3ad6a7abdd0acfc0b8d4533b462aea9b5c6148ed"
     },
     {
       "eip": 6475,
@@ -5112,14 +5113,13 @@
       "category": "Core",
       "created": "2023-02-24",
       "requires": [
-        6404,
-        6466
+        8526
       ],
       "discussionsTo": "https://ethereum-magicians.org/t/eip-6493-ssz-transaction-signature-scheme/13050",
       "abstract": "This EIP defines a signature scheme for native Simple Serialize (SSZ) encoded transactions.",
       "track": "verge",
       "trackSource": "override",
-      "blob": "413ca940cc217f41cc7fb078024fc28be0937af1"
+      "blob": "7d12f8bf660e13cc15c0d28d2d227f0fb11961f2"
     },
     {
       "eip": 6690,
@@ -18906,7 +18906,7 @@
     },
     {
       "eip": 6404,
-      "blob": "a8700fe47085d240bb0351cefefad02c13116eb0",
+      "blob": "b02459c2ec7b8c50b8a03c327397b26457a43b2f",
       "title": "SSZ transactions",
       "status": "Draft",
       "type": "Standards Track",
@@ -18938,7 +18938,7 @@
     },
     {
       "eip": 6466,
-      "blob": "c21459260cf65fbe99b31fcdd8eabfc1b1dc3d12",
+      "blob": "3ad6a7abdd0acfc0b8d4533b462aea9b5c6148ed",
       "title": "SSZ receipts",
       "status": "Draft",
       "type": "Standards Track",
@@ -18962,7 +18962,7 @@
     },
     {
       "eip": 6493,
-      "blob": "413ca940cc217f41cc7fb078024fc28be0937af1",
+      "blob": "7d12f8bf660e13cc15c0d28d2d227f0fb11961f2",
       "title": "SSZ transaction signature scheme",
       "status": "Draft",
       "type": "Standards Track",
