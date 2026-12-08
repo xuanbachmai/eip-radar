@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-06T20:40:12.029Z",
+  "generatedAt": "2026-12-08T02:14:06.279Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "b7d5b74681ef9605e315c39f0fa330dd8c2f0aee",
-    "treeSha": "f869623c76bb67c15f965283dc737cb83651bc1b",
-    "committedAt": "2026-12-06T12:12:44Z"
+    "commitSha": "430e1563bfa9825a9b0d724d15a557196815e255",
+    "treeSha": "67fff73b5c969b8c183fb9405111431d73750ae0",
+    "committedAt": "2026-12-07T21:31:20Z"
   },
   "eips": [
     {
@@ -10443,6 +10443,10 @@
         {
           "name": "Stavros Vlachakis",
           "handle": "svlachakis"
+        },
+        {
+          "name": "Thomas Thiery",
+          "handle": "soispoke"
         }
       ],
       "status": "Draft",
@@ -10468,7 +10472,7 @@
       "abstract": "Adds a new transaction whose validity and gas payment can be defined abstractly. This is achieved by decomposing the transaction into a sequence of frames which are contract calls that validate the transaction, approve gas payment, and execute standard user operations.",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "c4c0e6c422e7b26ec80c61bb2e7549fa56c11f08"
+      "blob": "3e74b7f4257a9591632f924353a3577971ce10cf"
     },
     {
       "eip": 8142,
@@ -12414,7 +12418,7 @@
       "abstract": "Before the freeze, owners can migrate to quantum-resistant wallet code at the same address through EIP-8298. The freeze rejects transactions carrying protocol-validated secp256k1 signatures and removes the ecRecover precompile. An owner who missed migration can install successor code at the same address with a hash-based zero-knowledge proof of the wallet seed.",
       "track": "verge",
       "trackSource": "rule",
-      "blob": "af4fc27c6d93894cdbb632587edb1ce7cf392ca1"
+      "blob": "c0b52434832b7408a64a5ba5421f23be31885d8b"
     },
     {
       "eip": 8430,
@@ -12743,7 +12747,7 @@
       "abstract": "This EIP adds an EIP-7685 request type and a predeploy contract with which the execution address in a validator's withdrawal credentials can commit 64 bytes of post-quantum (PQ) material for that validator. The consensus layer records the registered material. How it validates requests and records that material is specified in the consensus-specs repository. A second request type and predeploy…",
       "track": "merge",
       "trackSource": "rule",
-      "blob": "689e24377a3427415df096a078d7d70f94c1831f"
+      "blob": "fbb54198739f86f680d5b06141924b4c45423828"
     },
     {
       "eip": 8488,
@@ -21287,7 +21291,7 @@
     },
     {
       "eip": 8141,
-      "blob": "c4c0e6c422e7b26ec80c61bb2e7549fa56c11f08",
+      "blob": "3e74b7f4257a9591632f924353a3577971ce10cf",
       "title": "Frame Transaction",
       "status": "Draft",
       "type": "Standards Track",
@@ -21867,7 +21871,7 @@
     },
     {
       "eip": 8425,
-      "blob": "af4fc27c6d93894cdbb632587edb1ce7cf392ca1",
+      "blob": "c0b52434832b7408a64a5ba5421f23be31885d8b",
       "title": "Quantum Freeze and Account Recovery",
       "status": "Draft",
       "type": "Standards Track",
@@ -21978,7 +21982,7 @@
     },
     {
       "eip": 8483,
-      "blob": "689e24377a3427415df096a078d7d70f94c1831f",
+      "blob": "fbb54198739f86f680d5b06141924b4c45423828",
       "title": "Post-Quantum Material Registration",
       "status": "Draft",
       "type": "Standards Track",
