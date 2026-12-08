@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-08T02:14:06.279Z",
+  "generatedAt": "2026-12-08T18:42:05.271Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "430e1563bfa9825a9b0d724d15a557196815e255",
-    "treeSha": "67fff73b5c969b8c183fb9405111431d73750ae0",
-    "committedAt": "2026-12-07T21:31:20Z"
+    "commitSha": "cfa9f96ab268700f12a6ebf29006b27205072bf7",
+    "treeSha": "35ef4420ff28543a1628e1c9d2ace455a9163aff",
+    "committedAt": "2026-12-08T15:57:04Z"
   },
   "eips": [
     {
@@ -11792,10 +11792,10 @@
         8038
       ],
       "discussionsTo": "https://ethereum-magicians.org/t/eip-8298-setcodefrom-code-reuse-instruction/28779",
-      "abstract": "This EIP introduces SETCODEFROM, an EVM instruction that sets the current account's code hash to the code hash of a source account with existing deployed code. The change takes effect at the end of the transaction or, for an account under construction, when its creation completes. Only an account's own code can execute the instruction for it: the regular code it holds, the code it is delegated…",
+      "abstract": "This EIP introduces SETCODEFROM, an EVM instruction that sets the current account's code hash to the code hash of a source account with existing deployed code. The change takes effect at the end of the transaction or, for an account under construction, when its creation completes. SETCODEFROM is prohibited in frames entered by DELEGATECALL or CALLCODE.",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "4614b6e9d8e3e1082717c4f07971e7f1b6385cb8"
+      "blob": "16ced66a7dcfd12fa1c05590fb0d84ed96b4e03b"
     },
     {
       "eip": 8304,
@@ -21648,7 +21648,7 @@
     },
     {
       "eip": 8298,
-      "blob": "4614b6e9d8e3e1082717c4f07971e7f1b6385cb8",
+      "blob": "16ced66a7dcfd12fa1c05590fb0d84ed96b4e03b",
       "title": "SETCODEFROM Code Reuse Instruction",
       "status": "Draft",
       "type": "Standards Track",
