@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-08T18:42:05.271Z",
+  "generatedAt": "2026-12-09T11:37:48.756Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "cfa9f96ab268700f12a6ebf29006b27205072bf7",
-    "treeSha": "35ef4420ff28543a1628e1c9d2ace455a9163aff",
-    "committedAt": "2026-12-08T15:57:04Z"
+    "commitSha": "8f98797088b5383c6ed99727c44322bf453a813d",
+    "treeSha": "57299143b825cad5f42fff75b8b79bbd9d1b665e",
+    "committedAt": "2026-12-09T10:29:50Z"
   },
   "eips": [
     {
@@ -7953,7 +7953,7 @@
       "abstract": "This EIP extends EIP-7702 with an ECDSA-disabled delegation prefix 0xef0101 and a self-only EVM instruction SETSELFDELEGATE. EIP-7702 bootstraps delegation by writing 0xef0100 || delegate_address through the original EOA key. Delegated wallet code can then call SETSELFDELEGATE to write 0xef0101 || delegate_address, permanently disabling residual ECDSA authority while preserving code-controlled…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "51325b10abbaeec54e6e3516cab8a119419b7ca5"
+      "blob": "b0372fbc75d3335d4e1c53c4b74ce4e73cf64e6c"
     },
     {
       "eip": 7862,
@@ -9143,7 +9143,7 @@
       "abstract": "This is a minimal change to the Ethereum Virtual Machine (EVM) to support calls and returns. Compilers must now synthesize calls with dynamic jumps: the flow of control is obscured, and every analysis pays. These instructions make calls explicit — saving code and gas, putting return addresses securely beyond the reach of code, and supporting fully static control flow — code that can be validated…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "16caa29774246c33b2bc23886c3282a6209b744f"
+      "blob": "dc0aa98b666dda1db3039cc4a7355ac23350f866"
     },
     {
       "eip": 7980,
@@ -10472,7 +10472,7 @@
       "abstract": "Adds a new transaction whose validity and gas payment can be defined abstractly. This is achieved by decomposing the transaction into a sequence of frames which are contract calls that validate the transaction, approve gas payment, and execute standard user operations.",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "3e74b7f4257a9591632f924353a3577971ce10cf"
+      "blob": "2ca0611532ad5ceac0af9fd12209ca52eca81962"
     },
     {
       "eip": 8142,
@@ -10630,6 +10630,7 @@
       "category": "Core",
       "created": "2026-02-09",
       "requires": [
+        1153,
         3607,
         7702,
         8038
@@ -10638,7 +10639,7 @@
       "abstract": "This EIP modifies the ecRecover precompile at address 0x0000000000000000000000000000000000000001 to apply the EIP-3607 account-code restriction, except for delegation indicators specified by EIP-7702. After performing ECDSA public key recovery, the precompile returns the recovered address only if its current raw account code is empty, or exactly an EIP-7702 delegation indicator. Otherwise, it…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "bfd0db906f55033442a064357d8e6768490b8fd5"
+      "blob": "bfcb2927fa556bcf39b460b6144994d5513f6d70"
     },
     {
       "eip": 8163,
@@ -11954,7 +11955,7 @@
       "abstract": "Code can be prefixed with MAGIC bytes. MAGIC code is validated at CREATE time to ensure that it cannot execute invalid instructions, jump to invalid destinations, or underflow the data stack, that every return has a call to return from, and that within each subroutine the depth of the data stack at every instruction is the same on every execution. Stack overflow remains checked at run time, as…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "b1f35c18588bdff358ff57e11fa94104d1c2a7b9"
+      "blob": "157b11565f84ce86a349ff859ae249418842fa7e"
     },
     {
       "eip": 8347,
@@ -12523,7 +12524,7 @@
       "abstract": "Not every computation needs 256 bits. Counters, offsets, lengths, and the inner loops of hashes and big-number arithmetic fit in 64, and the EVM makes them pay for 256 at every step. This proposal adds twenty-eight instructions that compute on the low 64 bits of their operands: each is the twin of an existing arithmetic, comparison, bitwise, or memory instruction — the same operation at the same…",
       "track": "splurge",
       "trackSource": "rule",
-      "blob": "31e526d5223bbdd8739fbea225c8127a5b05a0df"
+      "blob": "737a9dcd70a6ecee5565fd289f349e0e61d7cc3b"
     },
     {
       "eip": 8449,
@@ -20428,7 +20429,7 @@
     },
     {
       "eip": 7851,
-      "blob": "51325b10abbaeec54e6e3516cab8a119419b7ca5",
+      "blob": "b0372fbc75d3335d4e1c53c4b74ce4e73cf64e6c",
       "title": "Code-Controlled EOA Delegation",
       "status": "Draft",
       "type": "Standards Track",
@@ -20858,7 +20859,7 @@
     },
     {
       "eip": 7979,
-      "blob": "16caa29774246c33b2bc23886c3282a6209b744f",
+      "blob": "dc0aa98b666dda1db3039cc4a7355ac23350f866",
       "title": "Call and Return Opcodes for the EVM",
       "status": "Review",
       "type": "Standards Track",
@@ -21291,7 +21292,7 @@
     },
     {
       "eip": 8141,
-      "blob": "3e74b7f4257a9591632f924353a3577971ce10cf",
+      "blob": "2ca0611532ad5ceac0af9fd12209ca52eca81962",
       "title": "Frame Transaction",
       "status": "Draft",
       "type": "Standards Track",
@@ -21331,7 +21332,7 @@
     },
     {
       "eip": 8151,
-      "blob": "bfd0db906f55033442a064357d8e6768490b8fd5",
+      "blob": "bfcb2927fa556bcf39b460b6144994d5513f6d70",
       "title": "Account Code Restricted ecRecover",
       "status": "Draft",
       "type": "Standards Track",
@@ -21363,7 +21364,7 @@
     },
     {
       "eip": 8173,
-      "blob": "7111e89d5ec42506dcb427ccafc528aad1a2ff0b",
+      "blob": "f58c6f1892bce560353b73e1d8e968834136bb69",
       "title": "Foundations of EVM Control Flow",
       "status": "Review",
       "type": "Informational"
@@ -21704,7 +21705,7 @@
     },
     {
       "eip": 8337,
-      "blob": "b1f35c18588bdff358ff57e11fa94104d1c2a7b9",
+      "blob": "157b11565f84ce86a349ff859ae249418842fa7e",
       "title": "Validated EVM Code",
       "status": "Draft",
       "type": "Standards Track",
@@ -21911,7 +21912,7 @@
     },
     {
       "eip": 8442,
-      "blob": "31e526d5223bbdd8739fbea225c8127a5b05a0df",
+      "blob": "737a9dcd70a6ecee5565fd289f349e0e61d7cc3b",
       "title": "64-bit Opcodes for the EVM",
       "status": "Draft",
       "type": "Standards Track",
