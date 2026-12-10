@@ -257,3 +257,4 @@
 {"at":"2026-12-01T02:27:03.522Z","commit":"c902be284ac977106419e68c0816b9bbf7663909","type":"new_eip","eip":8526,"title":"SSZ Keccak Merkleization","track":"verge","status":"Draft"}
 {"at":"2026-12-04T08:00:07.617Z","commit":"edba685d7f9a99910c0b5bb5d8c99ffd58e9f56d","type":"new_eip","eip":8483,"title":"Post-Quantum Material Registration","track":"merge","status":"Draft"}
 {"at":"2026-12-04T08:00:07.617Z","commit":"edba685d7f9a99910c0b5bb5d8c99ffd58e9f56d","type":"new_eip","eip":8530,"title":"Post-Quantum Consensus Signatures","track":"splurge","status":"Draft"}
+{"at":"2026-12-10T22:59:36.455Z","commit":"bdec619add117cc7d79d21a0d6551216016b4104","type":"status_change","eip":8182,"title":"Private ETH and ERC-20 Transfers","track":"splurge","from":"Review","to":"Draft"}
