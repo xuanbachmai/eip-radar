@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-09T11:37:48.756Z",
+  "generatedAt": "2026-12-10T03:16:16.482Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "8f98797088b5383c6ed99727c44322bf453a813d",
-    "treeSha": "57299143b825cad5f42fff75b8b79bbd9d1b665e",
-    "committedAt": "2026-12-09T10:29:50Z"
+    "commitSha": "2156d4315b432cbef0d4fd80f800e831220d8651",
+    "treeSha": "4c25fd6ddd89fe92a8b8341e008a83de1beebef0",
+    "committedAt": "2026-12-10T01:54:20Z"
   },
   "eips": [
     {
@@ -9143,7 +9143,7 @@
       "abstract": "This is a minimal change to the Ethereum Virtual Machine (EVM) to support calls and returns. Compilers must now synthesize calls with dynamic jumps: the flow of control is obscured, and every analysis pays. These instructions make calls explicit — saving code and gas, putting return addresses securely beyond the reach of code, and supporting fully static control flow — code that can be validated…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "dc0aa98b666dda1db3039cc4a7355ac23350f866"
+      "blob": "f5b81b90f39bef718407e736fd40c1700e572b42"
     },
     {
       "eip": 7980,
@@ -11955,7 +11955,7 @@
       "abstract": "Code can be prefixed with MAGIC bytes. MAGIC code is validated at CREATE time to ensure that it cannot execute invalid instructions, jump to invalid destinations, or underflow the data stack, that every return has a call to return from, and that within each subroutine the depth of the data stack at every instruction is the same on every execution. Stack overflow remains checked at run time, as…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "157b11565f84ce86a349ff859ae249418842fa7e"
+      "blob": "ae1c8a6ecf4c50ce5923e0c5f77ac02675403964"
     },
     {
       "eip": 8347,
@@ -12524,7 +12524,7 @@
       "abstract": "Not every computation needs 256 bits. Counters, offsets, lengths, and the inner loops of hashes and big-number arithmetic fit in 64, and the EVM makes them pay for 256 at every step. This proposal adds twenty-eight instructions that compute on the low 64 bits of their operands: each is the twin of an existing arithmetic, comparison, bitwise, or memory instruction — the same operation at the same…",
       "track": "splurge",
       "trackSource": "rule",
-      "blob": "737a9dcd70a6ecee5565fd289f349e0e61d7cc3b"
+      "blob": "aba4eeb7717a43c8da07a5b0bce73fdad85a944f"
     },
     {
       "eip": 8449,
@@ -12884,7 +12884,7 @@
       "abstract": "This EIP introduces a hash keyword for composite Simple Serialize (SSZ) types that names the hash function of their Merkleization, and defines Keccak-256 as an alternative to SHA-256. The Merkle tree shape and the generalized indices of a type do not depend on its hash function.",
       "track": "verge",
       "trackSource": "rule",
-      "blob": "a884aef99c97c7e9439219e61540d7d10465b7ae"
+      "blob": "caf9e8071ec5d1fbf7f340cfda0b151ec94ad24e"
     },
     {
       "eip": 8530,
@@ -20859,7 +20859,7 @@
     },
     {
       "eip": 7979,
-      "blob": "dc0aa98b666dda1db3039cc4a7355ac23350f866",
+      "blob": "f5b81b90f39bef718407e736fd40c1700e572b42",
       "title": "Call and Return Opcodes for the EVM",
       "status": "Review",
       "type": "Standards Track",
@@ -21705,7 +21705,7 @@
     },
     {
       "eip": 8337,
-      "blob": "157b11565f84ce86a349ff859ae249418842fa7e",
+      "blob": "ae1c8a6ecf4c50ce5923e0c5f77ac02675403964",
       "title": "Validated EVM Code",
       "status": "Draft",
       "type": "Standards Track",
@@ -21912,7 +21912,7 @@
     },
     {
       "eip": 8442,
-      "blob": "737a9dcd70a6ecee5565fd289f349e0e61d7cc3b",
+      "blob": "aba4eeb7717a43c8da07a5b0bce73fdad85a944f",
       "title": "64-bit Opcodes for the EVM",
       "status": "Draft",
       "type": "Standards Track",
@@ -22031,7 +22031,7 @@
     },
     {
       "eip": 8526,
-      "blob": "a884aef99c97c7e9439219e61540d7d10465b7ae",
+      "blob": "caf9e8071ec5d1fbf7f340cfda0b151ec94ad24e",
       "title": "SSZ Keccak Merkleization",
       "status": "Draft",
       "type": "Standards Track",
