@@ -114,4 +114,4 @@ scripts/             sync.ts · backfill.ts · triage.ts
 
 ## Licence
 
-Code: MIT. EIP content: CC0, via ethereum/EIPs.
+Code: MIT. EIP content: CC0, via ethereum/EIPs. Fonts in `app/fonts`: SIL Open Font License 1.1.

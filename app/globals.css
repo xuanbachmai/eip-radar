@@ -115,8 +115,8 @@
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-plex-ext), var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-ext), var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {

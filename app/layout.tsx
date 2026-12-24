@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CommandPalette } from "@/components/ui/command-palette";
@@ -9,10 +9,36 @@ import { THEME_SCRIPT, ThemeToggle } from "@/components/ui/theme-toggle";
 import { getSiteData } from "@/lib/data";
 import "./globals.css";
 
-// next/font self-hosts and emits size-adjusted fallbacks, so font swap causes no layout shift.
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
-const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-jetbrains", display: "swap" });
+// Fonts live in the repo (SIL OFL, from Fontsource) so a build never depends on Google Fonts, whose
+// responses next/font/google cannot always parse. next/font still emits size-adjusted fallbacks, so
+// font swap causes no layout shift. The *-ext files cover names like "Holešky" and load on demand.
+const archivo = localFont({
+  src: "./fonts/archivo-latin.woff2",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+  variable: "--font-archivo",
+  display: "swap",
+});
+const plex = localFont({ src: "./fonts/ibm-plex-sans-latin.woff2", weight: "100 700", variable: "--font-plex", display: "swap" });
+const mono = localFont({ src: "./fonts/jetbrains-mono-latin.woff2", weight: "100 800", variable: "--font-jetbrains", display: "swap" });
+const plexExt = localFont({
+  src: "./fonts/ibm-plex-sans-latin-ext.woff2",
+  weight: "100 700",
+  declarations: [{ prop: "unicode-range", value: "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF" }],
+  variable: "--font-plex-ext",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
+const monoExt = localFont({
+  src: "./fonts/jetbrains-mono-latin-ext.woff2",
+  weight: "100 800",
+  declarations: [{ prop: "unicode-range", value: "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF" }],
+  variable: "--font-jetbrains-ext",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? "https://eip-radar.vercel.app"),
@@ -33,7 +59,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const { snapshot, checkedAt, mode, error } = await getSiteData();
   return (
-    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${plex.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${plex.variable} ${mono.variable} ${plexExt.variable} ${monoExt.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
