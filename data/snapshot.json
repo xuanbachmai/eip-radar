@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-10T22:59:36.455Z",
+  "generatedAt": "2026-12-24T04:52:43.005Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "bdec619add117cc7d79d21a0d6551216016b4104",
-    "treeSha": "e7130bfe1df12345c87258c405987cb74ced2d96",
-    "committedAt": "2026-12-10T21:16:50Z"
+    "commitSha": "ac34b0a5761332f33805f910d6aab52ccc495954",
+    "treeSha": "db69e631794933e0941585cfe342eef4e2e6fd38",
+    "committedAt": "2026-12-23T20:43:26Z"
   },
   "eips": [
     {
@@ -1529,23 +1529,28 @@
     },
     {
       "eip": 1930,
-      "title": "CALLs with strict gas semantic. Revert if not enough gas available.",
+      "title": "Gas-Guaranteed CALL Variants",
+      "description": "CALL, DELEGATECALL and STATICCALL variants that guarantee the requested gas or fail the calling frame",
       "authors": [
         {
           "name": "Ronan Sandford",
           "handle": "wighawag"
         }
       ],
-      "status": "Stagnant",
+      "status": "Draft",
       "type": "Standards Track",
       "category": "Core",
       "created": "2019-04-10",
-      "requires": [],
-      "discussionsTo": "https://github.com/ethereum/EIPs/issues/1930",
-      "abstract": "The current CALL, DELEGATE_CALL, STATIC_CALL opcode do not enforce the gas being sent, they simply consider the gas value as a maximum. This pose serious problem for applications that require the call to be executed with a precise amount of gas. This is for example the case for meta-transaction where the contract needs to ensure the call is executed exactly as the signing user intended. But this…",
+      "requires": [
+        150,
+        8037,
+        8141
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-1930-strict-gas-semantics-for-call-variant/30585",
+      "abstract": "This EIP adds three opcodes, GUARANTEEDGASCALL, GUARANTEEDGASDELEGATECALL and GUARANTEEDGASSTATICCALL. They behave exactly like CALL, DELEGATECALL and STATICCALL, except that the gas argument is a requirement instead of a maximum: if, after all charges the call makes before entering the callee, the calling frame cannot forward the requested amount under the all-but-one-64th rule of EIP-150, the…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "bfb1245e185189b287cbbf1f85909b8bfb2812ae"
+      "blob": "7acc1487d25b4a37a5853ec14a2c8456d568e017"
     },
     {
       "eip": 1959,
@@ -4111,7 +4116,7 @@
     {
       "eip": 4758,
       "title": "Deactivate SELFDESTRUCT",
-      "description": "Deactivate SELFDESTRUCT by changing it to SENDALL, which does recover all funds to the caller but does not delete any code or storage.",
+      "description": "Deactivate SELFDESTRUCT by changing it to SENDALL, which does recover all funds to the beneficiary but does not delete any code or storage.",
       "authors": [
         {
           "name": "Guillaume Ballet",
@@ -4124,18 +4129,22 @@
         {
           "name": "Dankrad Feist",
           "handle": "dankrad"
+        },
+        {
+          "name": "Jochem Brouwer",
+          "handle": "jochem-brouwer"
         }
       ],
-      "status": "Stagnant",
+      "status": "Draft",
       "type": "Standards Track",
       "category": "Core",
       "created": "2022-02-03",
       "requires": [],
       "discussionsTo": "https://ethereum-magicians.org/t/eip-4758-deactivate-selfdestruct/8710",
-      "abstract": "This EIP renames the SELFDESTRUCT opcode to SENDALL, and replaces its functionality. The new functionality will be only to send all Ether in the account to the caller.",
+      "abstract": "This EIP renames the SELFDESTRUCT opcode to SENDALL, and replaces its functionality. The new functionality will be only to send all Ether in the account to the beneficiary.",
       "track": "purge",
       "trackSource": "override",
-      "blob": "df7433a9a0f56d5629e9ec2219623540590487ef"
+      "blob": "963bc4d1c449ee7d146378144263fe73fe00162c"
     },
     {
       "eip": 4760,
@@ -5088,12 +5097,16 @@
     },
     {
       "eip": 6493,
-      "title": "SSZ transaction signature scheme",
-      "description": "Signature scheme for native SSZ transactions",
+      "title": "SSZ signature scheme",
+      "description": "Signature scheme for SSZ objects",
       "authors": [
         {
           "name": "Etan Kissling",
           "handle": "etan-status"
+        },
+        {
+          "name": "Ben Adams",
+          "handle": "benaadams"
         },
         {
           "name": "Gajinder Singh",
@@ -5115,11 +5128,11 @@
       "requires": [
         8526
       ],
-      "discussionsTo": "https://ethereum-magicians.org/t/eip-6493-ssz-transaction-signature-scheme/13050",
-      "abstract": "This EIP defines a signature scheme for native Simple Serialize (SSZ) encoded transactions.",
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-6493-signature-scheme-for-ssz-objects/13050",
+      "abstract": "This EIP defines a signature scheme for Simple Serialize (SSZ) objects.",
       "track": "verge",
       "trackSource": "override",
-      "blob": "7d12f8bf660e13cc15c0d28d2d227f0fb11961f2"
+      "blob": "d12251d5cfd6ac939a222aed21189802f00073c9"
     },
     {
       "eip": 6690,
@@ -5816,7 +5829,7 @@
       "abstract": "This EIP introduces a new Simple Serialize (SSZ) type to represent containers with forward-compatible Merkleization: A given field is always assigned the same stable generalized index (gindex) even when different container versions append new fields or drop existing fields.",
       "track": "verge",
       "trackSource": "override",
-      "blob": "607f199b91489a289502b748bb859b22cc669262"
+      "blob": "e9c7319f42957609795bccc54b300d115c682c56"
     },
     {
       "eip": 7503,
@@ -7954,7 +7967,7 @@
       "abstract": "This EIP extends EIP-7702 with an ECDSA-disabled delegation prefix 0xef0101 and a self-only EVM instruction SETSELFDELEGATE. EIP-7702 bootstraps delegation by writing 0xef0100 || delegate_address through the original EOA key. Delegated wallet code can then call SETSELFDELEGATE to write 0xef0101 || delegate_address, permanently disabling residual ECDSA authority while preserving code-controlled…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "38047cb96c8088206cbb87bb551017798d99a532"
+      "blob": "e267720a388ec68bc79d3fbde9f8b187cdc078a2"
     },
     {
       "eip": 7862,
@@ -8524,7 +8537,7 @@
       "abstract": "This EIP introduces a new Merkle tree shape for Simple Serialize (SSZ) types that results in fewer hashes when only a small number of leaves is used. The new tree shape grows progressively with increased leaf count and no longer has a bounded capacity. It also offers forward compatibility: a given chunk index is always assigned the same stable generalized index (gindex) regardless of leaf count…",
       "track": "verge",
       "trackSource": "override",
-      "blob": "9968de4a0057d616c32f2ebecc94bd9578d3a50c"
+      "blob": "d0e3600cde48f103f39a619101a2cce8b230817c"
     },
     {
       "eip": 7917,
@@ -9144,7 +9157,7 @@
       "abstract": "This is a minimal change to the Ethereum Virtual Machine (EVM) to support calls and returns. Compilers must now synthesize calls with dynamic jumps: the flow of control is obscured, and every analysis pays. These instructions make calls explicit — saving code and gas, putting return addresses securely beyond the reach of code, and supporting fully static control flow — code that can be validated…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "f5b81b90f39bef718407e736fd40c1700e572b42"
+      "blob": "91bdd855a4518196ddfb7860adb65e9e9b22992a"
     },
     {
       "eip": 7980,
@@ -9440,7 +9453,7 @@
       "abstract": "This EIP introduces a new Simple Serialize (SSZ) type to represent unions with forward-compatible Merkleization: A given field is always assigned the same stable generalized index (gindex) across all type options.",
       "track": "verge",
       "trackSource": "override",
-      "blob": "6ca85810c9f636672298bf4849ca1f0ed0081b17"
+      "blob": "526c513184d2bf8cb2397ad9474517fc751602f6"
     },
     {
       "eip": 8024,
@@ -10468,13 +10481,14 @@
         7825,
         7851,
         7976,
-        8037
+        8037,
+        8565
       ],
       "discussionsTo": "https://ethereum-magicians.org/t/frame-transaction/27617",
       "abstract": "Adds a new transaction whose validity and gas payment can be defined abstractly. This is achieved by decomposing the transaction into a sequence of frames which are contract calls that validate the transaction, approve gas payment, and execute standard user operations.",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "8fbadd9b1da43994ef8a12da5bc89580b4f8c65c"
+      "blob": "0038a5c3fe6a9f2606a06bfad3cf1c0c4fd0721d"
     },
     {
       "eip": 8142,
@@ -10632,7 +10646,6 @@
       "category": "Core",
       "created": "2026-02-09",
       "requires": [
-        1153,
         3607,
         7702,
         8038
@@ -10641,7 +10654,7 @@
       "abstract": "This EIP modifies the ecRecover precompile at address 0x0000000000000000000000000000000000000001 to apply the EIP-3607 account-code restriction, except for delegation indicators specified by EIP-7702. After performing ECDSA public key recovery, the precompile returns the recovered address only if its current raw account code is empty, or exactly an EIP-7702 delegation indicator. Otherwise, it…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "bfcb2927fa556bcf39b460b6144994d5513f6d70"
+      "blob": "7579d18427a0419ca8e570b1cba7ea2ee86bec7b"
     },
     {
       "eip": 8163,
@@ -11040,7 +11053,7 @@
       "abstract": "This EIP builds on top of Frame Transactions to introduce a mechanism of front-running protection using a simple commit-reveal scheme for transaction frame payloads. It introduces two new frame modes called \"COMMIT\" and \"REVEAL\". The \"COMMIT\" frames serve as both user commitment and an inclusion guarantee in block N-1, and \"REVEAL\" executes the payload in block N. This approach avoids any…",
       "track": "scourge",
       "trackSource": "override",
-      "blob": "31e4310b7f092b58223d7db8bb305293c230ce2f"
+      "blob": "b7c1034f4a751a8f3ad603aeab7cc0e24ff2f2bf"
     },
     {
       "eip": 8219,
@@ -11235,7 +11248,7 @@
       "abstract": "Replaces the single sender nonce of an EIP-8141 frame transaction with (nonce_keys, nonce_seq): a bounded set of nonce keys sharing one sequence number. nonce_keys == [] selects the legacy account nonce; each key selects an independent protocol-managed nonce sequence stored in a NONCE_MANAGER system contract. Transactions whose key sets do not overlap are replay-independent. This helps privacy…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "dbf71e94c81be44651f3b17efc2a55db3a6afd0b"
+      "blob": "8ac4d468f08d04aa2902c8ac1fbbe6e8f31dcf23"
     },
     {
       "eip": 8253,
@@ -11803,7 +11816,7 @@
       "abstract": "This EIP introduces SETCODEFROM, an EVM instruction that sets the current account's code hash to the code hash of a source account with existing deployed code. The change takes effect at the end of the transaction or, for an account under construction, when its creation completes. SETCODEFROM is prohibited in frames entered by DELEGATECALL or CALLCODE.",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "16ced66a7dcfd12fa1c05590fb0d84ed96b4e03b"
+      "blob": "dbfab5b0669369bd271d46fbfcf156bd0ce6208f"
     },
     {
       "eip": 8304,
@@ -11962,7 +11975,7 @@
       "abstract": "Code can be prefixed with MAGIC bytes. MAGIC code is validated at CREATE time to ensure that it cannot execute invalid instructions, jump to invalid destinations, or underflow the data stack, that every return has a call to return from, and that within each subroutine the depth of the data stack at every instruction is the same on every execution. Stack overflow remains checked at run time, as…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "ae1c8a6ecf4c50ce5923e0c5f77ac02675403964"
+      "blob": "dc43fd22ffe62662d6834ccdbfe2f79800738bac"
     },
     {
       "eip": 8347,
@@ -12220,14 +12233,13 @@
       "created": "2026-07-18",
       "requires": [
         6110,
-        7251,
-        7732
+        7251
       ],
       "discussionsTo": "https://ethereum-magicians.org/t/eip-8365-bls-withdrawal-credential-retirement/29284",
       "abstract": "This EIP closes the inflow of the BLS_WITHDRAWAL_PREFIX (0x00) withdrawal credential type. Deposits that would create new validators with 0x00 credentials are not processed. Existing 0x00 validators are unaffected. They continue to validate, earn rewards, and accrue penalties. The BLSToExecutionChange operation remains available for conversion to 0x01 execution credentials. This is the first…",
       "track": "merge",
       "trackSource": "rule",
-      "blob": "6a1c1149dcd912aca3f53e25a29f38a2aa553270"
+      "blob": "940acfc465b8dfd8f15d3f0d8ec9645282e90f02"
     },
     {
       "eip": 8367,
@@ -12377,6 +12389,39 @@
       "blob": "7eec243ab691c80e18d3ad8a96546dccb31b8952"
     },
     {
+      "eip": 8394,
+      "title": "Post-quantum-ready deposit contract",
+      "description": "Predeploy fixed-size post-quantum validator deposit request contract on the EIP-7685 request bus",
+      "authors": [
+        {
+          "name": "Kevaundray Wedderburn",
+          "handle": "kevaundray"
+        },
+        {
+          "name": "Tom Wambsgans",
+          "handle": "tomWambsgans"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-08-23",
+      "requires": [
+        1559,
+        6110,
+        7002,
+        7251,
+        7685,
+        7997,
+        8483
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/pq-deposit/30728",
+      "abstract": "This EIP introduces a post-quantum validator deposit predeploy contract and a corresponding EIP-7685 request type. Initial deposits carry a lean eXtended Merkle Signature Scheme (leanXMSS) public key, credential metadata (intended for verifiable random function (VRF) data, as in EIP-8483), withdrawal credentials, an amount, and a leanXMSS proof of possession that the contract verifies and…",
+      "track": "merge",
+      "trackSource": "rule",
+      "blob": "8e0a46304ca458a0702264085f9a6705ff457163"
+    },
+    {
       "eip": 8397,
       "title": "Frame Authenticator Signatures",
       "description": "Adds a bounded, state-independent custom-authentication signature scheme to frame transactions.",
@@ -12404,8 +12449,8 @@
     },
     {
       "eip": 8425,
-      "title": "Quantum Freeze and Account Recovery",
-      "description": "Freezes protocol-validated secp256k1 signatures and recovers unmigrated accounts by seed proof.",
+      "title": "secp256k1 Retirement and Account Recovery",
+      "description": "Retires protocol-validated secp256k1 signatures and recovers unmigrated accounts by seed proof.",
       "authors": [
         {
           "name": "Liyi Guo",
@@ -12419,14 +12464,17 @@
       "requires": [
         2929,
         7702,
-        8141,
-        8298
+        7851,
+        7928,
+        8037,
+        8038,
+        8141
       ],
-      "discussionsTo": "https://ethereum-magicians.org/t/eip-8425-quantum-freeze-and-account-recovery/29770",
-      "abstract": "Before the freeze, owners can migrate to quantum-resistant wallet code at the same address through EIP-8298. The freeze rejects transactions carrying protocol-validated secp256k1 signatures and removes the ecRecover precompile. An owner who missed migration can install successor code at the same address with a hash-based zero-knowledge proof of the wallet seed.",
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-8425-secp256k1-retirement-and-account-recovery/29770",
+      "abstract": "Before activation, owners can keep their address and migrate to quantum-resistant wallet code through an ECDSA-disabled delegation under EIP-7851. Once the retirement rules take effect, clients reject transactions carrying protocol-validated secp256k1 signatures and remove the ecRecover precompile. An owner who missed migration can use a hash-based zero-knowledge proof of the wallet seed to set…",
       "track": "verge",
       "trackSource": "rule",
-      "blob": "c0b52434832b7408a64a5ba5421f23be31885d8b"
+      "blob": "52d4342f79a6251d6ff7d2e4b42479a6df0fd1b7"
     },
     {
       "eip": 8430,
@@ -12531,7 +12579,7 @@
       "abstract": "Not every computation needs 256 bits. Counters, offsets, lengths, and the inner loops of hashes and big-number arithmetic fit in 64, and the EVM makes them pay for 256 at every step. This proposal adds twenty-eight instructions that compute on the low 64 bits of their operands: each is the twin of an existing arithmetic, comparison, bitwise, or memory instruction — the same operation at the same…",
       "track": "splurge",
       "trackSource": "rule",
-      "blob": "aba4eeb7717a43c8da07a5b0bce73fdad85a944f"
+      "blob": "bfc701bcea81b2483a37447b079c6566dea9b753"
     },
     {
       "eip": 8449,
@@ -12554,7 +12602,7 @@
       "abstract": "This EIP adds an Engine API method, engine_proposalLookaheadUpdatedV1, with which a consensus layer client (CL) tells its execution layer client (EL) the slots, timestamps, fee recipients and target gas limits of the blocks its validators are scheduled to propose in the current and next epoch. It is a notice, not a command: it starts no build, names no parent block and changes no consensus rule…",
       "track": "merge",
       "trackSource": "rule",
-      "blob": "a9b08fd71b46780f836fdcb3909c7eb230459679"
+      "blob": "08b3054058baa31badda6a5aa3f7dcbc0d1244ed"
     },
     {
       "eip": 8450,
@@ -12739,6 +12787,10 @@
         {
           "name": "Ignacio Hagopian",
           "handle": "jsign"
+        },
+        {
+          "name": "Toni Wahrstätter",
+          "handle": "nerolation"
         }
       ],
       "status": "Draft",
@@ -12749,13 +12801,15 @@
         7002,
         7251,
         7685,
-        7732
+        7732,
+        7928,
+        7997
       ],
       "discussionsTo": "https://ethereum-magicians.org/t/eip-8483-post-quantum-material-registration/30186",
-      "abstract": "This EIP adds an EIP-7685 request type and a predeploy contract with which the execution address in a validator's withdrawal credentials can commit 72 bytes of post-quantum (PQ) material for that validator. The consensus layer records the registered material. How it validates requests and records that material is specified in the consensus-specs repository. A second request type and predeploy…",
+      "abstract": "This EIP adds an EIP-7685 request type and a predeploy contract with which the execution address in a validator's withdrawal credentials can commit 80 bytes of post-quantum (PQ) material for that validator. The consensus layer records the registered material. How it validates requests and records that material is specified in the consensus-specs repository. A second request type and predeploy…",
       "track": "merge",
       "trackSource": "rule",
-      "blob": "5f4a00ddba7e3fe97ed74466aa69422f2bec9a82"
+      "blob": "37f7b109e9dffd31afd109dfaebc1041113339c8"
     },
     {
       "eip": 8488,
@@ -12858,8 +12912,8 @@
     },
     {
       "eip": 8526,
-      "title": "SSZ Keccak Merkleization",
-      "description": "Keccak-256 based Merkleization for SSZ types",
+      "title": "SSZ SHAKE256/320 Merkleization",
+      "description": "SHAKE256 based Merkleization with 40-byte nodes for SSZ types",
       "authors": [
         {
           "name": "Etan Kissling",
@@ -12868,6 +12922,10 @@
         {
           "name": "Ben Adams",
           "handle": "benaadams"
+        },
+        {
+          "name": "Ivan Litteri",
+          "handle": "ilitteri"
         },
         {
           "name": "Tamaghna Choudhuri",
@@ -12887,11 +12945,11 @@
         7916,
         8016
       ],
-      "discussionsTo": "https://ethereum-magicians.org/t/eip-8526-ssz-keccak-merkleization/30554",
-      "abstract": "This EIP introduces a hash keyword for composite Simple Serialize (SSZ) types that names the hash function of their Merkleization, and defines Keccak-256 as an alternative to SHA-256. The Merkle tree shape and the generalized indices of a type do not depend on its hash function.",
+      "discussionsTo": "https://ethereum-magicians.org/t/ssz-shake256-320-merkleization/30554",
+      "abstract": "This EIP introduces a hash keyword for composite Simple Serialize (SSZ) types that names the hash function of their Merkleization, and defines SHAKE256/320 as an alternative to SHA-256. With SHAKE256/320, the chunks and nodes of a Merkle tree have 40 bytes.",
       "track": "verge",
       "trackSource": "rule",
-      "blob": "caf9e8071ec5d1fbf7f340cfda0b151ec94ad24e"
+      "blob": "62e135ad48625393403b7a42db34a5b3a5fee8cb"
     },
     {
       "eip": 8530,
@@ -12930,6 +12988,184 @@
       "track": "splurge",
       "trackSource": "rule",
       "blob": "3cd391bbf63ff7e0423c19c0d36d18d85082da50"
+    },
+    {
+      "eip": 8538,
+      "title": "Precompiles for SLH-DSA Verification",
+      "description": "Three precompiles verifying SLH-DSA signatures from a concatenated public key, signature, and trailing message",
+      "authors": [
+        {
+          "name": "Quantova Inc",
+          "handle": "quantova-inc"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-12-05",
+      "requires": [],
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-8800-precompiles-for-slh-dsa-verification/30620",
+      "abstract": "This EIP adds three precompiles that verify Stateless Hash-Based Digital Signature Algorithm (SLH-DSA) signatures as standardised in FIPS 205, at NIST security levels 1, 3 and 5. Each precompile takes a single concatenated input of the form pubkey ++ signature ++ message with no length prefixes, and returns a 32 byte word that is one on a valid signature and zero otherwise. The precompiles cover…",
+      "track": "splurge",
+      "trackSource": "rule",
+      "blob": "3f9e148b36d856fb5fb48f758cd3a779ef70780b"
+    },
+    {
+      "eip": 8558,
+      "title": "Post-Quantum Orbit Consensus",
+      "description": "Carry XMSS signatures in blocks directly by limiting attesters to the largest validators and a rotating sample of the rest",
+      "authors": [
+        {
+          "name": "Francesco D'Amato",
+          "handle": "fradamt"
+        },
+        {
+          "name": "Terence",
+          "handle": "terencechain"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-12-11",
+      "requires": [
+        7251,
+        7732,
+        8061,
+        8148,
+        8205,
+        8483,
+        8530
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718",
+      "abstract": "This EIP lets the consensus layer adopt post-quantum eXtended Merkle Signature Scheme (XMSS) signatures without proof aggregation. It builds on EIP-8530 and removes its attestation proofs. Instead, at most CORE_SIZE + ORBIT_SIZE validators attest in each epoch, and blocks carry their signatures directly. The core is made up of up to CORE_SIZE validators chosen by effective balance and is a…",
+      "track": "merge",
+      "trackSource": "rule",
+      "blob": "758f0f1c026ce33979311e77cfbd9895a04f497e"
+    },
+    {
+      "eip": 8560,
+      "title": "Temporarily Disable Attester Slashings",
+      "description": "Reject blocks that contain an attester slashing and ignore attester slashings received outside a block",
+      "authors": [
+        {
+          "name": "Nico Flaig",
+          "handle": "nflaig"
+        },
+        {
+          "name": "Enrico Del Fante",
+          "handle": "tbenr"
+        },
+        {
+          "name": "Potuz",
+          "handle": "potuz"
+        }
+      ],
+      "status": "Last Call",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-12-16",
+      "requires": [],
+      "lastCallDeadline": "2027-01-06",
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-8560-temporarily-disable-attester-slashings/30800",
+      "abstract": "From an activation epoch that each network sets, epoch 501248 on Ethereum mainnet, until the Izar upgrade, a node treats a beacon block as invalid if it contains an attester slashing, and ignores every attester slashing received outside a block. The state transition function and all data structures are unchanged, so the rule is a soft fork that node software enforces by default. Proposer…",
+      "track": "merge",
+      "trackSource": "rule",
+      "blob": "0fed8f6ae00536175cb0335a437d005561a485bd"
+    },
+    {
+      "eip": 8561,
+      "title": "Raise Maximum Effective Balance to 8192 ETH",
+      "description": "Let compounding validators opt in to a maximum effective balance of up to 8,192 ETH",
+      "authors": [
+        {
+          "name": "Francesco D'Amato",
+          "handle": "fradamt"
+        },
+        {
+          "name": "Justin Traglia",
+          "handle": "jtraglia"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-12-15",
+      "requires": [
+        7251
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-8561-raise-maximum-effective-balance-to-8192-eth/30802",
+      "abstract": "This EIP raises the maximum effective balance of a compounding validator from 2,048 ETH to 8,192 ETH. The increase is opt-in. A validator keeps the current maximum of 2,048 ETH unless its owner chooses a higher one.",
+      "track": "merge",
+      "trackSource": "rule",
+      "blob": "9e804d3778106cc3a0fec3c65ba7269f3ce5cc39"
+    },
+    {
+      "eip": 8565,
+      "title": "VOUCH Instruction for ecRecover",
+      "description": "Add an instruction that lets an account with code approve single signatures for ecRecover",
+      "authors": [
+        {
+          "name": "Toni Wahrstätter",
+          "handle": "nerolation"
+        },
+        {
+          "name": "Mario Vega",
+          "handle": "marioevz"
+        },
+        {
+          "name": "Carlos Perez",
+          "handle": "CPerezz"
+        },
+        {
+          "name": "lightclient",
+          "handle": "lightclient"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-12-17",
+      "requires": [
+        1153,
+        8151
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-8565-vouch-instruction-for-ecrecover/30828",
+      "abstract": "EIP-8151 makes the ecRecover precompile return empty output when the recovered address has code that is not an EIP-7702 delegation indicator. This EIP adds an instruction, VOUCH, that lets such an account make ecRecover return its address for a single signature. VOUCH behaves like TSTORE (EIP-1153) but writes to a separate vouch storage. Only the ecRecover precompile reads it. It lasts to the end…",
+      "track": "splurge",
+      "trackSource": "rule",
+      "blob": "6b57c0b7d5246c5dd8d4affc0ddfe1b0f649018f"
+    },
+    {
+      "eip": 8571,
+      "title": "Minimal Ethereum Keystore",
+      "description": "A shared contract that holds the keys of every account as rows and tells an account which of its keys signed",
+      "authors": [
+        {
+          "name": "Mislav Javor",
+          "handle": "oxshaman"
+        },
+        {
+          "name": "Chris Hunter",
+          "handle": "chunter-cb"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-12-16",
+      "requires": [
+        4337,
+        7562,
+        7702,
+        7851,
+        8141
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-8571-minimal-ethereum-keystore/30902",
+      "abstract": "> Work in progress. This draft is still changing. Any part of it, the interface included, can change. This EIP defines the Keystore, one contract on each chain that holds the keys of Ethereum accounts as rows id | config | authenticator. An authenticator is a contract that verifies signatures of one key type and answers with the id of the key that signed. Anyone can deploy one. Where the protocol…",
+      "track": "splurge",
+      "trackSource": "rule",
+      "blob": "93d98cc8e76dc88bae14aa07943008b0d1678b65"
     }
   ],
   "upgrades": [
@@ -13733,7 +13969,9 @@
         },
         {
           "network": "Hoodi",
-          "key": "hoodi"
+          "key": "hoodi",
+          "epoch": 143616,
+          "timestamp": 1797361944
         },
         {
           "network": "Mainnet",
@@ -13946,7 +14184,7 @@
         },
         {
           "eip": 7805,
-          "stage": "Scheduled",
+          "stage": "Declined",
           "section": "core"
         },
         {
@@ -13991,7 +14229,7 @@
         },
         {
           "eip": 8015,
-          "stage": "Considered",
+          "stage": "Scheduled",
           "section": "core"
         },
         {
@@ -14031,7 +14269,7 @@
         },
         {
           "eip": 8142,
-          "stage": "Proposed",
+          "stage": "Declined",
           "section": "core"
         },
         {
@@ -14041,7 +14279,7 @@
         },
         {
           "eip": 8148,
-          "stage": "Proposed",
+          "stage": "Considered",
           "section": "core"
         },
         {
@@ -14071,7 +14309,7 @@
         },
         {
           "eip": 8198,
-          "stage": "Considered",
+          "stage": "Declined",
           "section": "core"
         },
         {
@@ -14081,7 +14319,7 @@
         },
         {
           "eip": 8205,
-          "stage": "Proposed",
+          "stage": "Declined",
           "section": "core"
         },
         {
@@ -14156,7 +14394,7 @@
         },
         {
           "eip": 8365,
-          "stage": "Proposed",
+          "stage": "Scheduled",
           "section": "core"
         },
         {
@@ -14186,7 +14424,12 @@
         },
         {
           "eip": 8383,
-          "stage": "Proposed",
+          "stage": "Declined",
+          "section": "core"
+        },
+        {
+          "eip": 8483,
+          "stage": "Scheduled",
           "section": "core"
         }
       ]
@@ -15786,9 +16029,9 @@
     },
     {
       "eip": 1930,
-      "blob": "bfb1245e185189b287cbbf1f85909b8bfb2812ae",
-      "title": "CALLs with strict gas semantic. Revert if not enough gas available.",
-      "status": "Stagnant",
+      "blob": "7acc1487d25b4a37a5853ec14a2c8456d568e017",
+      "title": "Gas-Guaranteed CALL Variants",
+      "status": "Draft",
       "type": "Standards Track",
       "category": "Core"
     },
@@ -17569,9 +17812,9 @@
     },
     {
       "eip": 4758,
-      "blob": "df7433a9a0f56d5629e9ec2219623540590487ef",
+      "blob": "963bc4d1c449ee7d146378144263fe73fe00162c",
       "title": "Deactivate SELFDESTRUCT",
-      "status": "Stagnant",
+      "status": "Draft",
       "type": "Standards Track",
       "category": "Core"
     },
@@ -18974,8 +19217,8 @@
     },
     {
       "eip": 6493,
-      "blob": "7d12f8bf660e13cc15c0d28d2d227f0fb11961f2",
-      "title": "SSZ transaction signature scheme",
+      "blob": "d12251d5cfd6ac939a222aed21189802f00073c9",
+      "title": "SSZ signature scheme",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Core"
@@ -19619,7 +19862,7 @@
     },
     {
       "eip": 7495,
-      "blob": "607f199b91489a289502b748bb859b22cc669262",
+      "blob": "e9c7319f42957609795bccc54b300d115c682c56",
       "title": "SSZ ProgressiveContainer",
       "status": "Last Call",
       "type": "Standards Track",
@@ -20225,7 +20468,7 @@
     },
     {
       "eip": 7773,
-      "blob": "b855be6de54138e2a8fb0354101b222fc4683ebc",
+      "blob": "937c8bd90f16f4cd140de5fa32a5913ff966dbc7",
       "title": "Hardfork Meta - Glamsterdam",
       "status": "Last Call",
       "type": "Meta"
@@ -20436,7 +20679,7 @@
     },
     {
       "eip": 7851,
-      "blob": "38047cb96c8088206cbb87bb551017798d99a532",
+      "blob": "e267720a388ec68bc79d3fbde9f8b187cdc078a2",
       "title": "Code-Controlled EOA Delegation",
       "status": "Draft",
       "type": "Standards Track",
@@ -20632,7 +20875,7 @@
     },
     {
       "eip": 7916,
-      "blob": "9968de4a0057d616c32f2ebecc94bd9578d3a50c",
+      "blob": "d0e3600cde48f103f39a619101a2cce8b230817c",
       "title": "SSZ ProgressiveList",
       "status": "Last Call",
       "type": "Standards Track",
@@ -20866,7 +21109,7 @@
     },
     {
       "eip": 7979,
-      "blob": "f5b81b90f39bef718407e736fd40c1700e572b42",
+      "blob": "91bdd855a4518196ddfb7860adb65e9e9b22992a",
       "title": "Call and Return Opcodes for the EVM",
       "status": "Review",
       "type": "Standards Track",
@@ -20953,7 +21196,7 @@
     },
     {
       "eip": 8016,
-      "blob": "6ca85810c9f636672298bf4849ca1f0ed0081b17",
+      "blob": "526c513184d2bf8cb2397ad9474517fc751602f6",
       "title": "SSZ CompatibleUnion",
       "status": "Draft",
       "type": "Standards Track",
@@ -21160,7 +21403,7 @@
     },
     {
       "eip": 8081,
-      "blob": "3e65690f78221f358d980cbb33ea843e21bc9e7d",
+      "blob": "2f9a1e645b7e91941a8d4b7734ac6c2023272465",
       "title": "Hardfork Meta - Hegotá",
       "status": "Draft",
       "type": "Meta"
@@ -21299,7 +21542,7 @@
     },
     {
       "eip": 8141,
-      "blob": "8fbadd9b1da43994ef8a12da5bc89580b4f8c65c",
+      "blob": "0038a5c3fe6a9f2606a06bfad3cf1c0c4fd0721d",
       "title": "Frame Transaction",
       "status": "Draft",
       "type": "Standards Track",
@@ -21339,7 +21582,7 @@
     },
     {
       "eip": 8151,
-      "blob": "bfcb2927fa556bcf39b460b6144994d5513f6d70",
+      "blob": "7579d18427a0419ca8e570b1cba7ea2ee86bec7b",
       "title": "Account Code Restricted ecRecover",
       "status": "Draft",
       "type": "Standards Track",
@@ -21371,7 +21614,7 @@
     },
     {
       "eip": 8173,
-      "blob": "235f97a2bc187e6c82dbd6ec3d3be18213561252",
+      "blob": "50bcbd7b8b1e1370c16eb847c68fe4a8d1ee5b1d",
       "title": "Foundations of EVM Control Flow",
       "status": "Review",
       "type": "Informational"
@@ -21466,7 +21709,7 @@
     },
     {
       "eip": 8209,
-      "blob": "31e4310b7f092b58223d7db8bb305293c230ce2f",
+      "blob": "b7c1034f4a751a8f3ad603aeab7cc0e24ff2f2bf",
       "title": "Commit-Reveal Transaction Frames",
       "status": "Draft",
       "type": "Standards Track",
@@ -21522,7 +21765,7 @@
     },
     {
       "eip": 8250,
-      "blob": "dbf71e94c81be44651f3b17efc2a55db3a6afd0b",
+      "blob": "8ac4d468f08d04aa2902c8ac1fbbe6e8f31dcf23",
       "title": "Keyed Nonces for Frame Transactions",
       "status": "Draft",
       "type": "Standards Track",
@@ -21656,7 +21899,7 @@
     },
     {
       "eip": 8298,
-      "blob": "16ced66a7dcfd12fa1c05590fb0d84ed96b4e03b",
+      "blob": "dbfab5b0669369bd271d46fbfcf156bd0ce6208f",
       "title": "SETCODEFROM Code Reuse Instruction",
       "status": "Draft",
       "type": "Standards Track",
@@ -21712,7 +21955,7 @@
     },
     {
       "eip": 8337,
-      "blob": "ae1c8a6ecf4c50ce5923e0c5f77ac02675403964",
+      "blob": "dc43fd22ffe62662d6834ccdbfe2f79800738bac",
       "title": "Validated EVM Code",
       "status": "Draft",
       "type": "Standards Track",
@@ -21776,7 +22019,7 @@
     },
     {
       "eip": 8365,
-      "blob": "6a1c1149dcd912aca3f53e25a29f38a2aa553270",
+      "blob": "940acfc465b8dfd8f15d3f0d8ec9645282e90f02",
       "title": "Disallow new 0x00 validators",
       "status": "Draft",
       "type": "Standards Track",
@@ -21854,6 +22097,14 @@
       "category": "Core"
     },
     {
+      "eip": 8394,
+      "blob": "8e0a46304ca458a0702264085f9a6705ff457163",
+      "title": "Post-quantum-ready deposit contract",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
       "eip": 8397,
       "blob": "be65e05c5b4a8ce99075663f4e4c6099ebf19206",
       "title": "Frame Authenticator Signatures",
@@ -21879,8 +22130,8 @@
     },
     {
       "eip": 8425,
-      "blob": "c0b52434832b7408a64a5ba5421f23be31885d8b",
-      "title": "Quantum Freeze and Account Recovery",
+      "blob": "52d4342f79a6251d6ff7d2e4b42479a6df0fd1b7",
+      "title": "secp256k1 Retirement and Account Recovery",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Core"
@@ -21919,7 +22170,7 @@
     },
     {
       "eip": 8442,
-      "blob": "aba4eeb7717a43c8da07a5b0bce73fdad85a944f",
+      "blob": "bfc701bcea81b2483a37447b079c6566dea9b753",
       "title": "64-bit Opcodes for the EVM",
       "status": "Draft",
       "type": "Standards Track",
@@ -21927,7 +22178,7 @@
     },
     {
       "eip": 8449,
-      "blob": "a9b08fd71b46780f836fdcb3909c7eb230459679",
+      "blob": "08b3054058baa31badda6a5aa3f7dcbc0d1244ed",
       "title": "Engine API Proposal Lookahead",
       "status": "Draft",
       "type": "Standards Track",
@@ -21990,7 +22241,7 @@
     },
     {
       "eip": 8483,
-      "blob": "5f4a00ddba7e3fe97ed74466aa69422f2bec9a82",
+      "blob": "37f7b109e9dffd31afd109dfaebc1041113339c8",
       "title": "Post-Quantum Material Registration",
       "status": "Draft",
       "type": "Standards Track",
@@ -22038,8 +22289,8 @@
     },
     {
       "eip": 8526,
-      "blob": "caf9e8071ec5d1fbf7f340cfda0b151ec94ad24e",
-      "title": "SSZ Keccak Merkleization",
+      "blob": "62e135ad48625393403b7a42db34a5b3a5fee8cb",
+      "title": "SSZ SHAKE256/320 Merkleization",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Core"
@@ -22048,6 +22299,62 @@
       "eip": 8530,
       "blob": "3cd391bbf63ff7e0423c19c0d36d18d85082da50",
       "title": "Post-Quantum Consensus Signatures",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
+      "eip": 8538,
+      "blob": "3f9e148b36d856fb5fb48f758cd3a779ef70780b",
+      "title": "Precompiles for SLH-DSA Verification",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
+      "eip": 8558,
+      "blob": "758f0f1c026ce33979311e77cfbd9895a04f497e",
+      "title": "Post-Quantum Orbit Consensus",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
+      "eip": 8559,
+      "blob": "64b128b62c2809b876f39e0dc2bf9582579fd25d",
+      "title": "leanXMSS Signing Protection Interchange",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Interface"
+    },
+    {
+      "eip": 8560,
+      "blob": "0fed8f6ae00536175cb0335a437d005561a485bd",
+      "title": "Temporarily Disable Attester Slashings",
+      "status": "Last Call",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
+      "eip": 8561,
+      "blob": "9e804d3778106cc3a0fec3c65ba7269f3ce5cc39",
+      "title": "Raise Maximum Effective Balance to 8192 ETH",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
+      "eip": 8565,
+      "blob": "6b57c0b7d5246c5dd8d4affc0ddfe1b0f649018f",
+      "title": "VOUCH Instruction for ecRecover",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
+      "eip": 8571,
+      "blob": "93d98cc8e76dc88bae14aa07943008b0d1678b65",
+      "title": "Minimal Ethereum Keystore",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Core"
