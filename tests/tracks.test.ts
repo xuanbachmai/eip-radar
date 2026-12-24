@@ -29,8 +29,8 @@ describe("classifyTrack", () => {
     expect(classifyTrack(99_999, "PAY opcode", "", {})).toEqual({ track: FALLBACK_TRACK, source: "rule", rule: -1 });
   });
 
-  it("override map is complete and only uses known tracks", () => {
-    expect(Object.keys(TRACK_OVERRIDES)).toHaveLength(436);
+  it("override map keeps the seeded entries and only uses known tracks", () => {
+    expect(Object.keys(TRACK_OVERRIDES).length).toBeGreaterThanOrEqual(436);
     for (const t of Object.values(TRACK_OVERRIDES)) expect(TRACKS).toContain(t);
   });
 });

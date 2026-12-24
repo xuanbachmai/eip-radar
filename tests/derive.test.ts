@@ -7,7 +7,8 @@ import { freshnessLevel, relativeTime, toCsv } from "../lib/format";
 import { buildRows } from "../lib/rows";
 import { TRACKS, type ChangeEvent, type CoreEip, type Snapshot } from "../lib/types";
 
-const snapshot = JSON.parse(readFileSync(join(__dirname, "../data/snapshot.json"), "utf8")) as Snapshot;
+// Frozen real data: live data changes under us, so facts are only asserted against this sample.
+const snapshot = JSON.parse(readFileSync(join(__dirname, "fixtures/snapshot-2026-09-30.json"), "utf8")) as Snapshot;
 const e7732 = snapshot.eips.find((e) => e.eip === 7732)!;
 
 describe("statusHistory", () => {
