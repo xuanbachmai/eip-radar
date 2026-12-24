@@ -55,12 +55,15 @@ async function loadLive(): Promise<SiteData> {
   }
 }
 
-const cachedLive = unstable_cache(loadLive, ["site-data-v1"], { revalidate: REVALIDATE_SECONDS, tags: [DATA_TAG] });
+// Vercel keeps the data cache across deployments. Keying on the committed data makes a deploy that
+// carries a new snapshot or change log start fresh instead of serving the old entry for up to 6 h.
+const cachedLive = (committedKey: string) =>
+  unstable_cache(loadLive, ["site-data-v2", committedKey], { revalidate: REVALIDATE_SECONDS, tags: [DATA_TAG] })();
 
 export const getSiteData = cache(async (): Promise<SiteData> => {
+  const c = await loadCommitted();
   if (offline()) {
-    const c = await loadCommitted();
     return { ...c, checkedAt: c.snapshot.generatedAt, mode: "committed" };
   }
-  return cachedLive();
+  return cachedLive(`${c.snapshot.source.commitSha}:${c.snapshot.generatedAt}:${c.changes.length}`);
 });
