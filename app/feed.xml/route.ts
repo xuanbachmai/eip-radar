@@ -12,11 +12,11 @@ export async function GET(req: Request) {
   const events = [...changes].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 100);
 
   const items = events
-    .map((e, i) => {
+    .map((e) => {
       const d = describeEvent(e, (s) => names.get(s) ?? s);
       const title = `${d.eip ? `EIP-${d.eip} ` : ""}${d.subject ? `${d.subject}: ` : ""}${d.text}`;
       const link = d.eip ? `${origin}/eips/${d.eip}` : "upgrade" in e ? `${origin}/upgrades/${e.upgrade}` : origin;
-      const guid = `${e.commit}:${e.type}:${"eip" in e ? e.eip : ""}:${"upgrade" in e ? e.upgrade : ""}:${"network" in e ? e.network : ""}:${i}`;
+      const guid = `${e.commit}:${e.type}:${"eip" in e ? e.eip : ""}:${"upgrade" in e ? e.upgrade : ""}:${"network" in e ? e.network : ""}`;
       return `    <item>
       <title>${esc(title)}</title>
       <link>${esc(link)}</link>

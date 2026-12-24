@@ -79,6 +79,18 @@ known upgrade is missing.
 - **Vercel Cron**: `vercel.json` calls `/api/refresh?force=1` once a day (the Hobby plan only allows daily crons). The 6 h cadence comes from the GitHub Action, because each data commit triggers a redeploy. If you set `CRON_SECRET`, cron calls are accepted without the throttle.
 - **Feeds**: `/feed.xml` (RSS) and `/api/changes` (JSON, filterable by `eip`, `type`, `limit`).
 
+### If the snapshot Action fails
+
+Run `gh run list --workflow snapshot` and read the failing log. After fixing it, recover the missed
+history with the time of the last good sync (`source.committedAt` in `data/snapshot.json`):
+
+```bash
+gh workflow run snapshot -f backfill_since=2026-12-10T21:16:50Z
+```
+
+The Action validates new data with `tests/live-data.test.ts`, which checks structure only. Never
+assert a fact about a specific EIP against `data/`; use `tests/fixtures` for that.
+
 ## Caveats
 
 - The pipeline flow chart infers each EIP's path from its current status. The repo records where an

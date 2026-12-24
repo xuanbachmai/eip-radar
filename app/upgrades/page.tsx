@@ -14,17 +14,18 @@ import { fmtDate } from "@/lib/format";
 import { ageGroups, timelineColumns, trackMix } from "@/lib/views";
 
 export const revalidate = 21600;
-export const metadata: Metadata = { title: "Upgrades", description: "Every Ethereum network upgrade from Homestead to Hegotá, with its Core EIPs." };
+export const metadata: Metadata = { title: "Upgrades", description: "Every Ethereum network upgrade since Homestead, with its Core EIPs." };
 
 export default async function UpgradesPage() {
   const { snapshot: s } = await getSiteData();
   const now = Date.now();
   const eips = eipMap(s);
   const list = [...s.upgrades].reverse();
+  const latest = list.find((u) => u.kind === "meta")?.name ?? "today";
 
   return (
     <HighlightProvider>
-      <PageHeader eyebrow="Network upgrades" title="From Homestead to Hegotá">
+      <PageHeader eyebrow="Network upgrades" title={`From Homestead to ${latest}`}>
         Pre-Berlin membership is static; Dencun onward is parsed from the Hardfork Meta EIPs on every sync, including inclusion stages
         (EIP-7723) and activation tables.
       </PageHeader>

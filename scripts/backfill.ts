@@ -1,4 +1,4 @@
-// pnpm backfill [--days 90]
+// pnpm backfill [--days 90 | --since 2026-12-10T21:16:50Z]
 // Rebuild change events from ethereum/EIPs commit history so the feed and status-history strips
 // have depth from day one. Needs GITHUB_TOKEN (one API call per commit touching EIPS/).
 //   - status_change / new_eip: from `status:` / `category:` lines in each commit's patch
@@ -47,7 +47,8 @@ interface CommitDetail {
   files?: { filename: string; status: string; patch?: string; previous_filename?: string }[];
 }
 
-const since = new Date(Date.now() - days * 86_400_000).toISOString();
+const sinceArg = process.argv.includes("--since") ? process.argv[process.argv.indexOf("--since") + 1] : undefined;
+const since = new Date(sinceArg ?? Date.now() - days * 86_400_000).toISOString();
 const list: CommitListItem[] = [];
 for (let page = 1; ; page++) {
   const batch = await api<CommitListItem[]>(`commits?sha=master&path=EIPS&since=${since}&per_page=100&page=${page}`);
@@ -55,7 +56,7 @@ for (let page = 1; ; page++) {
   if (batch.length < 100) break;
 }
 list.reverse(); // oldest first
-console.log(`${list.length} commits touching EIPS/ in the last ${days} days`);
+console.log(`${list.length} commits touching EIPS/ since ${since}`);
 
 const events: ChangeEvent[] = [];
 const coreEipsArr = snapshot.eips;
@@ -75,7 +76,8 @@ for (const [i, item] of list.entries()) {
       const from = /^-status:\s*(.+)$/m.exec(f.patch)?.[1]?.trim();
       const to = /^\+status:\s*(.+)$/m.exec(f.patch)?.[1]?.trim();
       const becameCore = /^\+category:\s*Core\s*$/im.test(f.patch);
-      if (f.status === "added" || (becameCore && !/^-category:\s*Core\s*$/im.test(f.patch))) {
+      // An added file counts only if it was Core from the start; otherwise it is new when it becomes Core.
+      if (becameCore && !/^-category:\s*Core\s*$/im.test(f.patch)) {
         events.push({ ...base, type: "new_eip", eip: n, title, track: track(n, title), status: to ?? "Draft" });
       } else if (from && to && from !== to) {
         events.push({ ...base, type: "status_change", eip: n, title, track: track(n, title), from, to });

@@ -36,6 +36,7 @@ export default async function Dashboard() {
   const nextTestnet = next?.activations
     .filter((a) => a.key !== "mainnet" && a.timestamp && a.timestamp * 1000 > now)
     .sort((a, b) => a.timestamp! - b.timestamp!)[0];
+  const testnetsDone = (next?.activations ?? []).filter((a) => a.key !== "mainnet" && a.timestamp && a.timestamp * 1000 <= now);
   const readiness = STATUS_ORDER.map((st) => ({ status: st, n: scheduled.filter((m) => m.status === st).length })).filter((r) => r.n);
   const mix = TRACKS.map((t) => ({ t, n: scheduled.filter((m) => m.track === t).length })).filter((x) => x.n);
 
@@ -86,7 +87,11 @@ export default async function Dashboard() {
                 <div>
                   <div className="eyebrow">Mainnet</div>
                   <div className="mt-1 text-2xl font-semibold sm:text-3xl">not set</div>
-                  <div className="mt-0.5 text-xs text-muted">set by client teams after testnets</div>
+                  <div className="mt-0.5 text-xs text-muted">
+                    {testnetsDone.length
+                      ? `live on ${testnetsDone.map((a) => `${a.network} since ${fmtDate(a.timestamp!)}`).join(", ")}`
+                      : "set by client teams after testnets"}
+                  </div>
                 </div>
               )}
               {nextTestnet ? <Countdown ts={nextTestnet.timestamp!} label={`${nextTestnet.network} · ${fmtDateTimeUtc(nextTestnet.timestamp!)}`} /> : null}
@@ -128,9 +133,7 @@ export default async function Dashboard() {
           <Section id="tracks" eyebrow="Roadmap" title="Status by track" aside={<Link href="/tracks">All tracks →</Link>}>
             <TrackStatusMatrix
               rows={matrixRows(s.eips)}
-              caption={`Splurge holds ${sum.byTrack.splurge} of ${sum.total} Core EIPs; Scourge is the youngest track, with ${
-                sum.trackStatus.scourge.Draft + sum.trackStatus.scourge.Review
-              } of its ${sum.byTrack.scourge} in Draft or Review.`}
+              caption={`Splurge holds ${sum.byTrack.splurge} of ${sum.total} Core EIPs; ${sum.inMotion} across all tracks are still in motion.`}
             />
           </Section>
           <Section id="last-call" eyebrow="Closing soon" title="Last Call">
