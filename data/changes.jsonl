@@ -271,7 +271,6 @@
 {"at":"2026-12-11T10:30:19.000Z","commit":"3f9cc33cc3e4841f1f2a309387568750fd919af0","source":"backfill","type":"new_eip","eip":8394,"title":"Post-quantum-ready deposit contract","track":"merge","status":"Draft"}
 {"at":"2026-12-15T13:24:20.000Z","commit":"92808c5065daa5690cd46c1e6973bd30e8ae6be2","source":"backfill","type":"new_eip","eip":8558,"title":"Post-Quantum Orbit Consensus","track":"merge","status":"Draft"}
 {"at":"2026-12-15T16:11:16.000Z","commit":"4dd743554f61b153d43112104d1d2df3217e9083","source":"backfill","type":"status_change","eip":1930,"title":"Gas-Guaranteed CALL Variants","track":"splurge","from":"Stagnant","to":"Draft"}
-{"at":"2026-12-16T15:55:20.000Z","commit":"50771581cadde81b95d89440f5a08b980e441f5e","source":"backfill","type":"new_eip","eip":8560,"title":"Temporarily Disable Attester Slashings","track":"merge","status":"Draft"}
 {"at":"2026-12-16T15:56:43.000Z","commit":"7dcb5d6f9035d9b0316f1c62680096a52b712fac","source":"backfill","type":"new_eip","eip":8561,"title":"Raise Maximum Effective Balance to 8192 ETH","track":"merge","status":"Draft"}
 {"at":"2026-12-16T17:54:49.000Z","commit":"c18f16f1f52ca697996b6070242aa6bcff89af4a","source":"backfill","type":"new_eip","eip":8538,"title":"Precompiles for SLH-DSA Verification","track":"splurge","status":"Draft"}
 {"at":"2026-12-18T13:55:31.000Z","commit":"b178fd67360d5bb959d84e14b53813dd93d3db71","source":"backfill","type":"new_eip","eip":8565,"title":"VOUCH Instruction for ecRecover","track":"splurge","status":"Draft"}

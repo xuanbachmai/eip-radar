@@ -76,7 +76,8 @@ for (const [i, item] of list.entries()) {
       const from = /^-status:\s*(.+)$/m.exec(f.patch)?.[1]?.trim();
       const to = /^\+status:\s*(.+)$/m.exec(f.patch)?.[1]?.trim();
       const becameCore = /^\+category:\s*Core\s*$/im.test(f.patch);
-      if (f.status === "added" || (becameCore && !/^-category:\s*Core\s*$/im.test(f.patch))) {
+      // An added file counts only if it was Core from the start; otherwise it is new when it becomes Core.
+      if (becameCore && !/^-category:\s*Core\s*$/im.test(f.patch)) {
         events.push({ ...base, type: "new_eip", eip: n, title, track: track(n, title), status: to ?? "Draft" });
       } else if (from && to && from !== to) {
         events.push({ ...base, type: "status_change", eip: n, title, track: track(n, title), from, to });
