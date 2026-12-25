@@ -25,7 +25,7 @@ export function SinceLastVisit({ times }: { times: string[] }) {
 
   if (count === null) return null;
   return (
-    <span className="rounded-full border border-line-strong px-2 py-0.5 text-xs" data-testid="since-last-visit">
+    <span className="rounded-full border border-line-strong px-2 py-0.5 text-[15px]" data-testid="since-last-visit">
       {count === 0 ? "Nothing new since your last visit" : `${count} change${count === 1 ? "" : "s"} since your last visit`}
     </span>
   );

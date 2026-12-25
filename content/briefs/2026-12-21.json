@@ -1,0 +1,38 @@
+{
+  "week": "2026-12-21",
+  "status": "approved",
+  "title": "Ethereum is set to switch off its mass slashing penalty on 7 January",
+  "summary": "A proposal published on 16 December is already in Last Call with a mainnet start date. It closes a route by which one broken signature could wrongly punish up to 131,072 validators.",
+  "items": [
+    {
+      "eip": 8560,
+      "headline": "Attester slashing pauses until the Izar upgrade",
+      "what": "From 7 January 2027 at 06:27 UTC, nodes that follow this rule reject any block containing an attester slashing, the penalty for validators that sign two conflicting votes. The penalty returns at the later Izar upgrade, when validators move to new signatures.",
+      "why": "Today one forged proof can punish a whole group of validators at once. If the BLS signatures behind those votes were ever weakened, by new mathematics or a quantum computer, recovering a single key could slash up to 131,072 honest validators. Losing more than a third of the stake that way would stop Ethereum from finalising. Pausing the penalty removes that target.",
+      "certainty": "In Last Call until 6 January 2027. The start date is set in the EIP.",
+      "size": "high",
+      "sizeReason": "It changes a core security rule on mainnet, within weeks.",
+      "deadline": "2027-01-07T06:27:35Z",
+      "impact": {
+        "stakers": {
+          "change": "Conflicting votes signed while the pause is on cannot be slashed. Penalties for proposing conflicting blocks still apply.",
+          "action": "Keep slashing protection running."
+        },
+        "nodes": {
+          "change": "Updated nodes enforce the rule by default. Older nodes still follow the chain while most of the stake enforces it.",
+          "action": "Check whether your consensus client has a release for this, and update before 7 January."
+        }
+      },
+      "sources": [
+        {
+          "label": "EIP-8560 text",
+          "url": "https://eips.ethereum.org/EIPS/eip-8560"
+        },
+        {
+          "label": "Discussion",
+          "url": "https://ethereum-magicians.org/t/eip-8560-temporarily-disable-attester-slashings/30800"
+        }
+      ]
+    }
+  ]
+}

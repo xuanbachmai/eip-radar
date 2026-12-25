@@ -35,7 +35,7 @@ export function TrackStatusMatrix({ rows, caption }: { rows: MatrixRow[]; captio
 
 function MatrixSvg({ width, rows }: { width: number; rows: MatrixRow[] }) {
   const tip = useTooltip();
-  const labelW = width < 480 ? 74 : 96;
+  const labelW = width < 480 ? 92 : 112;
   const totalW = 44;
   const barW = width - labelW - totalW;
   const rowH = 30;
@@ -57,7 +57,7 @@ function MatrixSvg({ width, rows }: { width: number; rows: MatrixRow[] }) {
           <g key={r.track}>
             <Link href={`/tracks/${r.track}`}>
               <circle cx={6} cy={y + barH / 2} r={4} fill={trackColor(r.track)} />
-              <text x={16} y={y + barH / 2} dominantBaseline="middle" fontSize={12} fill="var(--fg)">
+              <text x={16} y={y + barH / 2} dominantBaseline="middle" fontSize={15} fill="var(--fg)">
                 {TRACK_LABEL[r.track]}
               </text>
             </Link>
@@ -91,7 +91,7 @@ function MatrixSvg({ width, rows }: { width: number; rows: MatrixRow[] }) {
                       x={x0 + 4}
                       y={y + barH / 2}
                       dominantBaseline="middle"
-                      fontSize={10}
+                      fontSize={13}
                       className="num pointer-events-none"
                       fill={s === "Final" || s === "Last Call" ? "var(--surface)" : "var(--fg)"}
                     >
@@ -101,7 +101,7 @@ function MatrixSvg({ width, rows }: { width: number; rows: MatrixRow[] }) {
                 </g>
               );
             })}
-            <text x={width} y={y + barH / 2} dominantBaseline="middle" textAnchor="end" fontSize={12} className="num" fill="var(--muted)">
+            <text x={width} y={y + barH / 2} dominantBaseline="middle" textAnchor="end" fontSize={15} className="num" fill="var(--muted)">
               {r.total}
             </text>
           </g>

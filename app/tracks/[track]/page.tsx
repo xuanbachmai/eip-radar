@@ -48,24 +48,26 @@ export default async function TrackPage({ params }: Params) {
 
   return (
     <>
-      <nav className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label="Tracks">
+      <PageHeader
+        nav={
+      <nav className="flex flex-wrap gap-x-5 gap-y-1" aria-label="Tracks">
         {TRACKS.map((x) => (
-          <Link key={x} href={`/tracks/${x}`} aria-current={x === t ? "page" : undefined} className={x === t ? "font-semibold" : "text-muted no-underline hover:underline"}>
+          <Link key={x} href={`/tracks/${x}`} aria-current={x === t ? "page" : undefined} className={x === t ? "font-semibold no-underline shadow-[0_4px_0_var(--sheet-ink)]" : ""}>
             {TRACK_META[x].label}
           </Link>
         ))}
       </nav>
-      <PageHeader
-        eyebrow="Roadmap track"
+        }
         title={
-          <span className="inline-flex items-center gap-3">
-            <span aria-hidden className="inline-block h-5 w-5 rounded-full" style={{ backgroundColor: trackColor(t) }} />
+          <span className="block">
             {TRACK_META[t].label}
+            <span aria-hidden className="mt-4 block h-3 w-40 border-2 border-sheet-ink" style={{ backgroundColor: trackColor(t) }} />
           </span>
         }
       >
         {TRACK_META[t].summary}.
       </PageHeader>
+      <div className="wrap pt-10">
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <Stat label="Core EIPs" value={mine.length} />
@@ -80,11 +82,11 @@ export default async function TrackPage({ params }: Params) {
         </Section>
       ) : null}
 
-      <Section id="deps" eyebrow="requires" title="Dependency graph">
+      <Section id="deps" title="Dependency graph">
         <DependencyGraph eips={graphData(s)} filters={graphFilters(s)} initial={`track:${t}`} />
       </Section>
 
-      <Section id="creation" eyebrow="Inflow" title="Created per year">
+      <Section id="creation" title="Created per year">
         <CreationStream all={creationByYear(mine, [t])} survivors={creationByYear(mine, [t], true)} currentYear={year} />
       </Section>
 
@@ -98,7 +100,7 @@ export default async function TrackPage({ params }: Params) {
                 const m = ms.get(e.eip);
                 const latest = m?.[m.length - 1];
                 return (
-                  <li key={e.eip} className="grid grid-cols-[72px_1fr] items-baseline gap-x-3 gap-y-1 py-2 text-sm sm:grid-cols-[72px_1fr_110px_200px]">
+                  <li key={e.eip} className="grid grid-cols-[72px_1fr] items-baseline gap-x-3 gap-y-1 py-2 text-[16px] sm:grid-cols-[72px_1fr_110px_200px]">
                     <EipNumber n={e.eip} />
                     <span className="min-w-0">{e.title}</span>
                     <span className="col-start-2 sm:col-start-auto">
@@ -119,6 +121,7 @@ export default async function TrackPage({ params }: Params) {
           </Section>
         );
       })}
+      </div>
     </>
   );
 }

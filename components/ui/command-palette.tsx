@@ -49,7 +49,7 @@ export function CommandPalette() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-8 items-center gap-2 rounded border border-line px-2 text-sm text-muted hover:border-line-strong hover:text-fg"
+        className="inline-flex h-8 items-center gap-2 border border-line px-2 text-[16px] text-muted hover:border-line-strong hover:text-fg"
         aria-label="Search EIPs, upgrades and tracks"
         data-testid="palette-open"
       >
@@ -58,14 +58,14 @@ export function CommandPalette() {
           <path d="M10.5 10.5L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
         <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden rounded border border-line px-1 font-mono text-[10px] sm:inline">⌘K</kbd>
+        <kbd className="hidden border border-line px-1 font-mono text-[15px] sm:inline">⌘K</kbd>
       </button>
       <dialog
         ref={dialog}
         onClose={() => setOpen(false)}
         onClick={(e) => e.target === dialog.current && setOpen(false)}
         aria-label="Quick search"
-        className="mx-auto mt-[12vh] w-[min(640px,calc(100vw-32px))] rounded-md border border-line-strong bg-surface p-0 text-fg shadow-2xl"
+        className="mx-auto mt-[12vh] w-[min(640px,calc(100vw-32px))] border border-line-strong bg-surface p-0 text-fg shadow-2xl"
       >
         {open ? (
           <div>
@@ -94,8 +94,8 @@ export function CommandPalette() {
               data-testid="palette-input"
             />
             <ul id="palette-results" role="listbox" className="max-h-[50vh] overflow-y-auto py-1">
-              {!index && q ? <li className="px-4 py-2 text-sm text-muted">Loading index…</li> : null}
-              {index && hits.length === 0 ? <li className="px-4 py-2 text-sm text-muted">No matches.</li> : null}
+              {!index && q ? <li className="px-4 py-2 text-[16px] text-muted">Loading index…</li> : null}
+              {index && hits.length === 0 ? <li className="px-4 py-2 text-[16px] text-muted">No matches.</li> : null}
               {hits.map((h, i) => (
                 <li
                   key={h.href}
@@ -104,22 +104,22 @@ export function CommandPalette() {
                   aria-selected={i === active}
                   onMouseEnter={() => setActive(i)}
                   onClick={() => go(h)}
-                  className={`flex cursor-pointer items-center gap-3 px-4 py-2 text-sm ${i === active ? "bg-surface-2" : ""}`}
+                  className={`flex cursor-pointer items-center gap-3 px-4 py-2 text-[16px] ${i === active ? "bg-surface-2" : ""}`}
                 >
-                  <span className="w-16 shrink-0 font-mono text-[10px] uppercase tracking-wide text-muted">{h.kind}</span>
+                  <span className="w-16 shrink-0 text-[15px] font-medium text-muted">{h.kind}</span>
                   {h.track ? <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: trackColor(h.track as Track) }} /> : null}
                   <span className="num shrink-0 font-semibold">{h.label}</span>
                   {h.detail ? <span className="min-w-0 truncate">{h.detail}</span> : null}
                   {h.status ? (
-                    <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs text-muted">
-                      <span aria-hidden className="h-2 w-2 rounded-[2px]" style={{ backgroundColor: statusColor(h.status) }} />
+                    <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-[15px] text-muted">
+                      <span aria-hidden className="h-2 w-2" style={{ backgroundColor: statusColor(h.status) }} />
                       {h.status}
                     </span>
                   ) : null}
                 </li>
               ))}
             </ul>
-            <div className="flex gap-4 border-t border-line px-4 py-2 font-mono text-[10px] text-muted">
+            <div className="flex gap-4 border-t border-line px-4 py-2 font-mono text-[15px] text-muted">
               <span>↑↓ move</span>
               <span>↵ open</span>
               <span>esc close</span>

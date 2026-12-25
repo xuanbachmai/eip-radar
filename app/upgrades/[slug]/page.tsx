@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { UpgradeRoute } from "@/components/brief/upgrade-route";
 import { InclusionBoard } from "@/components/dashboard/inclusion-board";
 import { EipNumber, StagePill, StatusPill, TrackPill } from "@/components/ui/pills";
 import { PageHeader, Section, Stat } from "@/components/ui/stat";
@@ -43,22 +44,25 @@ export default async function UpgradePage({ params }: Params) {
   const ts = mainnetTimestamp(u);
   const mix = trackMix(u, eips);
   const others = u.eips.filter((m) => !eips.has(m.eip));
-  const idx = s.upgrades.findIndex((x) => x.slug === u.slug);
-  const [prev, next] = [s.upgrades[idx - 1], s.upgrades[idx + 1]];
+  // An undated blob fork has no known place in the order, so it is never shown as before or after.
+  const ordered = s.upgrades.filter((x) => x.slug === u.slug || x.kind !== "bpo" || mainnetTimestamp(x) !== undefined);
+  const idx = ordered.findIndex((x) => x.slug === u.slug);
+  const [prev, next] = u.kind === "bpo" && !ts ? [] : [ordered[idx - 1], ordered[idx + 1]];
   const index = new Map(s.index.map((i) => [i.eip, i]));
 
   return (
     <>
-      <nav className="mb-4 flex justify-between text-sm text-muted" aria-label="Adjacent upgrades">
-        {prev ? <Link href={`/upgrades/${prev.slug}`}>← {prev.name}</Link> : <span />}
-        {next ? <Link href={`/upgrades/${next.slug}`}>{next.name} →</Link> : <span />}
-      </nav>
       <PageHeader
-        eyebrow={u.kind === "bpo" ? "Blob-parameter-only fork" : u.kind === "legacy" ? "Network upgrade · static membership" : `Network upgrade · Hardfork Meta EIP-${u.metaEip}`}
+        nav={
+          <nav className="flex flex-wrap justify-between gap-x-6" aria-label="Adjacent upgrades">
+            {prev ? <Link href={`/upgrades/${prev.slug}`}>Before: {prev.name}</Link> : <span />}
+            {next ? <Link href={`/upgrades/${next.slug}`}>After: {next.name}</Link> : <span />}
+          </nav>
+        }
         title={
           <>
             {u.name}
-            {u.mascot ? <span className="ml-3 align-middle text-lg font-normal text-muted">{u.mascot}</span> : null}
+            {u.mascot ? <span className="ml-4 align-middle font-sans text-xl font-medium">{u.mascot}</span> : null}
           </>
         }
       >
@@ -69,52 +73,58 @@ export default async function UpgradePage({ params }: Params) {
         ) : null}
         {u.metaEip ? (
           <>
-            Source: <EipNumber n={u.metaEip} /> ({u.metaStatus}).
+            Planned in <EipNumber n={u.metaEip} />, currently {u.metaStatus}.
           </>
         ) : null}
       </PageHeader>
+      <div className="wrap pt-10">
+      {u.activations.length > 1 ? (
+        <div className="mb-12">
+          <UpgradeRoute activations={u.activations} now={now} color="var(--fg)" />
+        </div>
+      ) : null}
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <Stat label="Mainnet" value={ts ? fmtDate(ts) : "not set"} note={state} />
-        <Stat label="Core EIPs" value={members.filter((m) => m.stage === "Scheduled").length} note={state === "shipped" ? "shipped" : "scheduled"} />
+      <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+        {u.activations.length > 1 ? null : <Stat label="Live on mainnet" value={ts ? fmtDate(ts) : "Not set"} />}
+        <Stat label={state === "shipped" ? "Core EIPs shipped" : "Core EIPs scheduled"} value={members.filter((m) => m.stage === "Scheduled").length} />
         {u.blobParams ? <Stat label="Blobs target / max" value={`${u.blobParams.target ?? "TBD"} / ${u.blobParams.max ?? "TBD"}`} /> : null}
         {members.some((m) => m.stage !== "Scheduled") ? (
-          <Stat label="Under consideration" value={members.filter((m) => m.stage === "Considered" || m.stage === "Proposed").length} note="Considered + Proposed" />
+          <Stat label="Under consideration" value={members.filter((m) => m.stage === "Considered" || m.stage === "Proposed").length} note="Considered or proposed" />
         ) : null}
       </div>
 
       {mix.length ? (
-        <Section id="mix" title="Track mix">
-          <div className="flex h-4 w-full overflow-hidden rounded-sm" role="img" aria-label={mix.map((m) => `${TRACK_LABEL[m.track]} ${m.n}`).join(", ")}>
+        <Section id="mix" title="Which roadmap tracks it serves">
+          <div className="flex h-4 w-full overflow-hidden" role="img" aria-label={mix.map((m) => `${TRACK_LABEL[m.track]} ${m.n}`).join(", ")}>
             {mix.map((m) => (
               <span key={m.track} style={{ flex: m.n, backgroundColor: trackColor(m.track) }} className="border-r border-surface last:border-0" />
             ))}
           </div>
-          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[16px]">
             {mix.map((m) => (
               <li key={m.track} className="flex items-center gap-1.5">
                 <TrackPill track={m.track} link /> <span className="num text-muted">{m.n}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-muted">Across all listed Core EIPs, every stage.</p>
+          <p className="mt-2 text-[15px] text-muted">Across all listed Core EIPs, every stage.</p>
         </Section>
       ) : null}
 
       {members.some((m) => m.stage !== "Scheduled") ? (
-        <Section id="board" eyebrow="EIP-7723 stages" title="Inclusion board">
+        <Section id="board" title="What has been decided">
           <InclusionBoard members={members} upgradeName={u.name} />
         </Section>
       ) : null}
 
-      {STAGES.map((st) => {
+      {STAGES.slice(0, 1).map((st) => {
         const list = members.filter((m) => m.stage === st);
         if (!list.length) return null;
         return (
-          <Section key={st} id={st.toLowerCase()} title={state === "shipped" && st === "Scheduled" ? "Included EIPs" : `${st} for inclusion`} aside={`${list.length}`}>
+          <Section key={st} id={st.toLowerCase()} title={state === "shipped" && st === "Scheduled" ? "Included EIPs" : `${st} for this upgrade`} aside={`${list.length}`}>
             <ul className="divide-y divide-line/70 border-y border-line/70">
               {list.map((m) => (
-                <li key={m.eip} className="grid grid-cols-[72px_1fr] items-baseline gap-x-3 gap-y-1 py-2 text-sm sm:grid-cols-[72px_1fr_110px_110px]">
+                <li key={m.eip} className="grid grid-cols-[72px_1fr] items-baseline gap-x-3 gap-y-1 py-2 text-[16px] sm:grid-cols-[72px_1fr_110px_110px]">
                   <EipNumber n={m.eip} />
                   <span className="min-w-0">{m.title}</span>
                   <span className="col-start-2 sm:col-start-auto">
@@ -131,8 +141,8 @@ export default async function UpgradePage({ params }: Params) {
       })}
 
       {others.length ? (
-        <Section id="other" title="Other listed EIPs" aside="Networking, informational — not Core">
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        <Section id="other" title="Other listed EIPs" aside="Networking and informational, not core">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[16px]">
             {others.map((m) => (
               <li key={m.eip}>
                 <a href={`https://eips.ethereum.org/EIPS/eip-${m.eip}`} className="num">
@@ -160,9 +170,10 @@ export default async function UpgradePage({ params }: Params) {
               ])}
             />
           </div>
-          {u.kind === "legacy" ? <p className="mt-2 text-xs text-muted">Pre-Dencun upgrades carry the mainnet date only.</p> : null}
+          {u.kind === "legacy" ? <p className="mt-2 text-[15px] text-muted">Pre-Dencun upgrades carry the mainnet date only.</p> : null}
         </Section>
       ) : null}
+      </div>
     </>
   );
 }

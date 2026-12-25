@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Lineage } from "@/config/lineages";
-import { TRACK_LABEL, statusColor, trackColor } from "@/lib/colors";
+import { statusColor, trackColor } from "@/lib/colors";
 import type { CoreEip } from "@/lib/types";
 import { DataTable } from "./frame";
 
@@ -38,16 +38,16 @@ export function LineageChains({ chains }: { chains: { lineage: Lineage; steps: L
           <li key={lineage.id}>
             <div className="mb-2 flex flex-wrap items-baseline gap-x-3">
               <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: trackColor(lineage.track) }} />
-              <h3 className="display text-base font-bold">{lineage.title}</h3>
-              <span className="text-sm text-muted">
-                {TRACK_LABEL[lineage.track]} · {lineage.summary}
+              <h3 className="text-lg font-semibold">{lineage.title}</h3>
+              <span className="text-[16px] text-muted">
+                {lineage.summary}
               </span>
             </div>
             <ol className="flex flex-wrap items-stretch gap-y-2" aria-label={`${lineage.title} lineage`}>
               {steps.map((group, gi) => (
                 <li key={gi} className="flex items-stretch">
                   {gi > 0 ? (
-                    <span aria-hidden className="flex items-center px-1.5 text-faint">
+                    <span aria-hidden className="flex items-center px-1.5 text-muted">
                       →
                     </span>
                   ) : null}
@@ -62,11 +62,11 @@ export function LineageChains({ chains }: { chains: { lineage: Lineage; steps: L
           </li>
         ))}
       </ol>
-      <figcaption className="mt-4 text-sm text-muted">
+      <figcaption className="mt-4 text-[16px] text-muted">
         {chains.length} curated lineages, {flat.length} proposals; {live} still in motion. Each arrow is a replacement or refinement, not a formal
         dependency.
       </figcaption>
-      <details className="mt-2 text-sm">
+      <details className="mt-2 text-[16px]">
         <summary className="cursor-pointer text-muted hover:text-fg">Data table</summary>
         <DataTable columns={["Lineage", "EIP", "Title", "Status", "Year"]} rows={flat.map((f) => [f.c, f.s.eip, f.s.title, f.s.status, f.s.year])} />
       </details>
@@ -80,15 +80,15 @@ function StepCard({ step }: { step: LineageStep }) {
     <Link
       href={`/eips/${step.eip}`}
       title={`EIP-${step.eip}: ${step.title} (${step.status}${step.year ? `, ${step.year}` : ""})`}
-      className={`block w-[150px] rounded border border-line bg-surface px-2 py-1.5 no-underline hover:border-line-strong ${dead ? "opacity-75" : ""}`}
+      className={`block w-[150px] border border-line bg-surface px-2 py-1.5 no-underline hover:border-line-strong ${dead ? "opacity-75" : ""}`}
       style={{ borderTop: `3px solid ${statusColor(step.status)}` }}
     >
       <div className="flex items-baseline justify-between gap-2">
-        <span className="num text-[13px] font-semibold">{step.eip}</span>
-        <span className="num text-[11px] text-muted">{step.year}</span>
+        <span className="num text-[15px] font-semibold">{step.eip}</span>
+        <span className="num text-[15px] text-muted">{step.year}</span>
       </div>
-      <div className="line-clamp-2 text-xs leading-snug">{step.title}</div>
-      <div className="mt-0.5 text-[11px] text-muted">{step.status}</div>
+      <div className="line-clamp-2 text-[15px] leading-snug">{step.title}</div>
+      <div className="mt-0.5 text-[15px] text-muted">{step.status}</div>
     </Link>
   );
 }

@@ -36,7 +36,7 @@ export function AgeBeeswarm({ groups }: { groups: AgeGroup[] }) {
 
 function Swarm({ width, groups }: { width: number; groups: AgeGroup[] }) {
   const tip = useTooltip();
-  const labelW = width < 480 ? 88 : 120;
+  const labelW = width < 480 ? 118 : 150;
   const rowH = 34;
   const r = 4;
   const maxYears = Math.max(1, ...groups.flatMap((g) => g.points.map((p) => p.years)));
@@ -48,7 +48,7 @@ function Swarm({ width, groups }: { width: number; groups: AgeGroup[] }) {
       {x.ticks(Math.min(8, Math.ceil(maxYears))).map((t) => (
         <g key={t}>
           <line x1={x(t)} x2={x(t)} y1={0} y2={height - 20} stroke="var(--line)" />
-          <text x={x(t)} y={height - 6} textAnchor="middle" fontSize={10} fill="var(--muted)" className="num">
+          <text x={x(t)} y={height - 6} textAnchor="middle" fontSize={13} fill="var(--muted)" className="num">
             {t}y
           </text>
         </g>
@@ -70,7 +70,7 @@ function Swarm({ width, groups }: { width: number; groups: AgeGroup[] }) {
         const m = median(g.points.map((p) => p.years));
         return (
           <g key={g.slug}>
-            <text x={labelW - 10} y={cy0} dominantBaseline="middle" textAnchor="end" fontSize={12} fill="var(--fg)">
+            <text x={labelW - 10} y={cy0} dominantBaseline="middle" textAnchor="end" fontSize={15} fill="var(--fg)">
               {g.name}
             </text>
             {Number.isFinite(m) ? <line x1={x(m)} x2={x(m)} y1={cy0 - 12} y2={cy0 + 12} stroke="var(--fg)" strokeWidth={2} /> : null}

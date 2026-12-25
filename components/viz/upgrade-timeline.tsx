@@ -108,7 +108,7 @@ function TimelineSvg({ width, columns }: { width: number; columns: TimelineColum
         {years.map((y) => (
           <g key={y.getTime()} transform={`translate(${margin.left + x(y)},${base})`}>
             <line y2={4} stroke="var(--line-strong)" />
-            <text y={16} textAnchor="middle" fontSize={10} fill="var(--muted)" className="num">
+            <text y={16} textAnchor="middle" fontSize={13} fill="var(--muted)" className="num">
               {y.getUTCFullYear()}
             </text>
           </g>
@@ -116,7 +116,7 @@ function TimelineSvg({ width, columns }: { width: number; columns: TimelineColum
         {x(now) < plotW ? (
           <g transform={`translate(${margin.left + x(now)},0)`}>
             <line y1={margin.top - 8} y2={base} stroke="var(--fg)" strokeDasharray="2 3" opacity={0.5} />
-            <text y={margin.top - 12} textAnchor="middle" fontSize={10} fill="var(--muted)">
+            <text y={margin.top - 12} textAnchor="middle" fontSize={13} fill="var(--muted)">
               today
             </text>
           </g>
@@ -133,8 +133,8 @@ function TimelineSvg({ width, columns }: { width: number; columns: TimelineColum
             fill="var(--surface-2)"
             rx={3}
           />
-          <text x={margin.left + plotW + 8 + (gutterW - 8) / 2} y={base + 16} textAnchor="middle" fontSize={10} fill="var(--muted)">
-            not yet scheduled
+          <text x={margin.left + plotW + 8 + (gutterW - 8) / 2} y={base + 16} textAnchor="middle" fontSize={13} fill="var(--muted)">
+            no date yet
           </text>
         </g>
       ) : null}
@@ -163,7 +163,7 @@ function TimelineSvg({ width, columns }: { width: number; columns: TimelineColum
             <Link href={`/upgrades/${c.slug}`} aria-label={`${c.name} upgrade`}>
               <text
                 transform={`translate(${cx + 3},${(c.kind === "bpo" ? base - 22 : top - 6)}) rotate(-90)`}
-                fontSize={10}
+                fontSize={13}
                 fill={shipped ? "var(--muted)" : "var(--fg)"}
                 fontWeight={shipped ? 400 : 600}
               >

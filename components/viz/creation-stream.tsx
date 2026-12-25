@@ -38,7 +38,7 @@ export function CreationStream({
       minHeight={260}
       controls={
         <>
-          <div role="radiogroup" aria-label="Which proposals" className="inline-flex overflow-hidden rounded border border-line">
+          <div role="radiogroup" aria-label="Which proposals" className="inline-flex overflow-hidden border border-line">
             {(["all", "survivors"] as const).map((m) => (
               <button
                 key={m}
@@ -46,7 +46,7 @@ export function CreationStream({
                 role="radio"
                 aria-checked={mode === m}
                 onClick={() => setMode(m)}
-                className={`px-2 py-0.5 text-xs ${mode === m ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
+                className={`px-2 py-0.5 text-[15px] ${mode === m ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
               >
                 {m === "all" ? "All proposals" : "Survivors only"}
               </button>
@@ -82,7 +82,7 @@ function StreamSvg({ width, data, max, currentYear }: { width: number; data: Yea
       {y.ticks(4).map((t) => (
         <g key={t}>
           <line x1={m.left} x2={width - m.right} y1={y(t)} y2={y(t)} stroke="var(--line)" />
-          <text x={m.left - 6} y={y(t)} dominantBaseline="middle" textAnchor="end" fontSize={10} fill="var(--muted)" className="num">
+          <text x={m.left - 6} y={y(t)} dominantBaseline="middle" textAnchor="end" fontSize={13} fill="var(--muted)" className="num">
             {t}
           </text>
         </g>
@@ -116,13 +116,13 @@ function StreamSvg({ width, data, max, currentYear }: { width: number; data: Yea
             {partial ? (
               <>
                 <rect x={bx} y={y(d.total)} width={x.bandwidth()} height={y(0) - y(d.total)} fill="url(#partial-hatch)" />
-                <text x={bx + x.bandwidth() / 2} y={y(d.total) - 4} textAnchor="middle" fontSize={9} fill="var(--muted)">
+                <text x={bx + x.bandwidth() / 2} y={y(d.total) - 4} textAnchor="middle" fontSize={12} fill="var(--muted)">
                   partial
                 </text>
               </>
             ) : null}
             {i % every === 0 || partial ? (
-              <text x={bx + x.bandwidth() / 2} y={height - 6} textAnchor="middle" fontSize={10} fill="var(--muted)" className="num">
+              <text x={bx + x.bandwidth() / 2} y={height - 6} textAnchor="middle" fontSize={13} fill="var(--muted)" className="num">
                 {every > 1 ? `’${String(d.year).slice(2)}` : d.year}
               </text>
             ) : null}

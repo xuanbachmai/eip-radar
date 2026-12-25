@@ -42,7 +42,7 @@ export function WatchlistPanel({ upgradeNames }: { upgradeNames: Record<string, 
   if (!mounted) return <div className="h-16" />;
   if (!list.length) {
     return (
-      <p className="text-sm text-muted" data-testid="watchlist-empty">
+      <p className="text-[16px] text-muted" data-testid="watchlist-empty">
         Star EIPs in the <Link href="/eips">explorer</Link> or on any EIP page to follow them here. Your list stays in this browser.
       </p>
     );
@@ -51,7 +51,7 @@ export function WatchlistPanel({ upgradeNames }: { upgradeNames: Record<string, 
   return (
     <ul className="divide-y divide-line/70 border-y border-line/70" data-testid="watchlist">
       {(rows.length ? rows : list.map((n) => ({ n, title: "…", status: undefined, track: undefined, last: undefined }))).map((r) => (
-        <li key={r.n} className="flex items-center gap-2 py-1 text-sm">
+        <li key={r.n} className="flex items-center gap-2 py-1 text-[16px]">
           {r.track ? <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: trackColor(r.track) }} /> : null}
           <Link href={`/eips/${r.n}`} className="num shrink-0 font-semibold no-underline hover:underline">
             EIP-{r.n}
@@ -59,14 +59,14 @@ export function WatchlistPanel({ upgradeNames }: { upgradeNames: Record<string, 
           <span className="min-w-0 flex-1 truncate">
             {r.title}
             {r.last ? (
-              <span className="ml-1.5 text-xs text-muted">
+              <span className="ml-1.5 text-[15px] text-muted">
                 · {describeEvent(r.last, name).text}, {fmtDate(r.last.at)}
               </span>
             ) : null}
           </span>
           {r.status ? (
-            <span className="inline-flex shrink-0 items-center gap-1 text-xs text-muted">
-              <span aria-hidden className="h-2 w-2 rounded-[2px]" style={{ backgroundColor: statusColor(r.status) }} />
+            <span className="inline-flex shrink-0 items-center gap-1 text-[15px] text-muted">
+              <span aria-hidden className="h-2 w-2" style={{ backgroundColor: statusColor(r.status) }} />
               {r.status}
             </span>
           ) : null}

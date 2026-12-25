@@ -36,7 +36,7 @@ export function ThemeToggle() {
       aria-label={label}
       title={label}
       data-testid="theme-toggle"
-      className="inline-flex h-8 w-8 items-center justify-center rounded border border-line text-muted hover:border-line-strong hover:text-fg"
+      className="inline-flex h-8 w-8 items-center justify-center border border-line text-muted hover:border-line-strong hover:text-fg"
     >
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden>
         <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.5" />

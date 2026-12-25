@@ -14,10 +14,19 @@ export default async function AboutPage() {
   const { snapshot: s, mode, checkedAt } = await getSiteData();
   const rule = s.eips.filter((e) => e.trackSource === "rule");
   return (
-    <div className="max-w-3xl">
-      <PageHeader eyebrow="About" title="Method and caveats">
-        EIP Radar tracks every Core Ethereum Improvement Proposal and explains the state of the roadmap through charts rather than prose.
+    <div>
+      <PageHeader title="How this works">
+        EIP Radar watches every change to Ethereum's core proposals, then explains the ones that matter and who they affect.
       </PageHeader>
+      <div className="wrap [&_p]:max-w-[72ch] [&_ul]:max-w-[72ch]">
+
+      <Section id="briefs" title="Who writes the weekly brief">
+        <p>
+          Dates, statuses and upgrade decisions come straight from the source repository, with no editing. The explanations are drafted with AI
+          from the text of each EIP, then checked and approved by a person before they appear here. A week nobody has checked shows only the
+          list of changes. The brief covers effects on people who use or run Ethereum. It never covers prices.
+        </p>
+      </Section>
 
       <Section id="source" title="Source">
         <p>
@@ -38,7 +47,7 @@ export default async function AboutPage() {
           <li>A GitHub Action runs the pipeline every 6 hours and commits the snapshot and change log when they differ, so history is diffable.</li>
           <li>The site revalidates every 6 hours and re-checks upstream on demand (“Check now”); if GitHub is unreachable it serves the committed snapshot and says so.</li>
           <li>
-            The freshness line turns amber after 12 hours without a successful check and red after 48 hours. Current state:{" "}
+            A notice appears under the menu after 12 hours without a successful check, and turns red after 48 hours. Current state:{" "}
             {mode === "live" ? "live" : "committed snapshot"}, last checked {fmtDateTimeUtc(checkedAt)}.
           </li>
           <li>
@@ -58,11 +67,11 @@ export default async function AboutPage() {
           {TRACKS.map((t) => (
             <li key={t} className="flex flex-wrap gap-x-3">
               <TrackPill track={t} link />
-              <span className="text-sm text-muted">{TRACK_META[t].summary}</span>
+              <span className="text-[16px] text-muted">{TRACK_META[t].summary}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm text-muted">
+        <p className="mt-3 text-[16px] text-muted">
           Currently {rule.length} of {s.eips.length} Core EIPs are rule-classified
           {rule.length ? `: ${rule.map((e) => `EIP-${e.eip}`).join(", ")}` : ""}.
         </p>
@@ -82,6 +91,7 @@ export default async function AboutPage() {
           EIP content is CC0 via ethereum/EIPs. The site source is MIT-licensed. Built with Next.js, D3 and Tailwind CSS.
         </p>
       </Section>
+      </div>
     </div>
   );
 }
