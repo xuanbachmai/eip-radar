@@ -86,6 +86,13 @@ export default async function AboutPage() {
         </ul>
       </Section>
 
+      <Section id="privacy" title="Privacy">
+        <p>
+          Your watchlist, theme and reader choice stay in your browser. Page visits are counted without cookies, using Vercel Web Analytics, and
+          what you search for is not recorded.
+        </p>
+      </Section>
+
       <Section id="licence" title="Licence">
         <p>
           EIP content is CC0 via ethereum/EIPs. The site source is MIT-licensed. Built with Next.js, D3 and Tailwind CSS.

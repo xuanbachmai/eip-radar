@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { CommandPalette } from "@/components/ui/command-palette";
 import { Freshness } from "@/components/ui/freshness";
 import { NavLinks } from "@/components/ui/nav-links";
+import { PageViews } from "@/components/ui/page-views";
 import { THEME_SCRIPT, ThemeToggle } from "@/components/ui/theme-toggle";
 import { getSiteData } from "@/lib/data";
 import "./globals.css";
@@ -107,6 +108,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <a href="https://github.com/xuanbachmai/eip-radar">Source code</a>
           </div>
         </footer>
+        {/* The script only exists on Vercel; elsewhere it would be a failed request. */}
+        {process.env.VERCEL ? <PageViews /> : null}
       </body>
     </html>
   );
