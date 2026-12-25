@@ -1,7 +1,7 @@
 {
   "week": "2026-12-21",
-  "status": "draft",
-  "title": "Ethereum will switch off its mass slashing penalty on 7 January",
+  "status": "approved",
+  "title": "Ethereum is set to switch off its mass slashing penalty on 7 January",
   "summary": "A proposal published on 16 December is already in Last Call with a mainnet start date. It closes a route by which one broken signature could wrongly punish up to 131,072 validators.",
   "items": [
     {
@@ -20,10 +20,19 @@
         },
         "nodes": {
           "change": "Updated nodes enforce the rule by default. Older nodes still follow the chain while most of the stake enforces it.",
-          "action": "Update your consensus client before 7 January."
+          "action": "Check whether your consensus client has a release for this, and update before 7 January."
         }
       },
-      "sources": [{ "label": "EIP-8560 text", "url": "https://eips.ethereum.org/EIPS/eip-8560" }, { "label": "Discussion", "url": "https://ethereum-magicians.org/t/eip-8560-temporarily-disable-attester-slashings/30800" }]
+      "sources": [
+        {
+          "label": "EIP-8560 text",
+          "url": "https://eips.ethereum.org/EIPS/eip-8560"
+        },
+        {
+          "label": "Discussion",
+          "url": "https://ethereum-magicians.org/t/eip-8560-temporarily-disable-attester-slashings/30800"
+        }
+      ]
     }
   ]
 }
