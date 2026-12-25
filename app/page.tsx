@@ -8,6 +8,9 @@ import { SinceLastVisit } from "@/components/dashboard/since-last-visit";
 import { WatchlistPanel } from "@/components/dashboard/watchlist-panel";
 import { Section } from "@/components/ui/stat";
 import { STATUS_ORDER, upgradeMembers, upgradeStatus } from "@/lib/derive";
+import { DEADLINES } from "@/config/watch";
+import { fmtDate } from "@/lib/format";
+import { getSignals, notableInWeek, openWarnings } from "@/lib/signals-data";
 import { nextUpgrade, summarise } from "@/lib/summary";
 import { TRACKS } from "@/lib/types";
 import { getWeeks } from "@/lib/week-data";
@@ -18,6 +21,10 @@ export default async function Home() {
   const now = Date.now();
   const { snapshot: s, list, lead, thisWeek, eips, upgradeNames } = await getWeeks(now);
   const sum = summarise(s, now);
+  const warnings = await openWarnings(now);
+  const { clients } = await getSignals();
+  const deadline = DEADLINES.find((d) => d.timestamp * 1000 > now);
+  const due = deadline ? clients.filter((c) => deadline.layers.includes(c.layer)) : [];
   const next = nextUpgrade(s.upgrades, now);
   const scheduled = (next ? upgradeMembers(next, eips) : [])
     .filter((m) => m.stage === "Scheduled")
@@ -31,7 +38,7 @@ export default async function Home() {
   return (
     <>
       {lead ? (
-        <WeekView week={lead.week} brief={lead.brief} events={lead.events} eips={eips} upgradeNames={upgradeNames} current={lead.week === thisWeek} />
+        <WeekView week={lead.week} brief={lead.brief} events={lead.events} eips={eips} upgradeNames={upgradeNames} current={lead.week === thisWeek} signals={await notableInWeek(lead.week)} warnings={warnings} />
       ) : null}
 
       {next ? (
@@ -49,6 +56,12 @@ export default async function Home() {
             <div className="mt-10">
               <UpgradeRoute activations={next.activations} now={now} />
             </div>
+            {deadline && due.length ? (
+              <p className="mt-8 max-w-[68ch] text-lg">
+                {due.filter((c) => c.confirmed[deadline.id]).length} of {due.length} {deadline.layers.length === 1 ? `${deadline.layers[0]} clients` : "clients"} have a release that confirms the next
+                deadline, {deadline.label.toLowerCase() === "glamsterdam" ? "Glamsterdam" : "the slashing pause"} on {fmtDate(deadline.timestamp)}. <Link href="/beyond#clients">Check yours</Link>.
+              </p>
+            ) : null}
             <div className="mt-10">
               <ChipGrid chips={scheduled.map((m) => ({ eip: m.eip, title: m.title, track: m.track, status: m.status }))} />
             </div>

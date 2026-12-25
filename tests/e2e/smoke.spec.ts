@@ -78,7 +78,7 @@ test("theme toggle persists across reloads", async ({ page }) => {
 
 test("no horizontal scroll at 375 px", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const path of ["/", "/upgrades", "/tracks", "/eips", "/eips/7732", "/week/2026-12-07", "/upgrades/glamsterdam", "/about"]) {
+  for (const path of ["/", "/upgrades", "/tracks", "/eips", "/eips/7732", "/week/2026-12-07", "/upgrades/glamsterdam", "/about", "/beyond"]) {
     await page.goto(path);
     await page.waitForTimeout(300);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -121,4 +121,13 @@ test("inclusion board shows open stages and folds away declined EIPs", async ({ 
   const board = page.getByTestId("inclusion-board");
   for (const stage of ["Scheduled", "Considered", "Proposed"]) await expect(board.getByRole("heading", { name: stage })).toBeVisible();
   await expect(board.getByText(/^Declined for/)).toBeVisible();
+});
+
+test("beyond EIPs lists client readiness, security and compilers", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/beyond");
+  await expect(page.getByTestId("readiness").getByRole("rowheader", { name: /^Geth/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Security warnings" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Contract compilers" })).toBeVisible();
+  expect(errors).toEqual([]);
 });

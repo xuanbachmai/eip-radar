@@ -1,0 +1,1830 @@
+{
+  "signals": [
+    {
+      "id": "ChainSafe/lodestar@v2.1.0",
+      "at": "2026-12-25T12:15:17Z",
+      "kind": "client",
+      "source": "Lodestar",
+      "title": "Lodestar 2.1.0",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.0",
+      "mandatory": true
+    },
+    {
+      "id": "sigp/lighthouse@v9.0.0",
+      "at": "2026-12-25T04:47:57Z",
+      "kind": "client",
+      "source": "Lighthouse",
+      "title": "Lighthouse 9.0.0",
+      "url": "https://github.com/sigp/lighthouse/releases/tag/v9.0.0",
+      "mandatory": true
+    },
+    {
+      "id": "erigontech/erigon@v3.9.0",
+      "at": "2026-12-23T11:23:23Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.9.0",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.9.0"
+    },
+    {
+      "id": "ethereum/go-ethereum@v1.17.12",
+      "at": "2026-12-23T01:18:27Z",
+      "kind": "client",
+      "source": "Geth",
+      "title": "Geth 1.17.12",
+      "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/12/23/ethbench",
+      "at": "2026-12-23T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "EthBench: how well does AI understand Ethereum?",
+      "url": "https://blog.ethereum.org/en/2026/12/23/ethbench"
+    },
+    {
+      "id": "besu-eth/besu@26.12.1",
+      "at": "2026-12-21T09:33:14Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.12.1",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.12.1",
+      "mandatory": true
+    },
+    {
+      "id": "GHSA-hq9h-5hr4-xp4j",
+      "at": "2026-12-17T01:48:02Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "JDK 25 C2 bug (JDK-8394840) can make SDIV/SMOD throw, so Besu rejects a valid block and stops following the chain",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-hq9h-5hr4-xp4j",
+      "severity": "high"
+    },
+    {
+      "id": "Consensys/teku@26.12.0",
+      "at": "2026-12-16T00:10:33Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.12.0",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.12.0"
+    },
+    {
+      "id": "besu-eth/besu@26.12.0",
+      "at": "2026-12-15T14:55:51Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.12.0",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.12.0"
+    },
+    {
+      "id": "GHSA-fg6x-vrrf-7qff",
+      "at": "2026-12-14T02:19:14Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Peers can crash Besu with OutOfMemoryError by sending EIP-7702 transactions with oversized authorization lists, decoded before any size or gas check",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-fg6x-vrrf-7qff",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-wjfv-gwxv-g7m5",
+      "at": "2026-12-14T00:06:30Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Denial of service via decimal rendering of a multi-megabyte typed-transaction chainId",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-wjfv-gwxv-g7m5",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-p4r9-732h-pw8w",
+      "at": "2026-12-14T00:04:15Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Pre-frame EIP-2930 access-list processing builds attacker-influenced Java hash collections, enabling a canonical-block HashDoS",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-p4r9-732h-pw8w",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-jqf5-9p33-vgxw",
+      "at": "2026-12-14T00:03:29Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Zero-length MODEXP call copies its full input buffer, letting one transaction stall block execution past the Engine API deadline",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-jqf5-9p33-vgxw",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-fvwf-7qx3-fwrj",
+      "at": "2026-12-14T00:01:10Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "trace_filter has no cap on fromAddress/toAddress, allowing unauthenticated CPU exhaustion",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-fvwf-7qx3-fwrj",
+      "severity": "low"
+    },
+    {
+      "id": "GHSA-xgjc-g2f5-r2pq",
+      "at": "2026-12-14T00:00:11Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Offline-computable hash collisions in EIP-1153 transient storage keys allow CPU-amplification denial of service",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-xgjc-g2f5-r2pq",
+      "severity": "medium"
+    },
+    {
+      "id": "status-im/nimbus-eth2@v26.12.0",
+      "at": "2026-12-09T17:33:32Z",
+      "kind": "client",
+      "source": "Nimbus",
+      "title": "Nimbus 26.12.0",
+      "url": "https://github.com/status-im/nimbus-eth2/releases/tag/v26.12.0"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.12.1",
+      "at": "2026-12-08T11:43:51Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.12.1",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.12.1"
+    },
+    {
+      "id": "argotorg/solidity@v0.9.0",
+      "at": "2026-12-08T08:03:37Z",
+      "kind": "compiler",
+      "source": "Solidity",
+      "title": "Solidity 0.9.0",
+      "url": "https://github.com/argotorg/solidity/releases/tag/v0.9.0"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/12/08/pqai-2",
+      "at": "2026-12-08T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "PQAI #2: Cryptographic War Mode",
+      "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2"
+    },
+    {
+      "id": "OffchainLabs/prysm@v7.4.0",
+      "at": "2026-12-07T19:59:12Z",
+      "kind": "client",
+      "source": "Prysm",
+      "title": "Prysm 7.4.0",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.4.0",
+      "mandatory": true
+    },
+    {
+      "id": "paradigmxyz/reth@v2.12.0",
+      "at": "2026-12-07T15:18:51Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.12.0",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.12.0"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning",
+      "at": "2026-12-06T00:00:00.000Z",
+      "kind": "security",
+      "source": "Ethereum Foundation",
+      "title": "A security warning about the BN254 curve",
+      "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning"
+    },
+    {
+      "id": "OffchainLabs/prysm@v7.3.3",
+      "at": "2026-12-04T16:16:37Z",
+      "kind": "client",
+      "source": "Prysm",
+      "title": "Prysm 7.3.3",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.3.3",
+      "mandatory": true
+    },
+    {
+      "id": "ethereum/go-ethereum@v1.17.11",
+      "at": "2026-12-03T04:15:36Z",
+      "kind": "client",
+      "source": "Geth",
+      "title": "Geth 1.17.11",
+      "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.11"
+    },
+    {
+      "id": "NethermindEth/nethermind@2.3.0",
+      "at": "2026-12-02T15:21:33Z",
+      "kind": "client",
+      "source": "Nethermind",
+      "title": "Nethermind 2.3.0",
+      "url": "https://github.com/NethermindEth/nethermind/releases/tag/2.3.0"
+    },
+    {
+      "id": "erigontech/erigon@v3.8.3",
+      "at": "2026-12-02T14:32:42Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.8.3",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.8.3"
+    },
+    {
+      "id": "GHSA-mjxq-g4r3-cvjf",
+      "at": "2026-12-01T11:00:23Z",
+      "kind": "security",
+      "source": "Vyper",
+      "title": "Bounded ABI memory decode loads dynamic offsets before bounds check, allowing a gas-capped callee to burn all caller gas",
+      "url": "https://github.com/vyperlang/vyper/security/advisories/GHSA-mjxq-g4r3-cvjf",
+      "severity": "low"
+    },
+    {
+      "id": "status-im/nimbus-eth2@v26.11.2",
+      "at": "2026-12-01T00:36:47Z",
+      "kind": "client",
+      "source": "Nimbus",
+      "title": "Nimbus 26.11.2",
+      "url": "https://github.com/status-im/nimbus-eth2/releases/tag/v26.11.2"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule",
+      "at": "2026-12-01T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "Glamsterdam Hoodi Testnet Reschedule",
+      "url": "https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule"
+    },
+    {
+      "id": "Consensys/teku@26.11.1",
+      "at": "2026-11-30T18:28:35Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.11.1",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.11.1"
+    },
+    {
+      "id": "ChainSafe/lodestar@v2.0.0",
+      "at": "2026-11-30T12:35:00Z",
+      "kind": "client",
+      "source": "Lodestar",
+      "title": "Lodestar 2.0.0",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.0.0",
+      "mandatory": true
+    },
+    {
+      "id": "besu-eth/besu@26.11.3",
+      "at": "2026-11-27T11:45:40Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.11.3",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.11.3"
+    },
+    {
+      "id": "Consensys/teku@26.11.0",
+      "at": "2026-11-24T22:59:55Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.11.0",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.11.0"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/11/24/pqai-1",
+      "at": "2026-11-24T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "PQAI #1: One hash to rule them all — Keccak-256 for Ethereum's post-quantum, post-AI era",
+      "url": "https://blog.ethereum.org/en/2026/11/24/pqai-1"
+    },
+    {
+      "id": "besu-eth/besu@26.11.2",
+      "at": "2026-11-23T16:42:01Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.11.2",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.11.2"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/11/23/pqai-0",
+      "at": "2026-11-23T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "PQAI #0: Preparing Ethereum for a post-quantum, post-AI world",
+      "url": "https://blog.ethereum.org/en/2026/11/23/pqai-0"
+    },
+    {
+      "id": "erigontech/erigon@v3.8.2",
+      "at": "2026-11-19T13:33:00Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.8.2",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.8.2"
+    },
+    {
+      "id": "argotorg/solidity@v0.8.39",
+      "at": "2026-11-19T10:25:55Z",
+      "kind": "compiler",
+      "source": "Solidity",
+      "title": "Solidity 0.8.39",
+      "url": "https://github.com/argotorg/solidity/releases/tag/v0.8.39"
+    },
+    {
+      "id": "OffchainLabs/prysm@v7.3.2",
+      "at": "2026-11-18T16:56:16Z",
+      "kind": "client",
+      "source": "Prysm",
+      "title": "Prysm 7.3.2",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.3.2"
+    },
+    {
+      "id": "GHSA-mp5j-q856-vvx7",
+      "at": "2026-11-18T05:22:33Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Malformed peer receipts poison Besu's synced receipt store and break historical transaction/event queries",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-mp5j-q856-vvx7",
+      "severity": "medium"
+    },
+    {
+      "id": "besu-eth/besu@26.11.1",
+      "at": "2026-11-18T00:27:41Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.11.1",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.11.1"
+    },
+    {
+      "id": "ChainSafe/lodestar@v1.51.0",
+      "at": "2026-11-17T04:20:44Z",
+      "kind": "client",
+      "source": "Lodestar",
+      "title": "Lodestar 1.51.0",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v1.51.0"
+    },
+    {
+      "id": "GHSA-4c6q-hpx8-75wm",
+      "at": "2026-11-13T13:08:01Z",
+      "kind": "security",
+      "source": "Erigon",
+      "title": "Data race in requestData due to read lock on cacheRequest",
+      "url": "https://github.com/erigontech/erigon/security/advisories/GHSA-4c6q-hpx8-75wm",
+      "severity": "low"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.11.0",
+      "at": "2026-11-11T10:47:00Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.11.0",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.11.0"
+    },
+    {
+      "id": "sigp/lighthouse@v8.3.3",
+      "at": "2026-11-09T07:12:58Z",
+      "kind": "client",
+      "source": "Lighthouse",
+      "title": "Lighthouse 8.3.3",
+      "url": "https://github.com/sigp/lighthouse/releases/tag/v8.3.3"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.10.1",
+      "at": "2026-11-06T18:53:31Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.10.1",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.10.1"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038",
+      "at": "2026-11-06T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "EIP-8037/EIP-8038 Glamsterdam",
+      "url": "https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.10.0",
+      "at": "2026-11-05T16:18:11Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.10.0",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.10.0"
+    },
+    {
+      "id": "besu-eth/besu@26.11.0",
+      "at": "2026-11-02T10:46:13Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.11.0",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.11.0"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.9.0",
+      "at": "2026-10-29T12:36:47Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.9.0",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.9.0"
+    },
+    {
+      "id": "Consensys/teku@26.10.3",
+      "at": "2026-10-27T04:57:06Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.10.3",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.10.3"
+    },
+    {
+      "id": "besu-eth/besu@26.10.2",
+      "at": "2026-10-26T17:44:10Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.10.2",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.10.2"
+    },
+    {
+      "id": "NethermindEth/nethermind@2.2.2",
+      "at": "2026-10-26T16:59:58Z",
+      "kind": "client",
+      "source": "Nethermind",
+      "title": "Nethermind 2.2.2",
+      "url": "https://github.com/NethermindEth/nethermind/releases/tag/2.2.2"
+    },
+    {
+      "id": "GHSA-v572-mgjq-2m7h",
+      "at": "2026-10-26T03:14:13Z",
+      "kind": "security",
+      "source": "Lighthouse",
+      "title": "/eth/v1/builder/blinded_blocks endpoint accepts Fulu blob data without verifying it",
+      "url": "https://github.com/sigp/lighthouse/security/advisories/GHSA-v572-mgjq-2m7h",
+      "severity": "low"
+    },
+    {
+      "id": "GHSA-rvxr-393q-q925",
+      "at": "2026-10-26T03:13:56Z",
+      "kind": "security",
+      "source": "Lighthouse",
+      "title": "Memory exhaustion when serving data column requests",
+      "url": "https://github.com/sigp/lighthouse/security/advisories/GHSA-rvxr-393q-q925",
+      "severity": "high"
+    },
+    {
+      "id": "GHSA-22w9-383x-536m",
+      "at": "2026-10-26T03:13:40Z",
+      "kind": "security",
+      "source": "Lighthouse",
+      "title": "Proposer slashing for an exited validator causes failed block proposals",
+      "url": "https://github.com/sigp/lighthouse/security/advisories/GHSA-22w9-383x-536m",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-8rp4-6f4x-5j4p",
+      "at": "2026-10-26T03:13:02Z",
+      "kind": "security",
+      "source": "Lighthouse",
+      "title": "Memory leak when peer disconnects after sending RPC requests",
+      "url": "https://github.com/sigp/lighthouse/security/advisories/GHSA-8rp4-6f4x-5j4p",
+      "severity": "medium"
+    },
+    {
+      "id": "erigontech/erigon@v3.8.1",
+      "at": "2026-10-23T21:30:00Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.8.1",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.8.1"
+    },
+    {
+      "id": "ethereum/go-ethereum@v1.17.10",
+      "at": "2026-10-23T12:07:39Z",
+      "kind": "client",
+      "source": "Geth",
+      "title": "Geth 1.17.10",
+      "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.10"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.8.1",
+      "at": "2026-10-23T11:18:40Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.8.1",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.8.1"
+    },
+    {
+      "id": "status-im/nimbus-eth2@v26.10.2",
+      "at": "2026-10-23T10:55:33Z",
+      "kind": "client",
+      "source": "Nimbus",
+      "title": "Nimbus 26.10.2",
+      "url": "https://github.com/status-im/nimbus-eth2/releases/tag/v26.10.2"
+    },
+    {
+      "id": "sigp/lighthouse@v8.3.2",
+      "at": "2026-10-23T00:41:38Z",
+      "kind": "client",
+      "source": "Lighthouse",
+      "title": "Lighthouse 8.3.2",
+      "url": "https://github.com/sigp/lighthouse/releases/tag/v8.3.2"
+    },
+    {
+      "id": "OffchainLabs/prysm@v7.3.1",
+      "at": "2026-10-22T21:28:14Z",
+      "kind": "client",
+      "source": "Prysm",
+      "title": "Prysm 7.3.1",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.3.1"
+    },
+    {
+      "id": "Consensys/teku@26.10.2",
+      "at": "2026-10-22T20:20:25Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.10.2",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.10.2"
+    },
+    {
+      "id": "NethermindEth/nethermind@2.2.1",
+      "at": "2026-10-22T19:41:22Z",
+      "kind": "client",
+      "source": "Nethermind",
+      "title": "Nethermind 2.2.1",
+      "url": "https://github.com/NethermindEth/nethermind/releases/tag/2.2.1"
+    },
+    {
+      "id": "besu-eth/besu@26.10.1",
+      "at": "2026-10-22T17:29:18Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.10.1",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.10.1"
+    },
+    {
+      "id": "ChainSafe/lodestar@v1.50.1",
+      "at": "2026-10-22T17:07:52Z",
+      "kind": "client",
+      "source": "Lodestar",
+      "title": "Lodestar 1.50.1",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v1.50.1",
+      "mandatory": true
+    },
+    {
+      "id": "argotorg/solidity@v0.8.38",
+      "at": "2026-10-22T07:21:17Z",
+      "kind": "compiler",
+      "source": "Solidity",
+      "title": "Solidity 0.8.38",
+      "url": "https://github.com/argotorg/solidity/releases/tag/v0.8.38"
+    },
+    {
+      "id": "sigp/lighthouse@v8.3.1",
+      "at": "2026-10-22T02:53:46Z",
+      "kind": "client",
+      "source": "Lighthouse",
+      "title": "Lighthouse 8.3.1",
+      "url": "https://github.com/sigp/lighthouse/releases/tag/v8.3.1"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay",
+      "at": "2026-10-22T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "Glamsterdam on Hoodi Postponed",
+      "url": "https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay"
+    },
+    {
+      "id": "ethereum/go-ethereum@v1.17.9",
+      "at": "2026-10-21T15:08:46Z",
+      "kind": "client",
+      "source": "Geth",
+      "title": "Geth 1.17.9",
+      "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.9"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.8.0",
+      "at": "2026-10-20T19:34:03Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.8.0",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.8.0"
+    },
+    {
+      "id": "erigontech/erigon@v3.8.0",
+      "at": "2026-10-20T07:49:47Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.8.0",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.8.0"
+    },
+    {
+      "id": "sigp/lighthouse@v8.3.0",
+      "at": "2026-10-19T10:12:23Z",
+      "kind": "client",
+      "source": "Lighthouse",
+      "title": "Lighthouse 8.3.0",
+      "url": "https://github.com/sigp/lighthouse/releases/tag/v8.3.0"
+    },
+    {
+      "id": "OffchainLabs/prysm@v7.3.0",
+      "at": "2026-10-16T21:08:47Z",
+      "kind": "client",
+      "source": "Prysm",
+      "title": "Prysm 7.3.0",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.3.0"
+    },
+    {
+      "id": "NethermindEth/nethermind@2.2.0",
+      "at": "2026-10-16T16:26:20Z",
+      "kind": "client",
+      "source": "Nethermind",
+      "title": "Nethermind 2.2.0",
+      "url": "https://github.com/NethermindEth/nethermind/releases/tag/2.2.0"
+    },
+    {
+      "id": "besu-eth/besu@26.10.0",
+      "at": "2026-10-16T10:53:52Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.10.0",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.10.0"
+    },
+    {
+      "id": "status-im/nimbus-eth2@v26.10.1",
+      "at": "2026-10-16T08:28:20Z",
+      "kind": "client",
+      "source": "Nimbus",
+      "title": "Nimbus 26.10.1",
+      "url": "https://github.com/status-im/nimbus-eth2/releases/tag/v26.10.1"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/10/16/glamsterdam-hoodi-announcement",
+      "at": "2026-10-16T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "Glamsterdam Hoodi Testnet Announcement",
+      "url": "https://blog.ethereum.org/en/2026/10/16/glamsterdam-hoodi-announcement"
+    },
+    {
+      "id": "Consensys/teku@26.10.1",
+      "at": "2026-10-15T22:13:46Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.10.1",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.10.1"
+    },
+    {
+      "id": "GHSA-92p8-xfr4-4955",
+      "at": "2026-10-15T04:55:23Z",
+      "kind": "security",
+      "source": "Lighthouse",
+      "title": "Crafted attestations can OOM a Lighthouse beacon node running the slasher",
+      "url": "https://github.com/sigp/lighthouse/security/advisories/GHSA-92p8-xfr4-4955",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-3fm2-7wx2-vp46",
+      "at": "2026-10-15T04:55:06Z",
+      "kind": "security",
+      "source": "Lighthouse",
+      "title": "Historical block requests can cause missed validator duties",
+      "url": "https://github.com/sigp/lighthouse/security/advisories/GHSA-3fm2-7wx2-vp46",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-v927-8q6p-vjx2",
+      "at": "2026-10-15T04:54:53Z",
+      "kind": "security",
+      "source": "Lighthouse",
+      "title": "Fork choice promotes stale checkpoints after slashings",
+      "url": "https://github.com/sigp/lighthouse/security/advisories/GHSA-v927-8q6p-vjx2",
+      "severity": "low"
+    },
+    {
+      "id": "GHSA-cgvq-9xfq-c54j",
+      "at": "2026-10-14T00:14:20Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Besu accepts RLP-wrapped typed transactions in ExecutionPayload block bodies, causing a client-line consensus split",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-cgvq-9xfq-c54j",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-4h4f-925g-8h9p",
+      "at": "2026-10-14T00:13:39Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "EIP-7702 and sender signature recovery skips the secp256k1 curve-order bound, so native and BouncyCastle backends recover different authorities (consensus split)",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-4h4f-925g-8h9p",
+      "severity": "high"
+    },
+    {
+      "id": "ChainSafe/lodestar@v1.50.0",
+      "at": "2026-10-12T13:02:48Z",
+      "kind": "client",
+      "source": "Lodestar",
+      "title": "Lodestar 1.50.0",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v1.50.0",
+      "mandatory": true
+    },
+    {
+      "id": "Consensys/teku@26.10.0",
+      "at": "2026-10-08T22:05:15Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.10.0",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.10.0"
+    },
+    {
+      "id": "ethereum/go-ethereum@v1.17.8",
+      "at": "2026-10-08T16:35:36Z",
+      "kind": "client",
+      "source": "Geth",
+      "title": "Geth 1.17.8",
+      "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.8"
+    },
+    {
+      "id": "GHSA-qfmh-cxw4-9h66",
+      "at": "2026-10-07T23:15:24Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "debug_traceTransaction and trace_* RPC methods missing server-side EVM step cap — incomplete fix for GHSA-4776-8c3f-fx7g",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-qfmh-cxw4-9h66",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-8j3g-67qm-7rqp",
+      "at": "2026-10-07T23:14:43Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "snap-sync isValidRangeProof accepts a non-empty range as empty when the full subtrie is supplied as proof",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-8j3g-67qm-7rqp",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-2489-32vh-8rrc",
+      "at": "2026-10-07T11:17:35Z",
+      "kind": "security",
+      "source": "Vyper",
+      "title": "Function variables can replace imported constant values and default arguments",
+      "url": "https://github.com/vyperlang/vyper/security/advisories/GHSA-2489-32vh-8rrc",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-r3c7-7xwm-6vfw",
+      "at": "2026-10-06T09:28:01Z",
+      "kind": "security",
+      "source": "Vyper",
+      "title": "Multi-byte identifier characters can silently change literal values",
+      "url": "https://github.com/vyperlang/vyper/security/advisories/GHSA-r3c7-7xwm-6vfw",
+      "severity": "low"
+    },
+    {
+      "id": "GHSA-wvx7-39qj-2g9v",
+      "at": "2026-10-06T09:04:44Z",
+      "kind": "security",
+      "source": "Vyper",
+      "title": "Line-separator characters can silently change literal values and types",
+      "url": "https://github.com/vyperlang/vyper/security/advisories/GHSA-wvx7-39qj-2g9v",
+      "severity": "low"
+    },
+    {
+      "id": "GHSA-fxg7-4wqg-c8gh",
+      "at": "2026-10-06T08:45:22Z",
+      "kind": "security",
+      "source": "Vyper",
+      "title": "create_from_blueprint offset validation bypass through unsigned wraparound",
+      "url": "https://github.com/vyperlang/vyper/security/advisories/GHSA-fxg7-4wqg-c8gh",
+      "severity": "low"
+    },
+    {
+      "id": "OffchainLabs/prysm@v7.2.1",
+      "at": "2026-10-05T21:18:08Z",
+      "kind": "client",
+      "source": "Prysm",
+      "title": "Prysm 7.2.1",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.2.1"
+    },
+    {
+      "id": "GHSA-cw3h-xwxq-8cx2",
+      "at": "2026-10-05T17:04:08Z",
+      "kind": "security",
+      "source": "Vyper",
+      "title": "Ternary expressions misread nested arrays with different inner bounds",
+      "url": "https://github.com/vyperlang/vyper/security/advisories/GHSA-cw3h-xwxq-8cx2",
+      "severity": "medium"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/10/05/transaction-assertions",
+      "at": "2026-10-05T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "How native transaction assertions could enforce a transaction's final outcome",
+      "url": "https://blog.ethereum.org/en/2026/10/05/transaction-assertions"
+    },
+    {
+      "id": "status-im/nimbus-eth2@v26.10.0",
+      "at": "2026-10-04T11:28:04Z",
+      "kind": "client",
+      "source": "Nimbus",
+      "title": "Nimbus 26.10.0",
+      "url": "https://github.com/status-im/nimbus-eth2/releases/tag/v26.10.0"
+    },
+    {
+      "id": "GHSA-6j9c-gvcw-74fj",
+      "at": "2026-10-02T17:27:11Z",
+      "kind": "security",
+      "source": "Vyper",
+      "title": "Optimizer replaces msg.value | K and len(msg.data) | Kwith 1 in ternary branches",
+      "url": "https://github.com/vyperlang/vyper/security/advisories/GHSA-6j9c-gvcw-74fj",
+      "severity": "medium"
+    },
+    {
+      "id": "erigontech/erigon@v3.7.1",
+      "at": "2026-10-02T08:12:41Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.7.1",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.7.1"
+    },
+    {
+      "id": "GHSA-xg9p-226c-vxvw",
+      "at": "2026-10-02T05:57:01Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Bonsai parallel block processor retains transaction futures after block rejection, causing unbounded memory growth and node outage",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-xg9p-226c-vxvw",
+      "severity": "high"
+    },
+    {
+      "id": "GHSA-h594-ww62-rcxv",
+      "at": "2026-10-02T03:52:10Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Pre-authentication discovery-packet handling flaw allows remote unauthenticated log-amplification denial of service (discv4 UDP).",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-h594-ww62-rcxv",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-pr92-c4mc-x48r",
+      "at": "2026-10-02T03:51:25Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "P256VerifyPrecompiledContract.computePrecompile (the EIP-7951 precompile that becomes mainnet-active in Osaka) writes to System.err directly via System.err.println(...) in its catch-all error handler. The handler runs on the EVM transaction-pro",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-pr92-c4mc-x48r",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-h552-3fxr-chmx",
+      "at": "2026-10-02T03:50:57Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Snap-sync storage-range count amplification: a tiny returned slot hash yields an unbounded child-range count, leading to OOM or sync-worker crash",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-h552-3fxr-chmx",
+      "severity": "low"
+    },
+    {
+      "id": "GHSA-rw6m-h55m-hggm",
+      "at": "2026-10-02T02:37:04Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Besu's transaction pool has no per-transaction encoded-size cap, causing peer clients to penalize or disconnect nodes that relay oversized transactions",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-rw6m-h55m-hggm",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-8g2r-qvch-4c9j",
+      "at": "2026-10-02T02:29:16Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "GraphQL blocks(from, to) range query has no cap on range span or clamp to the chain head, letting a single client exhaust request-handling capacity",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-8g2r-qvch-4c9j",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-4776-8c3f-fx7g",
+      "at": "2026-10-02T02:26:16Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Besu ≤26.7.0 — operator-reachable DoS via debug_traceCall (OOM → consensus drop)",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-4776-8c3f-fx7g",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-9w9r-w3rf-j6vj",
+      "at": "2026-10-02T02:24:04Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "eth_getLogs enforces an --rpc-max-logs-range block-range cap, but the same protection is missing from the filter-based path. An unauthenticated caller can install a filter via eth_newFilter with fromBlock: \"0x0\", toBlock: \"latest\", then poll ",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-9w9r-w3rf-j6vj",
+      "severity": "high"
+    },
+    {
+      "id": "GHSA-6r9q-wjp4-34gh",
+      "at": "2026-10-02T02:23:09Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Pre-STATUS RLPx connections are excluded from --max-peers accounting, letting a peer hold unbounded connections via distinct node identities",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-6r9q-wjp4-34gh",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-pcv4-pxhv-99m7",
+      "at": "2026-10-02T02:21:56Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Besu nodes with the snap server enabled schedule an unbounded native thread per inbound snap/1 GET request, letting a single peer exhaust thread capacity",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-pcv4-pxhv-99m7",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-23rh-rrqg-wq82",
+      "at": "2026-10-02T02:18:13Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "QbftRoundChangeManager.roundChangeCache is keyed by ConsensusRoundIdentifier (sequence + round number) and RoundChangePayloadValidator only requires targetRound > 0 — there is no upper bound. A single misbehaving validator can flood RoundC",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-23rh-rrqg-wq82",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-xw6x-9526-6w9r",
+      "at": "2026-10-02T02:17:19Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Besu's DiscV4 UDP discovery remote DoS",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-xw6x-9526-6w9r",
+      "severity": "high"
+    },
+    {
+      "id": "NethermindEth/nethermind@2.1.0",
+      "at": "2026-10-01T22:43:39Z",
+      "kind": "client",
+      "source": "Nethermind",
+      "title": "Nethermind 2.1.0",
+      "url": "https://github.com/NethermindEth/nethermind/releases/tag/2.1.0"
+    },
+    {
+      "id": "sigp/lighthouse@v8.2.3",
+      "at": "2026-10-01T02:15:41Z",
+      "kind": "client",
+      "source": "Lighthouse",
+      "title": "Lighthouse 8.2.3",
+      "url": "https://github.com/sigp/lighthouse/releases/tag/v8.2.3"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/10/01/introducing-zkapi",
+      "at": "2026-10-01T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "Introducing zkAPI: private usage credits for any API",
+      "url": "https://blog.ethereum.org/en/2026/10/01/introducing-zkapi"
+    },
+    {
+      "id": "ethereum/go-ethereum@v1.17.7",
+      "at": "2026-09-30T11:48:08Z",
+      "kind": "client",
+      "source": "Geth",
+      "title": "Geth 1.17.7",
+      "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.7"
+    },
+    {
+      "id": "status-im/nimbus-eth2@v26.9.1",
+      "at": "2026-09-30T04:00:08Z",
+      "kind": "client",
+      "source": "Nimbus",
+      "title": "Nimbus 26.9.1",
+      "url": "https://github.com/status-im/nimbus-eth2/releases/tag/v26.9.1"
+    },
+    {
+      "id": "status-im/nimbus-eth2@v26.9.0",
+      "at": "2026-09-29T15:40:50Z",
+      "kind": "client",
+      "source": "Nimbus",
+      "title": "Nimbus 26.9.0",
+      "url": "https://github.com/status-im/nimbus-eth2/releases/tag/v26.9.0"
+    },
+    {
+      "id": "OffchainLabs/prysm@v7.2.0",
+      "at": "2026-09-28T15:50:56Z",
+      "kind": "client",
+      "source": "Prysm",
+      "title": "Prysm 7.2.0",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.2.0"
+    },
+    {
+      "id": "ChainSafe/lodestar@v1.49.0",
+      "at": "2026-09-28T13:54:48Z",
+      "kind": "client",
+      "source": "Lodestar",
+      "title": "Lodestar 1.49.0",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v1.49.0"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.7.0",
+      "at": "2026-09-28T12:45:27Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.7.0",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.7.0"
+    },
+    {
+      "id": "Consensys/teku@26.9.1",
+      "at": "2026-09-28T01:16:09Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.9.1",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.9.1"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/09/17/glamsterdam-testnet-announcement",
+      "at": "2026-09-28T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "Glamsterdam Testnet Announcement",
+      "url": "https://blog.ethereum.org/en/2026/09/17/glamsterdam-testnet-announcement"
+    },
+    {
+      "id": "GHSA-jxwx-rxf9-pg2g",
+      "at": "2026-09-26T14:17:33Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "JWT algorithm confusion allows token forgery when HMAC algorithm is used with a public key file",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-jxwx-rxf9-pg2g",
+      "severity": "high"
+    },
+    {
+      "id": "GHSA-hmg2-5mmq-gv7c",
+      "at": "2026-09-26T14:17:32Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "EIP-7825 per-block transaction gas cap compared as signed long — gas=2^63 transactions bypass pool validation and gossip to peers",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-hmg2-5mmq-gv7c",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-g499-x5x3-8gjj",
+      "at": "2026-09-26T14:17:31Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "GraphQL logs(filter) accepts an unbounded block range (sibling of GHSA-8g2r-qvch-4c9j)",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-g499-x5x3-8gjj",
+      "severity": "low"
+    },
+    {
+      "id": "GHSA-f429-4669-7rpx",
+      "at": "2026-09-26T14:17:30Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Engine API JWT secret exposed in application logs when ephemeral key file cannot be written",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-f429-4669-7rpx",
+      "severity": "high"
+    },
+    {
+      "id": "GHSA-p6f8-q9mp-7mj9",
+      "at": "2026-09-26T14:17:30Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Log filter and subscription address lists are unbounded and matched linearly on the block-import thread, allowing unauthenticated callers to stall block production",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-p6f8-q9mp-7mj9",
+      "severity": "high"
+    },
+    {
+      "id": "besu-eth/besu@26.9.0",
+      "at": "2026-09-25T22:22:13Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.9.0",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.9.0"
+    },
+    {
+      "id": "erigontech/erigon@v3.7.0",
+      "at": "2026-09-25T07:04:20Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.7.0",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.7.0"
+    },
+    {
+      "id": "ethereum/go-ethereum@v1.17.6",
+      "at": "2026-09-23T02:21:47Z",
+      "kind": "client",
+      "source": "Geth",
+      "title": "Geth 1.17.6",
+      "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.6"
+    },
+    {
+      "id": "NethermindEth/nethermind@2.0.0",
+      "at": "2026-09-22T14:58:58Z",
+      "kind": "client",
+      "source": "Nethermind",
+      "title": "Nethermind 2.0.0",
+      "url": "https://github.com/NethermindEth/nethermind/releases/tag/2.0.0"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.6.0",
+      "at": "2026-09-17T14:00:49Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.6.0",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.6.0"
+    },
+    {
+      "id": "Consensys/teku@26.9.0",
+      "at": "2026-09-17T02:27:13Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.9.0",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.9.0"
+    },
+    {
+      "id": "ChainSafe/lodestar@v1.48.0",
+      "at": "2026-09-15T17:34:41Z",
+      "kind": "client",
+      "source": "Lodestar",
+      "title": "Lodestar 1.48.0",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v1.48.0"
+    },
+    {
+      "id": "argotorg/solidity@v0.8.37",
+      "at": "2026-09-10T06:38:29Z",
+      "kind": "compiler",
+      "source": "Solidity",
+      "title": "Solidity 0.8.37",
+      "url": "https://github.com/argotorg/solidity/releases/tag/v0.8.37"
+    },
+    {
+      "id": "erigontech/erigon@v3.6.1",
+      "at": "2026-09-09T20:41:51Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.6.1",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.6.1"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/09/09/reddit-ama",
+      "at": "2026-09-09T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "Join Us: EF Protocol Reddit AMA - September 16th, 2026",
+      "url": "https://blog.ethereum.org/en/2026/09/09/reddit-ama"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/09/07/protocol-hegota-eips",
+      "at": "2026-09-07T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "EF Protocol: The Hegotá EIP Opinion Post and Tier List",
+      "url": "https://blog.ethereum.org/en/2026/09/07/protocol-hegota-eips"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/09/07/protocol-priorities",
+      "at": "2026-09-07T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "EF Protocol: Current and Emerging Priorities",
+      "url": "https://blog.ethereum.org/en/2026/09/07/protocol-priorities"
+    },
+    {
+      "id": "ChainSafe/lodestar@v1.47.0",
+      "at": "2026-09-02T17:29:25Z",
+      "kind": "client",
+      "source": "Lodestar",
+      "title": "Lodestar 1.47.0",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v1.47.0"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.5.2",
+      "at": "2026-09-02T11:32:33Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.5.2",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.5.2"
+    },
+    {
+      "id": "besu-eth/besu@26.8.1",
+      "at": "2026-09-01T03:03:16Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.8.1",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.8.1"
+    },
+    {
+      "id": "status-im/nimbus-eth2@v26.8.0",
+      "at": "2026-08-28T21:19:07Z",
+      "kind": "client",
+      "source": "Nimbus",
+      "title": "Nimbus 26.8.0",
+      "url": "https://github.com/status-im/nimbus-eth2/releases/tag/v26.8.0"
+    },
+    {
+      "id": "erigontech/erigon@v3.6.0",
+      "at": "2026-08-24T18:49:15Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.6.0",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.6.0"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/08/24/glamsterdam-repricing-testing",
+      "at": "2026-08-24T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "Glamsterdam Repricing Impact for Smart Contract Developers",
+      "url": "https://blog.ethereum.org/en/2026/08/24/glamsterdam-repricing-testing"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.5.1",
+      "at": "2026-08-20T12:18:40Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.5.1",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.5.1",
+      "mandatory": true
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/08/20/better-codes-challenge",
+      "at": "2026-08-20T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "Raising machine-checked security benchmarks to advance hash-based SNARKs through agentic collaboration",
+      "url": "https://blog.ethereum.org/en/2026/08/20/better-codes-challenge"
+    },
+    {
+      "id": "besu-eth/besu@26.8.0",
+      "at": "2026-08-19T22:49:58Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.8.0",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.8.0"
+    },
+    {
+      "id": "sigp/lighthouse@v8.2.2",
+      "at": "2026-08-18T00:53:15Z",
+      "kind": "client",
+      "source": "Lighthouse",
+      "title": "Lighthouse 8.2.2",
+      "url": "https://github.com/sigp/lighthouse/releases/tag/v8.2.2"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/08/17/plataberget-testnet",
+      "at": "2026-08-17T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "Announcing the Platåberget Testnet",
+      "url": "https://blog.ethereum.org/en/2026/08/17/plataberget-testnet"
+    },
+    {
+      "id": "GHSA-vff7-xxjc-rccp",
+      "at": "2026-08-14T10:10:15Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "FilterRepository stores all installed log/block/pending-tx filters in an unbounded ConcurrentHashMap",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-vff7-xxjc-rccp",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-mqqm-3pp2-ff8j",
+      "at": "2026-08-14T10:08:25Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Missing requestsHash presence check allows a post-Prague block header to omit the EIP-7685 requestsHash field",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-mqqm-3pp2-ff8j",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-j2j5-x2rr-cv75",
+      "at": "2026-08-14T10:05:53Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "A single devp2p peer can drive unbounded block-fetch work via repeated NEW_BLOCK_HASHES/NEW_BLOCK announcements for the same block number",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-j2j5-x2rr-cv75",
+      "severity": "high"
+    },
+    {
+      "id": "GHSA-ffqr-pj4h-xq37",
+      "at": "2026-08-14T10:04:00Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "eth_subscribe over WebSocket allows unbounded subscription creation, growing SubscriptionManager's in-memory state without limit",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-ffqr-pj4h-xq37",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-m2pj-j62h-7jwm",
+      "at": "2026-08-14T10:01:38Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "Per-transaction O(N^2) HashDoS via hash-bucket collisions in EVM warm-access and EIP-1153 transient-storage tracking",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-m2pj-j62h-7jwm",
+      "severity": "high"
+    },
+    {
+      "id": "GHSA-qhrf-865g-38rh",
+      "at": "2026-08-14T09:58:23Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "FutureMessageBuffer bounds buffered future-height BFT messages only by count, not by byte size, allowing memory exhaustion via oversized proposals",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-qhrf-865g-38rh",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-j2cm-8hc2-6975",
+      "at": "2026-08-14T09:56:11Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "MainnetTransactionProcessor applies SELFDESTRUCT markers from the initial frame even when the transaction fails, leaking account deletion past EIP-6780 semantics",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-j2cm-8hc2-6975",
+      "severity": "high"
+    },
+    {
+      "id": "GHSA-65m7-wvhv-9gch",
+      "at": "2026-08-14T09:50:49Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "AbstractPrecompiledContract's shared result cache keys entries by a 32-bit Arrays.hashCode(), allowing an attacker to force cache-entry collisions between distinct inputs",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-65m7-wvhv-9gch",
+      "severity": "low"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.5.0",
+      "at": "2026-08-12T13:11:35Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.5.0",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.5.0"
+    },
+    {
+      "id": "erigontech/erigon@v3.5.5",
+      "at": "2026-08-12T13:08:56Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.5.5",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.5.5"
+    },
+    {
+      "id": "ChainSafe/lodestar@v1.46.0",
+      "at": "2026-08-12T08:32:41Z",
+      "kind": "client",
+      "source": "Lodestar",
+      "title": "Lodestar 1.46.0",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v1.46.0"
+    },
+    {
+      "id": "Consensys/teku@26.8.0",
+      "at": "2026-08-10T23:56:33Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.8.0",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.8.0"
+    },
+    {
+      "id": "GHSA-v5gq-r843-8f73",
+      "at": "2026-08-10T22:00:17Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "SEC-50 RLPx AES CTR keystream reusage #1315. (Case for private network)",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-v5gq-r843-8f73",
+      "severity": "medium"
+    },
+    {
+      "id": "GHSA-pmrq-5v5f-x6mf",
+      "at": "2026-08-10T21:59:30Z",
+      "kind": "security",
+      "source": "Besu",
+      "title": "CodeDelegationTransactionDecoder.decodeInnerPayload reads the per-authorisation chainId as an unbounded BigInteger, but MainnetTransactionValidator.validateTransactionType enforces chainId < 2^256 by **throwing an unchecked IllegalArgument",
+      "url": "https://github.com/besu-eth/besu/security/advisories/GHSA-pmrq-5v5f-x6mf",
+      "severity": "high"
+    },
+    {
+      "id": "NethermindEth/nethermind@1.39.3",
+      "at": "2026-08-06T13:46:24Z",
+      "kind": "client",
+      "source": "Nethermind",
+      "title": "Nethermind 1.39.3",
+      "url": "https://github.com/NethermindEth/nethermind/releases/tag/1.39.3",
+      "mandatory": true
+    },
+    {
+      "id": "grandinetech/grandine@2.0.6",
+      "at": "2026-08-03T07:33:08Z",
+      "kind": "client",
+      "source": "Grandine",
+      "title": "Grandine 2.0.6",
+      "url": "https://github.com/grandinetech/grandine/releases/tag/2.0.6"
+    },
+    {
+      "id": "OffchainLabs/prysm@v7.1.8",
+      "at": "2026-07-29T14:51:33Z",
+      "kind": "client",
+      "source": "Prysm",
+      "title": "Prysm 7.1.8",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.1.8"
+    },
+    {
+      "id": "erigontech/erigon@v3.5.4",
+      "at": "2026-07-29T05:14:23Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.5.4",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.5.4"
+    },
+    {
+      "id": "besu-eth/besu@26.7.1",
+      "at": "2026-07-27T20:01:36Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.7.1",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.7.1"
+    },
+    {
+      "id": "ChainSafe/lodestar@v1.45.0",
+      "at": "2026-07-27T09:58:48Z",
+      "kind": "client",
+      "source": "Lodestar",
+      "title": "Lodestar 1.45.0",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v1.45.0"
+    },
+    {
+      "id": "ethereum/go-ethereum@v1.17.5",
+      "at": "2026-07-27T08:17:40Z",
+      "kind": "client",
+      "source": "Geth",
+      "title": "Geth 1.17.5",
+      "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.5"
+    },
+    {
+      "id": "erigontech/erigon@v3.5.3",
+      "at": "2026-07-23T17:52:26Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.5.3",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.5.3"
+    },
+    {
+      "id": "NethermindEth/nethermind@1.39.2",
+      "at": "2026-07-21T16:33:39Z",
+      "kind": "client",
+      "source": "Nethermind",
+      "title": "Nethermind 1.39.2",
+      "url": "https://github.com/NethermindEth/nethermind/releases/tag/1.39.2",
+      "mandatory": true
+    },
+    {
+      "id": "sigp/lighthouse@v8.2.1",
+      "at": "2026-07-21T04:50:09Z",
+      "kind": "client",
+      "source": "Lighthouse",
+      "title": "Lighthouse 8.2.1",
+      "url": "https://github.com/sigp/lighthouse/releases/tag/v8.2.1"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.4.1",
+      "at": "2026-07-17T13:23:16Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.4.1",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.4.1"
+    },
+    {
+      "id": "NethermindEth/nethermind@1.39.1",
+      "at": "2026-07-16T13:03:44Z",
+      "kind": "client",
+      "source": "Nethermind",
+      "title": "Nethermind 1.39.1",
+      "url": "https://github.com/NethermindEth/nethermind/releases/tag/1.39.1"
+    },
+    {
+      "id": "paradigmxyz/reth@v2.4.0",
+      "at": "2026-07-14T13:37:38Z",
+      "kind": "client",
+      "source": "Reth",
+      "title": "Reth 2.4.0",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.4.0"
+    },
+    {
+      "id": "erigontech/erigon@v3.5.2",
+      "at": "2026-07-13T19:32:44Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.5.2",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.5.2"
+    },
+    {
+      "id": "OffchainLabs/prysm@v7.1.7",
+      "at": "2026-07-13T16:06:37Z",
+      "kind": "client",
+      "source": "Prysm",
+      "title": "Prysm 7.1.7",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.1.7"
+    },
+    {
+      "id": "status-im/nimbus-eth2@v26.7.0",
+      "at": "2026-07-13T14:05:45Z",
+      "kind": "client",
+      "source": "Nimbus",
+      "title": "Nimbus 26.7.0",
+      "url": "https://github.com/status-im/nimbus-eth2/releases/tag/v26.7.0"
+    },
+    {
+      "id": "besu-eth/besu@26.7.0",
+      "at": "2026-07-13T06:11:32Z",
+      "kind": "client",
+      "source": "Besu",
+      "title": "Besu 26.7.0",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.7.0"
+    },
+    {
+      "id": "Consensys/teku@26.7.1",
+      "at": "2026-07-11T09:04:23Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.7.1",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.7.1"
+    },
+    {
+      "id": "erigontech/erigon@v3.5.1",
+      "at": "2026-07-10T18:17:50Z",
+      "kind": "client",
+      "source": "Erigon",
+      "title": "Erigon 3.5.1",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.5.1"
+    },
+    {
+      "id": "argotorg/solidity@v0.8.36",
+      "at": "2026-07-09T07:40:02Z",
+      "kind": "compiler",
+      "source": "Solidity",
+      "title": "Solidity 0.8.36",
+      "url": "https://github.com/argotorg/solidity/releases/tag/v0.8.36"
+    },
+    {
+      "id": "https://blog.ethereum.org/en/2026/07/09/triage-is-the-product",
+      "at": "2026-07-09T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "The triage is the product: running AI agents against Ethereum's protocol code",
+      "url": "https://blog.ethereum.org/en/2026/07/09/triage-is-the-product"
+    },
+    {
+      "id": "NethermindEth/nethermind@1.39.0",
+      "at": "2026-07-08T17:56:34Z",
+      "kind": "client",
+      "source": "Nethermind",
+      "title": "Nethermind 1.39.0",
+      "url": "https://github.com/NethermindEth/nethermind/releases/tag/1.39.0"
+    },
+    {
+      "id": "OffchainLabs/prysm@v7.1.6",
+      "at": "2026-07-01T20:51:48Z",
+      "kind": "client",
+      "source": "Prysm",
+      "title": "Prysm 7.1.6",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.1.6"
+    },
+    {
+      "id": "ChainSafe/lodestar@v1.44.0",
+      "at": "2026-07-01T16:23:03Z",
+      "kind": "client",
+      "source": "Lodestar",
+      "title": "Lodestar 1.44.0",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v1.44.0"
+    },
+    {
+      "id": "Consensys/teku@26.7.0",
+      "at": "2026-07-01T07:54:00Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.7.0",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.7.0"
+    }
+  ],
+  "clients": [
+    {
+      "name": "Geth",
+      "layer": "execution",
+      "version": "v1.17.12",
+      "at": "2026-12-23T01:18:27Z",
+      "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12",
+      "confirmed": {
+        "glamsterdam": {
+          "version": "v1.17.12",
+          "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12"
+        }
+      }
+    },
+    {
+      "name": "Nethermind",
+      "layer": "execution",
+      "version": "2.3.0",
+      "at": "2026-12-02T15:21:33Z",
+      "url": "https://github.com/NethermindEth/nethermind/releases/tag/2.3.0",
+      "confirmed": {}
+    },
+    {
+      "name": "Besu",
+      "layer": "execution",
+      "version": "26.12.1",
+      "at": "2026-12-21T09:33:14Z",
+      "url": "https://github.com/besu-eth/besu/releases/tag/26.12.1",
+      "confirmed": {
+        "glamsterdam": {
+          "version": "26.12.1",
+          "url": "https://github.com/besu-eth/besu/releases/tag/26.12.1"
+        }
+      }
+    },
+    {
+      "name": "Erigon",
+      "layer": "execution",
+      "version": "v3.9.0",
+      "at": "2026-12-23T11:23:23Z",
+      "url": "https://github.com/erigontech/erigon/releases/tag/v3.9.0",
+      "confirmed": {
+        "glamsterdam": {
+          "version": "v3.9.0",
+          "url": "https://github.com/erigontech/erigon/releases/tag/v3.9.0"
+        }
+      }
+    },
+    {
+      "name": "Reth",
+      "layer": "execution",
+      "version": "v2.12.1",
+      "at": "2026-12-08T11:43:51Z",
+      "url": "https://github.com/paradigmxyz/reth/releases/tag/v2.12.1",
+      "confirmed": {}
+    },
+    {
+      "name": "Lighthouse",
+      "layer": "consensus",
+      "version": "v9.0.0",
+      "at": "2026-12-25T04:47:57Z",
+      "url": "https://github.com/sigp/lighthouse/releases/tag/v9.0.0",
+      "confirmed": {
+        "eip-8560": {
+          "version": "v9.0.0",
+          "url": "https://github.com/sigp/lighthouse/releases/tag/v9.0.0"
+        },
+        "glamsterdam": {
+          "version": "v9.0.0",
+          "url": "https://github.com/sigp/lighthouse/releases/tag/v9.0.0"
+        }
+      }
+    },
+    {
+      "name": "Prysm",
+      "layer": "consensus",
+      "version": "v7.4.0",
+      "at": "2026-12-07T19:59:12Z",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.4.0",
+      "confirmed": {}
+    },
+    {
+      "name": "Teku",
+      "layer": "consensus",
+      "version": "26.12.0",
+      "at": "2026-12-16T00:10:33Z",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.12.0",
+      "confirmed": {}
+    },
+    {
+      "name": "Nimbus",
+      "layer": "consensus",
+      "version": "v26.12.0",
+      "at": "2026-12-09T17:33:32Z",
+      "url": "https://github.com/status-im/nimbus-eth2/releases/tag/v26.12.0",
+      "confirmed": {}
+    },
+    {
+      "name": "Lodestar",
+      "layer": "consensus",
+      "version": "v2.1.0",
+      "at": "2026-12-25T12:15:17Z",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.0",
+      "confirmed": {
+        "eip-8560": {
+          "version": "v2.1.0",
+          "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.0"
+        },
+        "glamsterdam": {
+          "version": "v2.1.0",
+          "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.0"
+        }
+      }
+    },
+    {
+      "name": "Grandine",
+      "layer": "consensus",
+      "version": "2.0.6",
+      "at": "2026-08-03T07:33:08Z",
+      "url": "https://github.com/grandinetech/grandine/releases/tag/2.0.6",
+      "confirmed": {}
+    }
+  ],
+  "solidityBugs": [
+    {
+      "id": "SOL-2026-11",
+      "name": "NestedSubassemblyOffsetTruncation",
+      "summary": "In contracts compiled via IR, using type(C).runtimeCode could cause offsets and sizes embedded in the bytecode to be truncated, making the contract read wrong data or code.",
+      "severity": "very low",
+      "introduced": "0.6.12",
+      "fixed": "0.9.1"
+    },
+    {
+      "id": "SOL-2026-10",
+      "name": "UnusedStoreEliminatorStaleOverlap",
+      "summary": "The UnusedStoreEliminator optimizer step may incorrectly remove storage or memory writes that depend on a reassigned variable or a variable declared inside a loop.",
+      "severity": "low",
+      "introduced": "0.8.13",
+      "fixed": "0.9.1"
+    },
+    {
+      "id": "SOL-2026-9",
+      "name": "ABIDecodeStaticArrayMemoryAliasing",
+      "summary": "With ABI coder v1, a statically sized array obtained by calling abi.decode on a bytes memory value is not copied and instead refers to the memory of the decoded byte array.",
+      "severity": "very low",
+      "introduced": "0.5.0",
+      "fixed": "0.9.0"
+    },
+    {
+      "id": "SOL-2026-8",
+      "name": "OverlappingRecursiveStorageStructCopyCorruption",
+      "summary": "Overwriting a recursive struct in storage with a struct nested inside it could silently corrupt storage.",
+      "severity": "medium",
+      "introduced": "0.4.9",
+      "fixed": "0.8.39"
+    },
+    {
+      "id": "SOL-2026-8",
+      "name": "OverlappingRecursiveStorageStructCopyCorruptionViaIR",
+      "summary": "Overwriting a recursive struct in storage with a struct nested inside it could silently corrupt storage.",
+      "severity": "medium",
+      "introduced": "0.8.13",
+      "fixed": "0.8.39"
+    },
+    {
+      "id": "SOL-2026-7",
+      "name": "YulOptimizerKnowledgeBaseStaleBookkeeping",
+      "summary": "The Yul optimizer could consider two memory or storage locations distinct even though their addresses were computed from different values of the same reassigned variable and coincided at runtime. This could lead to loads being replaced with outdated values and to needed stores being removed.",
+      "severity": "low",
+      "introduced": "0.8.19",
+      "fixed": "0.8.38"
+    },
+    {
+      "id": "SOL-2026-6",
+      "name": "MisorderedNamedParametersInRequireWithCustomErrors",
+      "summary": "Custom error arguments passed to require using named-parameter syntax are ABI-encoded in call-site order instead of declaration order when compiling via IR.",
+      "severity": "very low",
+      "introduced": "0.8.26",
+      "fixed": "0.8.37"
+    },
+    {
+      "id": "SOL-2026-5",
+      "name": "MemoryByteArrayElementDeleteClearsWholeWord",
+      "summary": "Applying delete to a single element of a bytes array in memory clears not only that element but the whole 32-byte word starting at the element's location, zeroing up to 31 bytes beyond the element.",
+      "severity": "low/medium",
+      "fixed": "0.8.37"
+    },
+    {
+      "id": "SOL-2026-4",
+      "name": "SpillSlotCollisionAcrossMutualRecursion",
+      "summary": "Local variables of two simultaneously active functions moved to fixed memory offsets by the stack limit evader may be assigned the same offset if the call graph contains mutual recursion, so that one variable is silently overwritten by the other.",
+      "severity": "low/medium",
+      "introduced": "0.7.2",
+      "fixed": "0.8.37"
+    },
+    {
+      "id": "SOL-2026-3",
+      "name": "InheritanceOrderReversalOnStorageEndWarning",
+      "summary": "Emitting a warning about storage base location being too close to the storage end unintentionally reversed the linearizedBaseContracts annotation, possibly leading to miscompilation due to reversing the order in which inheritance is resolved.",
+      "severity": "medium",
+      "introduced": "0.8.29",
+      "fixed": "0.8.36"
+    },
+    {
+      "id": "SOL-2026-2",
+      "name": "UnsoundSpillInMutualRecursion",
+      "summary": "Local variables of a function involved in mutual recursion may spuriously be moved to fixed memory offsets and overwritten across recursive calls.",
+      "severity": "medium",
+      "introduced": "0.7.2",
+      "fixed": "0.8.36"
+    },
+    {
+      "id": "SOL-2026-1",
+      "name": "TransientStorageClearingHelperCollision",
+      "summary": "Clearing both storage and transient storage variables in the same contract may result in only one of these locations being cleared.",
+      "severity": "high",
+      "introduced": "0.8.28",
+      "fixed": "0.8.34"
+    },
+    {
+      "id": "SOL-2025-1",
+      "name": "LostStorageArrayWriteOnSlotOverflow",
+      "summary": "Operations that involve clearing or copying from arrays that straddle the end of storage could result in silent data retention.",
+      "severity": "low",
+      "introduced": "0.1.0",
+      "fixed": "0.8.32"
+    }
+  ],
+  "calls": [
+    {
+      "title": "All Core Devs - Testing (ACDT) #109",
+      "date": "2026-12-28",
+      "url": "https://github.com/ethereum/pm/issues/2354"
+    },
+    {
+      "title": "All Core Devs - Execution (ACDE) #252",
+      "date": "2026-12-29",
+      "url": "https://github.com/ethereum/pm/issues/2353"
+    }
+  ],
+  "gasLimitM": 60
+}

@@ -42,6 +42,14 @@ export default async function AboutPage() {
         </p>
       </Section>
 
+      <Section id="beyond" title="Beyond EIPs">
+        <p>
+          Client and compiler releases, security advisories, Ethereum Foundation posts, core developer calls and the block gas limit are collected
+          from their official sources every 6 hours. A client counts as confirmed for a deadline only when a stable release&apos;s own notes name the
+          date. We don&apos;t test the software ourselves.
+        </p>
+      </Section>
+
       <Section id="cadence" title="Update cadence">
         <ul className="list-disc space-y-1 pl-5">
           <li>A GitHub Action runs the pipeline every 6 hours and commits the snapshot and change log when they differ, so history is diffable.</li>

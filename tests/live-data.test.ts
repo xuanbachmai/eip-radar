@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { parseJsonl } from "../lib/diff";
 import { guardSnapshot } from "../lib/pipeline";
 import { buildRows } from "../lib/rows";
+import type { Signals } from "../lib/signals";
 import { STAGES, STATUSES, TRACKS, type Snapshot } from "../lib/types";
 
 const data = (f: string) => join(__dirname, "../data", f);
@@ -40,5 +41,15 @@ describe.runIf(existsSync(data("snapshot.json")))("committed data", () => {
   it("has a readable change log and builds every row", () => {
     for (const c of changes) expect(Date.parse(c.at)).not.toBeNaN();
     expect(buildRows(s, changes)).toHaveLength(s.eips.length);
+  });
+
+  it("has well-formed signals from outside the EIPs", () => {
+    const g = JSON.parse(readFileSync(data("signals.json"), "utf8")) as Signals;
+    expect(new Set(g.signals.map((x) => x.id)).size).toBe(g.signals.length);
+    for (const x of g.signals) {
+      expect(Date.parse(x.at), x.id).not.toBeNaN();
+      expect(x.url, x.id).toMatch(/^https:\/\//);
+      expect(x.title, x.id).not.toBe("");
+    }
   });
 });

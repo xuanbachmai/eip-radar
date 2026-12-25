@@ -28,7 +28,7 @@ No prices, tokens, or governance opinions.
 2. Push a branch. Drafts show in local runs and Vercel previews with a "Draft for review" note.
 3. After a person has checked it, set `"status": "approved"` and merge. Production never shows drafts; a week without an approved brief lists its changes only.
 
-An item can be about one EIP (`eip`) or a whole upgrade (`upgrade`). When an activation date is official but the Hardfork
+An item can be about one EIP (`eip`), a whole upgrade (`upgrade`) or something outside both (`topic`). When an activation date is official but the Hardfork
 Meta EIP does not have it yet, add it to `content/announced.json` with its source. The EIP takes over once it has the date.
 
 `lib/brief-types.ts` holds the format and `tests/briefs.test.ts` checks every file against it.
@@ -46,6 +46,7 @@ pnpm dev
 | `pnpm sync [--force] [--strict]` | Runs the pipeline and writes `data/snapshot.json`. New change events are appended to `data/changes.jsonl`. |
 | `pnpm backfill [--days 90]` | Rebuilds change events from commit history. Needs `GITHUB_TOKEN`. |
 | `pnpm obsidian [dir]` | Generates an Obsidian vault (default `obsidian/EIP Radar`) with one linked note per EIP, upgrade, track, lineage and author. It includes graph colours by track and an upgrade-timeline canvas. |
+| `pnpm signals` | Refreshes `data/signals.json`: client and compiler releases, security advisories, Ethereum Foundation posts, core developer calls and the gas limit. Sources and deadlines are in `config/watch.ts`. |
 | `pnpm triage` | Lists Core EIPs whose track came from the regex rules rather than the reviewed map. |
 | `pnpm test` / `pnpm e2e` | Vitest unit tests / Playwright smoke tests (`pnpm build` first). |
 | `pnpm lint` / `pnpm typecheck` / `pnpm build` | Checks and the production build. |
