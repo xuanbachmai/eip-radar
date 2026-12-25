@@ -1,0 +1,9 @@
+[
+  {
+    "upgrade": "glamsterdam",
+    "network": "mainnet",
+    "epoch": 505600,
+    "timestamp": 1800974423,
+    "source": "https://github.com/ethereum/consensus-specs/blob/master/configs/mainnet.yaml"
+  }
+]

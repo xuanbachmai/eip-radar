@@ -20,13 +20,14 @@ test("home leads with the week, then the next upgrade, without console errors", 
 test("reader switch narrows the impact to one group and is remembered", async ({ page }) => {
   await page.goto("/week/2026-12-21");
   const impact = page.getByTestId("impact").first();
-  await expect(impact.getByRole("rowheader")).toHaveText(["Stakers", "Node operators"]);
+  const pause = page.getByTestId("impact").nth(1);
+  await expect(impact.getByRole("rowheader")).toHaveText(["ETH holders", "App developers", "Stakers", "Node operators", "Rollup teams"]);
   await page.getByText("Node operators", { exact: true }).first().click();
   await expect(impact.getByRole("rowheader")).toHaveText(["Node operators"]);
   await page.reload();
   await expect(impact.getByRole("rowheader")).toHaveText(["Node operators"]);
   await page.getByText("Rollup teams", { exact: true }).first().click();
-  await expect(impact).toContainText("Nothing changes for rollup teams.");
+  await expect(pause).toContainText("Nothing changes for rollup teams.");
 });
 
 test("charts live on the roadmap and upgrades pages", async ({ page }) => {

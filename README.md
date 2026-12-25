@@ -28,6 +28,9 @@ No prices, tokens, or governance opinions.
 2. Push a branch. Drafts show in local runs and Vercel previews with a "Draft for review" note.
 3. After a person has checked it, set `"status": "approved"` and merge. Production never shows drafts; a week without an approved brief lists its changes only.
 
+An item can be about one EIP (`eip`) or a whole upgrade (`upgrade`). When an activation date is official but the Hardfork
+Meta EIP does not have it yet, add it to `content/announced.json` with its source. The EIP takes over once it has the date.
+
 `lib/brief-types.ts` holds the format and `tests/briefs.test.ts` checks every file against it.
 
 ## Quick start

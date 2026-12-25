@@ -1,9 +1,63 @@
 {
   "week": "2026-12-21",
   "status": "approved",
-  "title": "Ethereum is set to switch off its mass slashing penalty on 7 January",
-  "summary": "A proposal published on 16 December is already in Last Call with a mainnet start date. It closes a route by which one broken signature could wrongly punish up to 131,072 validators.",
+  "title": "Glamsterdam is set for mainnet on 26 January",
+  "summary": "Ethereum's next upgrade has a date. Node operators have two deadlines in January, and app developers should check now whether the new gas costs break their contracts.",
   "items": [
+    {
+      "upgrade": "glamsterdam",
+      "headline": "The next upgrade has a date, and some contracts could break",
+      "what": "Glamsterdam is set to go live on 26 January 2027 at 14:40 UTC. It changes how blocks are built, lets nodes check more of each block in parallel, and changes what many operations cost in gas. The default gas limit for each block rises to 200 million.",
+      "why": "The upgrade is meant to make room for more activity on Ethereum itself. The risk is in the new gas costs. In November, auditors and other developers found live contracts that could stop working, and the last test network upgrade was postponed while core developers looked into it. They then decided to go ahead without changing the rules, so checking is up to each project.",
+      "certainty": "The date is in the official consensus specs and in releases from Geth, Besu, Erigon and Lighthouse. The EIP that tracks the upgrade has not been updated yet.",
+      "size": "high",
+      "sizeReason": "Every node has to update, and gas costs change for every app.",
+      "deadline": "2027-01-26T14:40:23Z",
+      "impact": {
+        "holders": {
+          "change": "Sending ETH to an account already in use costs the same gas as today. Sending to a brand new account costs more.",
+          "action": "Nothing to do."
+        },
+        "developers": {
+          "change": "Creating and reading stored data costs more gas. Contracts that rely on fixed gas amounts may stop working, including ones that cannot be changed. New contracts can be larger.",
+          "action": "Check your contracts against the Ethereum Foundation's list of broken assumptions, and test on Sepolia or Hoodi."
+        },
+        "stakers": {
+          "change": "Validators get new duties, and outside block builders are set up in a new way. With Lighthouse, mev-boost has no effect after the upgrade.",
+          "action": "Update your beacon node and validator client, then follow your client's builder instructions before 26 January."
+        },
+        "nodes": {
+          "change": "A node that hasn't been updated cannot follow Ethereum after the upgrade.",
+          "action": "Update both your execution and consensus clients before 26 January."
+        },
+        "rollups": {
+          "change": "Posting large amounts of data as calldata costs more. The minimum price rises to 64 gas per byte.",
+          "action": "If you ever post data as calldata, work out your new costs."
+        }
+      },
+      "sources": [
+        {
+          "label": "Mainnet date in the consensus specs",
+          "url": "https://github.com/ethereum/consensus-specs/blob/master/configs/mainnet.yaml"
+        },
+        {
+          "label": "Geth release notes",
+          "url": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12"
+        },
+        {
+          "label": "What could break, from the Ethereum Foundation",
+          "url": "https://blog.ethereum.org/2026/11/06/glamsterdam-8037-8038"
+        },
+        {
+          "label": "List of broken assumptions",
+          "url": "https://github.com/ethereum/glamsterdam-gas-invariants"
+        },
+        {
+          "label": "Decision to go ahead",
+          "url": "https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule"
+        }
+      ]
+    },
     {
       "eip": 8560,
       "headline": "Attester slashing pauses until the Izar upgrade",
@@ -15,8 +69,8 @@
       "deadline": "2027-01-07T06:27:35Z",
       "impact": {
         "stakers": {
-          "change": "Conflicting votes signed while the pause is on cannot be slashed. Penalties for proposing conflicting blocks still apply.",
-          "action": "Keep slashing protection running."
+          "change": "Conflicting votes signed while the pause is on cannot be slashed. Penalties for proposing conflicting blocks still apply. If your validator uses a node that hasn't been updated, it could propose a block the network rejects, and miss that proposal.",
+          "action": "Update your node before 7 January, and keep slashing protection running."
         },
         "nodes": {
           "change": "Updated nodes enforce the rule by default. Older nodes still follow the chain while most of the stake enforces it.",
@@ -31,6 +85,10 @@
         {
           "label": "Discussion",
           "url": "https://ethereum-magicians.org/t/eip-8560-temporarily-disable-attester-slashings/30800"
+        },
+        {
+          "label": "Lighthouse 9.0.0 release notes",
+          "url": "https://github.com/sigp/lighthouse/releases/tag/v9.0.0"
         }
       ]
     }

@@ -30,6 +30,11 @@ export function UpgradeRoute({ activations, now, color = "var(--sheet)" }: { act
             />
             <p className={`display ${mainnet ? "text-4xl" : "text-[28px]"}`}>{a.network}</p>
             <p className="mt-1 text-muted">{a.timestamp ? `${done ? "Live since" : "Starts"} ${fmtDate(a.timestamp)}` : "No date yet"}</p>
+            {a.announced ? (
+              <p className="max-w-[16rem] text-[15px] text-muted">
+                <a href={a.announced}>Announced</a>, not yet in the EIP
+              </p>
+            ) : null}
           </li>
         );
       })}

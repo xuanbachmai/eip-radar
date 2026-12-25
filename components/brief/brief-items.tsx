@@ -7,28 +7,33 @@ import { ImpactTable } from "./lens";
 
 const SIZE = { low: "Small change", medium: "Medium change", high: "Big change" } as const;
 
-export function BriefItems({ items, eips, headingLevel = 2 }: { items: BriefItem[]; eips: Map<number, CoreEip>; headingLevel?: 2 | 3 }) {
-  const H = headingLevel === 2 ? "h2" : "h3";
+export function BriefItems({ items, eips, upgradeNames }: { items: BriefItem[]; eips: Map<number, CoreEip>; upgradeNames: Record<string, string> }) {
   return (
     <div>
       {items.map((item) => {
-        const eip = eips.get(item.eip);
+        const eip = item.eip ? eips.get(item.eip) : undefined;
         return (
-          <article key={item.eip} className="grid grid-cols-1 gap-x-10 gap-y-4 border-b border-line py-12 first:pt-10 last:border-0 lg:grid-cols-[220px_minmax(0,1fr)]" data-testid="brief-item">
+          <article key={item.eip ?? item.upgrade} className="grid grid-cols-1 gap-x-10 gap-y-4 border-b border-line py-12 first:pt-10 last:border-0 lg:grid-cols-[220px_minmax(0,1fr)]" data-testid="brief-item">
             <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 lg:block">
-              <Link href={`/eips/${item.eip}`} className="display num block text-[56px] no-underline hover:underline" aria-label={`EIP-${item.eip}`}>
-                {item.eip}
-              </Link>
+              {item.upgrade ? (
+                <Link href={`/upgrades/${item.upgrade}`} className="display block text-[40px] no-underline hover:underline">
+                  {upgradeNames[item.upgrade] ?? item.upgrade}
+                </Link>
+              ) : (
+                <Link href={`/eips/${item.eip}`} className="display num block text-[56px] no-underline hover:underline" aria-label={`EIP-${item.eip}`}>
+                  {item.eip}
+                </Link>
+              )}
               {eip ? (
                 <p className="flex items-center gap-2 lg:mt-2">
                   <span aria-hidden className="h-1.5 w-6" style={{ backgroundColor: trackColor(eip.track) }} />
                   {TRACK_LABEL[eip.track]}
                 </p>
               ) : null}
-              <p className="text-muted lg:mt-1">{eip?.status}</p>
+              <p className="text-muted lg:mt-1">{eip ? eip.status : "Network upgrade"}</p>
             </div>
             <div className="min-w-0">
-              <H className="display text-[clamp(1.9rem,3.4vw,2.6rem)]">{item.headline}</H>
+              <h2 className="display text-[clamp(1.9rem,3.4vw,2.6rem)]">{item.headline}</h2>
               <p className="mt-4 max-w-[70ch] text-lg">{item.what}</p>
               <h4 className="mt-5 font-semibold">Why it matters</h4>
               <p className="mt-0.5 max-w-[70ch]">{item.why}</p>

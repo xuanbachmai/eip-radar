@@ -26,7 +26,7 @@ export function WeekView({
   current: boolean;
 }) {
   const title = brief?.title ?? autoHeadline(events);
-  const explained = new Set(brief?.items.map((i) => i.eip));
+  const explained = new Set(brief?.items.flatMap((i) => i.eip ?? []));
   const rest = events.filter((e) => !("eip" in e) || !explained.has(e.eip));
   const range = `${fmtDate(week).replace(/ \d{4}$/, "")} to ${fmtDate(weekEnd(week))}`;
 
@@ -59,7 +59,7 @@ export function WeekView({
         </div>
       </section>
       <div className="wrap">
-        {brief ? <BriefItems items={brief.items} eips={eips} /> : null}
+        {brief ? <BriefItems items={brief.items} eips={eips} upgradeNames={upgradeNames} /> : null}
         {rest.length ? (
           <section aria-labelledby="also-h" className={brief ? "border-t-2 border-fg pt-8" : "pt-10"} data-testid="change-feed">
             <h2 id="also-h" className="display text-[34px]">
