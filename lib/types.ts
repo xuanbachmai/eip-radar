@@ -55,6 +55,8 @@ export interface Activation {
   /** Unix seconds. */
   timestamp?: number;
   forkId?: string;
+  /** Source URL when the date is announced elsewhere but not yet in the meta EIP (lib/announced.ts). */
+  announced?: string;
 }
 
 export interface BlobParams {

@@ -17,7 +17,9 @@ export interface ImpactRow {
 }
 
 export interface BriefItem {
-  eip: number;
+  /** An item is about one EIP or one whole upgrade (slug). Exactly one of the two is set. */
+  eip?: number;
+  upgrade?: string;
   headline: string;
   what: string;
   why: string;
@@ -49,8 +51,8 @@ export function checkBrief(b: Brief): string[] {
   if (!b.title || !b.summary) out.push("title and summary are required");
   if (!b.items?.length) out.push("needs at least one item");
   for (const i of b.items ?? []) {
-    const at = `EIP-${i.eip}`;
-    if (!Number.isInteger(i.eip)) out.push("item without an EIP number");
+    const at = i.upgrade ?? `EIP-${i.eip}`;
+    if (Number.isInteger(i.eip) === !!i.upgrade) out.push(`${at}: needs either an EIP number or an upgrade`);
     for (const k of ["headline", "what", "why", "certainty", "sizeReason"] as const) if (!i[k]) out.push(`${at}: ${k} is empty`);
     if (!["low", "medium", "high"].includes(i.size)) out.push(`${at}: size`);
     for (const [a, r] of Object.entries(i.impact)) {

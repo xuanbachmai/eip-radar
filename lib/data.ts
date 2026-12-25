@@ -8,7 +8,9 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
+import { applyAnnounced } from "./announced";
 import { diffSnapshots, parseJsonl } from "./diff";
+import { sortUpgrades } from "./forks";
 import { runPipeline } from "./pipeline";
 import type { ChangeEvent, Snapshot } from "./types";
 
@@ -61,9 +63,15 @@ const cachedLive = (committedKey: string) =>
   unstable_cache(loadLive, ["site-data-v2", committedKey], { revalidate: REVALIDATE_SECONDS, tags: [DATA_TAG] })();
 
 export const getSiteData = cache(async (): Promise<SiteData> => {
+  const data = await load();
+  // Overlaid on read, after diffing, so an announced date never enters the change log as an EIP edit.
+  return { ...data, snapshot: { ...data.snapshot, upgrades: sortUpgrades(applyAnnounced(data.snapshot.upgrades)) } };
+});
+
+async function load(): Promise<SiteData> {
   const c = await loadCommitted();
   if (offline()) {
     return { ...c, checkedAt: c.snapshot.generatedAt, mode: "committed" };
   }
   return cachedLive(`${c.snapshot.source.commitSha}:${c.snapshot.generatedAt}:${c.changes.length}`);
-});
+}

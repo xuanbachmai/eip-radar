@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { applyAnnounced } from "../lib/announced";
 import { checkBrief, type Brief } from "../lib/brief-types";
 import { autoHeadline, groupByWeek, isMajor, weekEnd, weekOf } from "../lib/weeks";
-import type { ChangeEvent } from "../lib/types";
+import type { ChangeEvent, Upgrade } from "../lib/types";
 
 const dir = join(__dirname, "../content/briefs");
 
@@ -18,6 +19,7 @@ describe("written briefs", () => {
     const b = JSON.parse(readFileSync(join(dir, "2026-12-21.json"), "utf8")) as Brief;
     const bad = structuredClone(b);
     bad.week = "2026-12-22";
+    bad.items = bad.items.filter((i) => i.eip === 8560);
     bad.items[0]!.sources = [];
     bad.items[0]!.impact.stakers!.action = "";
     expect(checkBrief(bad)).toEqual(["week must be a Monday", "EIP-8560: stakers needs change and action", "EIP-8560: needs https sources"]);
@@ -39,5 +41,16 @@ describe("weeks", () => {
     expect(autoHeadline([a])).toBe("1 EIP changed, no decisions");
     expect(autoHeadline([b])).toBe("1 EIP changed, including 1 decision");
     expect(autoHeadline([])).toBe("Nothing changed this week");
+  });
+});
+
+describe("announced dates", () => {
+  const up = (timestamp?: number): Upgrade => ({ slug: "x", name: "X", kind: "meta", eips: [], activations: [{ network: "Mainnet", key: "mainnet", ...(timestamp ? { timestamp } : {}) }] });
+  const dates = [{ upgrade: "x", network: "mainnet", epoch: 5, timestamp: 1_800_000_000, source: "https://example.org" }];
+  it("fills a missing date and says where it came from", () => {
+    expect(applyAnnounced([up()], dates)[0]!.activations[0]).toMatchObject({ epoch: 5, timestamp: 1_800_000_000, announced: "https://example.org" });
+  });
+  it("gives way as soon as the EIP has its own date", () => {
+    expect(applyAnnounced([up(1_700_000_000)], dates)[0]!.activations[0]).toEqual({ network: "Mainnet", key: "mainnet", timestamp: 1_700_000_000 });
   });
 });

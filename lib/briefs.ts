@@ -18,7 +18,7 @@ export const getBriefs = cache(async (): Promise<Brief[]> => {
     .sort((a, b) => b.week.localeCompare(a.week));
 });
 
-/** Every explanation written for one EIP, newest first. */
-export async function briefItemsFor(eip: number): Promise<{ brief: Brief; item: BriefItem }[]> {
-  return (await getBriefs()).flatMap((brief) => brief.items.filter((i) => i.eip === eip).map((item) => ({ brief, item })));
+/** Every explanation written for one EIP or upgrade, newest first. */
+export async function briefItemsFor(about: number | string): Promise<{ brief: Brief; item: BriefItem }[]> {
+  return (await getBriefs()).flatMap((brief) => brief.items.filter((i) => i.eip === about || i.upgrade === about).map((item) => ({ brief, item })));
 }

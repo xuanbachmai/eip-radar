@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ImpactTable, LensProvider } from "@/components/brief/lens";
 import { UpgradeRoute } from "@/components/brief/upgrade-route";
 import { InclusionBoard } from "@/components/dashboard/inclusion-board";
 import { EipNumber, StagePill, StatusPill, TrackPill } from "@/components/ui/pills";
 import { PageHeader, Section, Stat } from "@/components/ui/stat";
 import { DataTable } from "@/components/viz/frame";
 import { TRACK_LABEL, trackColor } from "@/lib/colors";
+import { briefItemsFor } from "@/lib/briefs";
 import { getSiteData } from "@/lib/data";
 import { eipMap, upgradeMembers, upgradeStatus } from "@/lib/derive";
 import { mainnetTimestamp } from "@/lib/forks";
@@ -37,6 +39,7 @@ export default async function UpgradePage({ params }: Params) {
   const { snapshot: s } = await getSiteData();
   const u = s.upgrades.find((x) => x.slug === slug);
   if (!u) notFound();
+  const explained = await briefItemsFor(u.slug);
   const now = Date.now();
   const eips = eipMap(s);
   const members = upgradeMembers(u, eips);
@@ -82,6 +85,22 @@ export default async function UpgradePage({ params }: Params) {
         <div className="mb-12">
           <UpgradeRoute activations={u.activations} now={now} color="var(--fg)" />
         </div>
+      ) : null}
+
+      {explained[0] ? (
+        <LensProvider>
+          <section aria-labelledby="impact-h" className="mb-14 max-w-[1000px]">
+            <h2 id="impact-h" className="display text-[34px]">
+              What it means for you
+            </h2>
+            <p className="mt-4 max-w-[70ch] text-lg">{explained[0].item.why}</p>
+            <ImpactTable impact={explained[0].item.impact} />
+            <p className="mt-4 text-muted">
+              From <Link href={`/week/${explained[0].brief.week}`}>the week of {fmtDate(explained[0].brief.week)}</Link>
+              {explained[0].brief.status === "draft" ? ", still a draft" : ""}.
+            </p>
+          </section>
+        </LensProvider>
       ) : null}
 
       <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
