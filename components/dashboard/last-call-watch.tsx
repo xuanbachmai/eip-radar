@@ -1,40 +1,40 @@
 import Link from "next/link";
-import { TRACK_LABEL, trackColor } from "@/lib/colors";
 import { fmtDate } from "@/lib/format";
 import type { CoreEip } from "@/lib/types";
 
-/** EIPs in Last Call, soonest deadline first — the ones about to become Final. */
+/** Last Call EIPs still open for comment, soonest first. Ones past their deadline are folded away. */
 export function LastCallWatch({ eips, now }: { eips: CoreEip[]; now: number }) {
-  // Upcoming deadlines first (soonest on top), then ones whose deadline passed without a move to Final.
   const today = new Date(now).toISOString().slice(0, 10);
-  const list = eips
-    .filter((e) => e.status === "Last Call")
-    .sort((a, b) => {
-      const [da, db] = [a.lastCallDeadline ?? "9", b.lastCallDeadline ?? "9"];
-      const [pa, pb] = [da < today, db < today];
-      return pa === pb ? (pa ? db.localeCompare(da) : da.localeCompare(db)) : pa ? 1 : -1;
-    });
-  if (!list.length) return <p className="text-sm text-muted">No Core EIPs are in Last Call.</p>;
+  const all = eips.filter((e) => e.status === "Last Call").sort((a, b) => (a.lastCallDeadline ?? "9").localeCompare(b.lastCallDeadline ?? "9"));
+  const open = all.filter((e) => !e.lastCallDeadline || e.lastCallDeadline >= today);
+  const past = all.filter((e) => e.lastCallDeadline && e.lastCallDeadline < today).reverse();
   return (
-    <ul className="divide-y divide-line/70 border-y border-line/70" data-testid="last-call">
-      {list.map((e) => {
-        const due = e.lastCallDeadline ? Date.parse(`${e.lastCallDeadline}T00:00:00Z`) : NaN;
-        const days = Number.isFinite(due) ? Math.ceil((due - now) / 86_400_000) : null;
-        return (
-          <li key={e.eip} className="flex items-baseline gap-2 py-1.5 text-sm">
-            <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: trackColor(e.track) }} />
-            <Link href={`/eips/${e.eip}`} className="num shrink-0 font-semibold no-underline hover:underline">
-              EIP-{e.eip}
-            </Link>
-            <span className="min-w-0 flex-1 truncate" title={`${e.title} — ${TRACK_LABEL[e.track]}`}>
-              {e.title}
-            </span>
-            <span className="num shrink-0 text-xs text-muted">
-              {days === null ? "no deadline" : days > 0 ? `${days} d left · ${fmtDate(due)}` : <span className="text-[var(--warn-fg)]">overdue since {fmtDate(due)}</span>}
-            </span>
-          </li>
-        );
-      })}
+    <div data-testid="last-call">
+      {open.length ? <Rows list={open} prefix="Until" /> : <p className="border-t-2 border-fg pt-3">No proposal is open for final comments.</p>}
+      {past.length ? (
+        <details className="mt-3">
+          <summary className="cursor-pointer text-muted">
+            {past.length} more passed {past.length === 1 ? "its" : "their"} deadline but {past.length === 1 ? "is" : "are"} not final yet
+          </summary>
+          <Rows list={past} prefix="Closed" />
+        </details>
+      ) : null}
+    </div>
+  );
+}
+
+function Rows({ list, prefix }: { list: CoreEip[]; prefix: string }) {
+  return (
+    <ul className="mt-2 border-t-2 border-fg">
+      {list.map((e) => (
+        <li key={e.eip} className="border-b border-line">
+          <Link href={`/eips/${e.eip}`} className="group grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-2 py-2 leading-snug no-underline sm:grid-cols-[3.5rem_minmax(0,1fr)_auto]">
+            <span className="num font-semibold">{e.eip}</span>
+            <span className="group-hover:underline">{e.title.replace(/`/g, "")}</span>
+            <span className="num col-start-2 text-muted sm:col-start-auto">{e.lastCallDeadline ? `${prefix} ${fmtDate(e.lastCallDeadline)}` : "No deadline set"}</span>
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 }

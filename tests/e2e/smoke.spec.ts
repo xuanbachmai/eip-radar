@@ -7,15 +7,34 @@ function collectErrors(page: Page) {
   return errors;
 }
 
-test("landing page renders the hero, feed and charts without console errors", async ({ page }) => {
+test("home leads with the week, then the next upgrade, without console errors", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByTestId("route").getByText("Mainnet")).toBeVisible();
   await expect(page.getByTestId("hero-grid").getByRole("link").first()).toBeVisible();
   await expect(page.getByTestId("freshness")).toContainText("Synced from");
-  await expect(page.getByTestId("change-feed")).toBeVisible();
-  await expect(page.getByRole("img", { name: /Upgrade timeline/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("reader switch narrows the impact to one group and is remembered", async ({ page }) => {
+  await page.goto("/week/2026-12-21");
+  const impact = page.getByTestId("impact").first();
+  await expect(impact.getByRole("rowheader")).toHaveText(["Stakers", "Node operators"]);
+  await page.getByText("Node operators", { exact: true }).first().click();
+  await expect(impact.getByRole("rowheader")).toHaveText(["Node operators"]);
+  await page.reload();
+  await expect(impact.getByRole("rowheader")).toHaveText(["Node operators"]);
+  await page.getByText("Rollup teams", { exact: true }).first().click();
+  await expect(impact).toContainText("Nothing changes for rollup teams.");
+});
+
+test("charts live on the roadmap and upgrades pages", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/tracks");
   await expect(page.getByRole("img", { name: /Pipeline flow/ })).toBeVisible();
+  await page.goto("/upgrades");
+  await expect(page.getByRole("img", { name: /Upgrade timeline/ })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -58,7 +77,7 @@ test("theme toggle persists across reloads", async ({ page }) => {
 
 test("no horizontal scroll at 375 px", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const path of ["/", "/upgrades", "/tracks", "/eips", "/eips/7732"]) {
+  for (const path of ["/", "/upgrades", "/tracks", "/eips", "/eips/7732", "/week/2026-12-07", "/upgrades/glamsterdam", "/about"]) {
     await page.goto(path);
     await page.waitForTimeout(300);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -92,10 +111,9 @@ test("watchlist: star an EIP, see it on the dashboard and filter the explorer", 
   await expect(page.getByTestId("explorer-count")).toHaveText(/^1 of /);
 });
 
-test("inclusion board shows all four stages", async ({ page }) => {
-  await page.goto("/");
+test("inclusion board shows open stages and folds away declined EIPs", async ({ page }) => {
+  await page.goto("/upgrades/hegota");
   const board = page.getByTestId("inclusion-board");
-  for (const stage of ["Scheduled", "Considered", "Proposed", "Declined"]) {
-    await expect(board.getByRole("heading", { name: stage })).toBeVisible();
-  }
+  for (const stage of ["Scheduled", "Considered", "Proposed"]) await expect(board.getByRole("heading", { name: stage })).toBeVisible();
+  await expect(board.getByText(/^Declined for/)).toBeVisible();
 });

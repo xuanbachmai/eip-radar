@@ -25,12 +25,12 @@ export default async function UpgradesPage() {
 
   return (
     <HighlightProvider>
-      <PageHeader eyebrow="Network upgrades" title={`From Homestead to ${latest}`}>
-        Pre-Berlin membership is static; Dencun onward is parsed from the Hardfork Meta EIPs on every sync, including inclusion stages
-        (EIP-7723) and activation tables.
+      <PageHeader title={`From Homestead to ${latest}`}>
+        Every network upgrade Ethereum has made or planned, and the core changes each one carries.
       </PageHeader>
+      <div className="wrap pt-10">
 
-      <UpgradeTimeline columns={timelineColumns(s, now)} caption="Each tile is a Core EIP coloured by roadmap track; dashed columns are not yet on mainnet." />
+      <UpgradeTimeline columns={timelineColumns(s, now)} caption="Each tile is one core EIP, coloured by roadmap track. Dashed columns are not on mainnet yet." />
 
       <Section id="list" title="All upgrades">
         <ul className="divide-y divide-line border-y border-line">
@@ -43,16 +43,15 @@ export default async function UpgradesPage() {
             return (
               <li key={u.slug} className="grid grid-cols-1 gap-2 py-3 sm:grid-cols-[200px_120px_1fr] sm:items-center">
                 <div>
-                  <Link href={`/upgrades/${u.slug}`} className="display text-lg font-bold no-underline hover:underline">
+                  <Link href={`/upgrades/${u.slug}`} className="display text-2xl no-underline hover:underline">
                     {u.name}
                   </Link>
-                  <div className="text-xs text-muted">{u.kind === "bpo" ? "Blob-parameter-only fork" : u.metaEip ? `Meta EIP-${u.metaEip}` : "Static membership"}</div>
+                  <div className="text-[15px] text-muted">{u.kind === "bpo" ? "More room for rollup data" : u.metaEip ? `Planned in EIP-${u.metaEip}` : null}</div>
                 </div>
-                <div className="num text-sm">
-                  {ts ? fmtDate(ts) : <span className="text-muted">not set</span>}
-                  <div className="text-xs text-muted">{state}</div>
+                <div className="num text-[16px]">
+                  {ts ? fmtDate(ts) : <span className="text-muted">No date yet</span>}
                 </div>
-                <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-[16px]">
                   {stages.map((st) => {
                     const n = members.filter((m) => m.stage === st).length;
                     return n ? (
@@ -64,11 +63,11 @@ export default async function UpgradesPage() {
                   })}
                   {u.blobParams ? (
                     <span className="num text-muted">
-                      blobs {u.blobParams.target ?? "TBD"}/{u.blobParams.max ?? "TBD"}
+                      {u.blobParams.target === null ? "Blob limits not decided" : `${u.blobParams.target} to ${u.blobParams.max} blobs per block`}
                     </span>
                   ) : null}
                   {mix.length ? (
-                    <span className="flex h-2 w-28 overflow-hidden rounded-sm" role="img" aria-label={`Track mix: ${mix.map((m) => `${TRACK_LABEL[m.track]} ${m.n}`).join(", ")}`}>
+                    <span className="flex h-2 w-28 overflow-hidden" role="img" aria-label={`Track mix: ${mix.map((m) => `${TRACK_LABEL[m.track]} ${m.n}`).join(", ")}`}>
                       {mix.map((m) => (
                         <span key={m.track} style={{ flex: m.n, backgroundColor: trackColor(m.track) }} />
                       ))}
@@ -81,13 +80,14 @@ export default async function UpgradesPage() {
         </ul>
       </Section>
 
-      <Section id="blobs" eyebrow="Surge" title="Blob capacity per block">
+      <Section id="blobs" title="Room for rollup data (blobs per block)">
         <BlobCapacity steps={blobSchedule(s.upgrades)} now={now} />
       </Section>
 
-      <Section id="lead-time" eyebrow="Lead time" title="Years from proposal to mainnet">
+      <Section id="lead-time" title="How long a proposal takes to ship">
         <AgeBeeswarm groups={ageGroups(s, now)} />
       </Section>
+      </div>
     </HighlightProvider>
   );
 }

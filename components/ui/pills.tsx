@@ -6,7 +6,7 @@ export function Swatch({ color, hatch = false, size = 10 }: { color: string; hat
   return (
     <span
       aria-hidden
-      className={`inline-block shrink-0 rounded-[2px] ${hatch ? "hatch" : ""}`}
+      className={`inline-block shrink-0 ${hatch ? "hatch" : ""}`}
       style={{ width: size, height: size, backgroundColor: color, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / 0.12)" }}
     />
   );
@@ -14,7 +14,7 @@ export function Swatch({ color, hatch = false, size = 10 }: { color: string; hat
 
 export function StatusPill({ status }: { status: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px]">
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[15px]">
       <Swatch color={statusColor(status)} hatch={status === "Withdrawn"} />
       {status}
     </span>
@@ -23,7 +23,7 @@ export function StatusPill({ status }: { status: string }) {
 
 export function TrackPill({ track, link = false }: { track: Track; link?: boolean }) {
   const body = (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px]">
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[15px]">
       <span aria-hidden className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: trackColor(track) }} />
       {TRACK_LABEL[track]}
     </span>
@@ -46,7 +46,7 @@ const STAGE_STYLE: Record<Stage, string> = {
 
 export function StagePill({ stage, shipped = false }: { stage: Stage; shipped?: boolean }) {
   return (
-    <span className={`inline-block whitespace-nowrap rounded-sm border px-1.5 py-px font-mono text-[11px] uppercase tracking-wide ${STAGE_STYLE[stage]}`}>
+    <span className={`inline-block whitespace-nowrap border px-1.5 py-px text-[15px] font-medium ${STAGE_STYLE[stage]}`}>
       {shipped && stage === "Scheduled" ? "Shipped" : stage}
     </span>
   );

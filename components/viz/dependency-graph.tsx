@@ -88,7 +88,7 @@ export function DependencyGraph({ eips, filters, initial }: { eips: GraphEip[]; 
           <select
             value={key}
             onChange={(e) => setKey(e.target.value)}
-            className="rounded border border-line bg-surface px-2 py-1 text-sm"
+            className="border border-line bg-surface px-2 py-1 text-[16px]"
           >
             <optgroup label="Roadmap track">
               {filters
@@ -211,7 +211,7 @@ function GraphSvg({ width, nodes: input, links: inputLinks }: { width: number; n
               strokeWidth={1}
             />
             {n.indeg >= 3 || hover === n.id ? (
-              <text x={n.x! + radius(n) + 2} y={n.y} dominantBaseline="middle" fontSize={10} fill="var(--fg)" className="num pointer-events-none">
+              <text x={n.x! + radius(n) + 2} y={n.y} dominantBaseline="middle" fontSize={13} fill="var(--fg)" className="num pointer-events-none">
                 {n.id}
               </text>
             ) : null}

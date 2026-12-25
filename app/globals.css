@@ -6,15 +6,21 @@
    --------------------------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
-  --bg: #f4f6f8;
+  /* Paper and timetable navy; the yellow departure sheet is the one loud surface. */
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #eceff3;
-  --line: #d6dbe2;
-  --line-strong: #b4bcc7;
-  --fg: #13171d;
-  --muted: #555e6b;
-  --faint: #8b939e;
-  --focus: #13171d;
+  --surface-2: #eaeff8;
+  --line: #cbd5e6;
+  --line-strong: #8395b8;
+  --fg: #0a1a44;
+  --muted: #4a5a80;
+  --faint: #8395b8;
+  --focus: #0a1a44;
+  --sheet: #ffcb05;
+  --sheet-ink: #0a1a44;
+  --band: #0a1a44;
+  --band-line: #3b4f86;
+  --signal: #b3132b;
   --warn-fg: #8a5a00;
   --warn-bg: #fff4d6;
   --bad-fg: #a3261b;
@@ -40,15 +46,20 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0d1014;
-    --surface: #14181e;
-    --surface-2: #1b2028;
-    --line: #2a313b;
-    --line-strong: #3d4652;
-    --fg: #e6e9ee;
-    --muted: #a0a9b5;
-    --faint: #69727e;
-    --focus: #e6e9ee;
+    --bg: #071233;
+    --surface: #0c1b45;
+    --surface-2: #142659;
+    --line: #26396e;
+    --line-strong: #52689f;
+    --fg: #eef2fb;
+    --muted: #afbbda;
+    --faint: #7d8fbc;
+    --focus: #ffcb05;
+    --sheet: #ffcb05;
+    --sheet-ink: #0a1a44;
+    --band: #0c1b45;
+    --band-line: #3b4f86;
+    --signal: #ff8a94;
     --warn-fg: #f2c46b;
     --warn-bg: #3a2c0c;
     --bad-fg: #ff9d92;
@@ -74,15 +85,20 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0d1014;
-  --surface: #14181e;
-  --surface-2: #1b2028;
-  --line: #2a313b;
-  --line-strong: #3d4652;
-  --fg: #e6e9ee;
-  --muted: #a0a9b5;
-  --faint: #69727e;
-  --focus: #e6e9ee;
+  --bg: #071233;
+  --surface: #0c1b45;
+  --surface-2: #142659;
+  --line: #26396e;
+  --line-strong: #52689f;
+  --fg: #eef2fb;
+  --muted: #afbbda;
+  --faint: #7d8fbc;
+  --focus: #ffcb05;
+  --sheet: #ffcb05;
+  --sheet-ink: #0a1a44;
+  --band: #0c1b45;
+  --band-line: #3b4f86;
+  --signal: #ff8a94;
   --warn-fg: #f2c46b;
   --warn-bg: #3a2c0c;
   --bad-fg: #ff9d92;
@@ -114,9 +130,14 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plex-ext), var(--font-plex), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-ext), var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-sheet: var(--sheet);
+  --color-sheet-ink: var(--sheet-ink);
+  --color-band: var(--band);
+  --color-band-line: var(--band-line);
+  --color-signal: var(--signal);
+  --font-display: var(--font-barlow-cond-ext), var(--font-barlow-cond), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-barlow-ext), var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
@@ -129,36 +150,76 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.5;
   overflow-x: hidden;
 }
 
-.font-mono,
 .num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Machine values only: hashes, epochs, fork ids. */
+.font-mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "zero" 1;
 }
 
 .display {
   font-family: var(--font-display);
-  font-stretch: 112%;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1;
+  text-wrap: balance;
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* Column heads and field labels, as printed on a timetable. */
+.label {
+  font-size: 15px;
+  font-weight: 500;
   color: var(--muted);
 }
 
-a {
-  color: inherit;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 3px;
+/* Departure sheet: fixed navy on yellow in both themes, so its children restate the tokens. */
+.sheet {
+  --fg: var(--sheet-ink);
+  --muted: #2b3b66;
+  --line: #d9a900;
+  --line-strong: #0a1a44;
+  --focus: #0a1a44;
+  background: var(--sheet);
+  color: var(--sheet-ink);
+}
+
+.band {
+  --fg: #ffffff;
+  --muted: #c3cee8;
+  --bg: #0a1a44;
+  --surface: #12265c;
+  --line: #3b4f86;
+  --line-strong: #7f93c6;
+  --focus: #ffcb05;
+  background: var(--band);
+  color: #ffffff;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 32px;
+  }
+}
+
+@layer base {
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 4px;
+  }
 }
 a:hover {
   text-decoration-color: currentColor;
@@ -168,6 +229,10 @@ a:hover {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
   border-radius: 2px;
+}
+
+svg a {
+  text-decoration: none;
 }
 
 /* SVG focus rings on chart marks */

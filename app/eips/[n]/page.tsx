@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EipSummary } from "@/components/ui/eip-summary";
-import { Section } from "@/components/ui/stat";
+import { PageHeader } from "@/components/ui/stat";
 import { statusColor, trackColor } from "@/lib/colors";
+import { ImpactTable, LensProvider } from "@/components/brief/lens";
+import { briefItemsFor } from "@/lib/briefs";
 import { getSiteData } from "@/lib/data";
+import { fmtDate } from "@/lib/format";
 import { buildRows, type EipRow } from "@/lib/rows";
 
 export const revalidate = 21600;
@@ -35,29 +38,66 @@ export default async function EipPage({ params }: Params) {
     const other = s.index.find((i) => i.eip === num);
     if (!other) notFound();
     return (
-      <div className="max-w-2xl">
-        <div className="num text-sm text-muted">EIP-{num}</div>
+      <div className="wrap max-w-3xl pt-14">
+        <div className="num text-[16px] text-muted">EIP-{num}</div>
         <h1 className="display text-2xl font-extrabold">{other.title || `EIP-${num}`}</h1>
         <p className="mt-3 text-muted">
           This is not a Core EIP ({[other.type, other.category, other.status].filter(Boolean).join(" · ")}), so EIP Radar doesn&apos;t track it.
         </p>
         <p className="mt-3">
-          <a href={`https://eips.ethereum.org/EIPS/eip-${num}`}>Read it on eips.ethereum.org ↗</a>
+          <a href={`https://eips.ethereum.org/EIPS/eip-${num}`}>Read it on eips.ethereum.org</a>
         </p>
       </div>
     );
   }
 
+  const explained = await briefItemsFor(num);
   const byNum = new Map(rows.map((r) => [r.eip, r]));
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <EipSummary row={row} headingLevel={1} />
-      <aside>
-        <Section id="graph" title="Requires / required by">
-          <RequiresGraph row={row} byNum={byNum} index={new Map(s.index.map((i) => [i.eip, i.title]))} />
-        </Section>
-      </aside>
-    </div>
+    <>
+      <PageHeader
+        title={
+          <>
+            <span className="num block">{row.eip}</span>
+            <span className="mt-1 block max-w-[24ch] text-[0.72em]">{row.title.replace(/`/g, "")}</span>
+          </>
+        }
+      >
+        {row.description}
+      </PageHeader>
+      <div className="wrap pt-12">
+        {explained.length ? (
+          <LensProvider>
+            <section aria-labelledby="impact-h" className="mb-16 max-w-[1000px]">
+              <h2 id="impact-h" className="display text-[34px]">
+                What it means for you
+              </h2>
+              {explained.map(({ brief, item }) => (
+                <div key={brief.week} className="mt-4">
+                  <p className="max-w-[70ch] text-lg">{item.why}</p>
+                  <ImpactTable impact={item.impact} />
+                  <p className="mt-4 text-muted">
+                    From <Link href={`/week/${brief.week}`}>the week of {fmtDate(brief.week)}</Link>
+                    {brief.status === "draft" ? ", still a draft" : ""}.
+                  </p>
+                </div>
+              ))}
+            </section>
+          </LensProvider>
+        ) : null}
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <EipSummary row={row} titled={false} />
+          {row.requires.length || row.requiredBy.length ? (
+            <aside aria-labelledby="graph-h">
+              <h2 id="graph-h" className="display mb-4 text-[28px]">
+                What it depends on
+              </h2>
+              <RequiresGraph row={row} byNum={byNum} index={new Map(s.index.map((i) => [i.eip, i.title]))} />
+            </aside>
+          ) : null}
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -65,13 +105,13 @@ function Node({ n, row, title }: { n: number; row?: EipRow; title?: string }) {
   return (
     <Link
       href={`/eips/${n}`}
-      className="block rounded border border-line bg-surface px-2 py-1 text-xs no-underline hover:border-line-strong"
+      className="block border border-line bg-surface px-2 py-1 text-[15px] no-underline hover:border-line-strong"
       style={{ borderLeft: `3px solid ${row ? trackColor(row.track) : "var(--line-strong)"}` }}
       title={row ? `${row.title} (${row.status})` : title}
     >
       <span className="num font-semibold">{n}</span>{" "}
       {row ? (
-        <span aria-hidden className="inline-block h-2 w-2 rounded-[2px] align-middle" style={{ backgroundColor: statusColor(row.status) }} />
+        <span aria-hidden className="inline-block h-2 w-2 align-middle" style={{ backgroundColor: statusColor(row.status) }} />
       ) : null}
       <span className="line-clamp-1 text-muted">{row?.title ?? title ?? "not Core"}</span>
     </Link>
@@ -90,12 +130,12 @@ function RequiresGraph({ row, byNum, index }: { row: EipRow; byNum: Map<number, 
               </li>
             ))
           ) : (
-            <li className="text-xs text-muted">none</li>
+            <li className="text-[15px] text-muted">none</li>
           )}
         </ul>
-        <div className="flex flex-col items-center text-xs text-muted">
+        <div className="flex flex-col items-center text-[15px] text-muted">
           <span aria-hidden>→</span>
-          <span className="num my-1 rounded bg-fg px-1.5 py-0.5 font-semibold text-bg">{row.eip}</span>
+          <span className="num my-1 bg-fg px-1.5 py-0.5 font-semibold text-bg">{row.eip}</span>
           <span aria-hidden>→</span>
         </div>
         <ul className="space-y-1" aria-label="Required by">
@@ -106,12 +146,12 @@ function RequiresGraph({ row, byNum, index }: { row: EipRow; byNum: Map<number, 
               </li>
             ))
           ) : (
-            <li className="text-xs text-muted">none</li>
+            <li className="text-[15px] text-muted">none</li>
           )}
         </ul>
       </div>
-      <figcaption className="mt-2 text-xs text-muted">
-        Left: EIPs this one requires. Right: Core EIPs that require it. Border colour is the track; square is the status.
+      <figcaption className="mt-2 text-[15px] text-muted">
+        On the left, what this EIP needs. On the right, what needs it.
       </figcaption>
     </figure>
   );

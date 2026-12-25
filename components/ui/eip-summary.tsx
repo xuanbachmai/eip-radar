@@ -8,17 +8,21 @@ import type { EipRow } from "@/lib/rows";
 import { EipNumber, StagePill, StatusPill, TrackPill } from "./pills";
 import { WatchButton } from "./watch-button";
 
-export function EipSummary({ row, headingLevel = 2 }: { row: EipRow; headingLevel?: 1 | 2 }) {
-  const H = headingLevel === 1 ? "h1" : "h2";
+/** `titled` is off on the full page, where the sheet already carries the number, title and description. */
+export function EipSummary({ row, titled = true }: { row: EipRow; titled?: boolean }) {
   return (
     <article className="min-w-0">
-      <div className="num text-sm text-muted">EIP-{row.eip}</div>
-      <H className="display mt-0.5 text-2xl font-extrabold leading-tight sm:text-3xl">{row.title}</H>
-      {row.description ? <p className="mt-2 text-muted">{row.description}</p> : null}
+      {titled ? (
+        <>
+          <div className="num text-muted">EIP-{row.eip}</div>
+          <h2 className="display mt-1 text-[34px]">{row.title.replace(/`/g, "")}</h2>
+          {row.description ? <p className="mt-2 text-muted">{row.description}</p> : null}
+        </>
+      ) : null}
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <StatusPill status={row.status} />
         <TrackPill track={row.track} link />
-        {row.trackSource === "rule" ? <span className="text-xs text-muted">(track auto-classified)</span> : null}
+        {row.trackSource === "rule" ? <span className="text-[15px] text-muted">(track auto-classified)</span> : null}
         <span className="ml-auto">
           <WatchButton eip={row.eip} />
         </span>
@@ -28,12 +32,12 @@ export function EipSummary({ row, headingLevel = 2 }: { row: EipRow; headingLeve
 
       {row.abstract ? (
         <section className="mt-6">
-          <h3 className="eyebrow mb-1">Abstract</h3>
+          <h3 className="label mb-1">Abstract</h3>
           <p className="max-w-prose text-[15px]">{row.abstract}</p>
         </section>
       ) : null}
 
-      <dl className="mt-6 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-sm">
+      <dl className="mt-6 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2 text-[16px]">
         <dt className="text-muted">Created</dt>
         <dd className="num">{fmtDate(row.created)}</dd>
         {row.lastCallDeadline ? (
@@ -71,20 +75,20 @@ export function EipSummary({ row, headingLevel = 2 }: { row: EipRow; headingLeve
         <dd className="flex flex-wrap gap-x-3">{row.requiredBy.length ? row.requiredBy.map((n) => <EipNumber key={n} n={n} />) : "—"}</dd>
       </dl>
 
-      <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+      <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[16px]">
         <li>
-          <a href={`https://eips.ethereum.org/EIPS/eip-${row.eip}`}>Specification ↗</a>
+          <a href={`https://eips.ethereum.org/EIPS/eip-${row.eip}`}>Specification</a>
         </li>
         {row.discussionsTo ? (
           <li>
-            <a href={row.discussionsTo}>Discussion thread ↗</a>
+            <a href={row.discussionsTo}>Discussion thread</a>
           </li>
         ) : null}
         <li>
-          <a href={`https://github.com/ethereum/EIPs/blob/master/EIPS/eip-${row.eip}.md`}>Source on GitHub ↗</a>
+          <a href={`https://github.com/ethereum/EIPs/blob/master/EIPS/eip-${row.eip}.md`}>Source on GitHub</a>
         </li>
         <li>
-          <a href={`https://github.com/ethereum/EIPs/commits/master/EIPS/eip-${row.eip}.md`}>File history ↗</a>
+          <a href={`https://github.com/ethereum/EIPs/commits/master/EIPS/eip-${row.eip}.md`}>File history</a>
         </li>
       </ul>
     </article>
@@ -94,8 +98,8 @@ export function EipSummary({ row, headingLevel = 2 }: { row: EipRow; headingLeve
 export function StatusHistory({ row }: { row: EipRow }) {
   return (
     <section className="mt-5" aria-label="Status history">
-      <h3 className="eyebrow mb-1.5">Status history</h3>
-      <ol className="flex flex-wrap items-center gap-y-2 text-xs">
+      <h3 className="label mb-1.5">Status history</h3>
+      <ol className="flex flex-wrap items-center gap-y-2 text-[15px]">
         {row.history.map((h, i) => (
           <li key={i} className="flex items-center">
             {i > 0 ? (
@@ -103,10 +107,10 @@ export function StatusHistory({ row }: { row: EipRow }) {
                 {h.source === "observed" && !h.since ? "⋯" : "→"}
               </span>
             ) : null}
-            <span className="inline-flex items-center gap-1.5 rounded border border-line bg-surface px-1.5 py-0.5">
+            <span className="inline-flex items-center gap-1.5 border border-line bg-surface px-1.5 py-0.5">
               <span
                 aria-hidden
-                className={`inline-block h-2 w-2 rounded-[2px] ${h.status === "Withdrawn" ? "hatch" : ""}`}
+                className={`inline-block h-2 w-2 ${h.status === "Withdrawn" ? "hatch" : ""}`}
                 style={{ backgroundColor: statusColor(h.status) }}
               />
               {h.status}

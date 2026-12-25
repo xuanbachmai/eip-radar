@@ -14,12 +14,14 @@ export default async function ExplorerPage() {
   const upgrades = s.upgrades.filter((u) => u.eips.length).map((u) => ({ slug: u.slug, name: u.name }));
   return (
     <>
-      <PageHeader eyebrow="Explorer" title="All Core EIPs">
-        {rows.length} proposals. Filters live in the URL, so any view can be shared. Select a row for details.
+      <PageHeader title="All EIPs">
+        Search all {rows.length} core proposals. Select one to read a summary. Filters are saved in the address, so you can share a view.
       </PageHeader>
-      <Suspense fallback={<div className="h-[70vh] rounded border border-line bg-surface" />}>
+      <div className="wrap pt-10">
+      <Suspense fallback={<div className="h-[70vh] border border-line bg-surface" />}>
         <Explorer rows={rows} upgrades={upgrades} />
       </Suspense>
+      </div>
     </>
   );
 }

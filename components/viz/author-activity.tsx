@@ -55,7 +55,7 @@ function Bars({ width, rows }: { width: number; rows: AuthorRow[] }) {
             onFocus={(e) => tip.show(label, e.currentTarget)}
             onBlur={tip.hide}
           >
-            <text x={labelW - 8} y={y + rowH / 2} dominantBaseline="middle" textAnchor="end" fontSize={12} fill="var(--fg)">
+            <text x={labelW - 8} y={y + rowH / 2} dominantBaseline="middle" textAnchor="end" fontSize={15} fill="var(--fg)">
               {r.name.length > 24 ? `${r.name.slice(0, 23)}…` : r.name}
             </text>
             {TRACKS.map((t) => {
@@ -65,7 +65,7 @@ function Bars({ width, rows }: { width: number; rows: AuthorRow[] }) {
               acc += n;
               return <rect key={t} className="mark" x={x0} y={y + 4} width={Math.max(0, x(n) - 1)} height={rowH - 8} fill={trackColor(t)} />;
             })}
-            <text x={labelW + x(r.total) + 4} y={y + rowH / 2} dominantBaseline="middle" fontSize={11} fill="var(--muted)" className="num">
+            <text x={labelW + x(r.total) + 4} y={y + rowH / 2} dominantBaseline="middle" fontSize={14} fill="var(--muted)" className="num">
               {r.total}
             </text>
           </g>

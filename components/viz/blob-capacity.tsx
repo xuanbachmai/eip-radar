@@ -52,7 +52,7 @@ export function BlobCapacity({ steps, now }: { steps: BlobStep[]; now: number })
 
 function BlobSvg({ width, known, pending, now }: { width: number; known: BlobStep[]; pending: BlobStep[]; now: number }) {
   const tip = useTooltip();
-  const m = { top: 16, right: 56, bottom: 24, left: 28 };
+  const m = { top: 16, right: 76, bottom: 24, left: 28 };
   const height = 240;
   if (!known.length) return null;
 
@@ -82,13 +82,13 @@ function BlobSvg({ width, known, pending, now }: { width: number; known: BlobSte
       {y.ticks(5).map((t) => (
         <g key={t}>
           <line x1={m.left} x2={width - m.right} y1={y(t)} y2={y(t)} stroke="var(--line)" />
-          <text x={m.left - 6} y={y(t)} dominantBaseline="middle" textAnchor="end" fontSize={10} fill="var(--muted)" className="num">
+          <text x={m.left - 6} y={y(t)} dominantBaseline="middle" textAnchor="end" fontSize={13} fill="var(--muted)" className="num">
             {t}
           </text>
         </g>
       ))}
       {x.ticks(width < 480 ? 3 : 6).map((t) => (
-        <text key={t.getTime()} x={x(t)} y={height - 6} textAnchor="middle" fontSize={10} fill="var(--muted)" className="num">
+        <text key={t.getTime()} x={x(t)} y={height - 6} textAnchor="middle" fontSize={13} fill="var(--muted)" className="num">
           {t.toISOString().slice(0, 7)}
         </text>
       ))}
@@ -98,7 +98,7 @@ function BlobSvg({ width, known, pending, now }: { width: number; known: BlobSte
       {/* open continuation: next values not yet decided */}
       <path d={`M${nowX},${y(lastKnown.max!)}H${endX}`} stroke="var(--track-surge)" strokeWidth={2} strokeDasharray="4 3" opacity={0.7} />
       <path d={`M${nowX},${y(lastKnown.target!)}H${endX}`} stroke="var(--fg)" strokeWidth={1.5} strokeDasharray="4 3" opacity={0.6} />
-      <text x={endX + 4} y={y(lastKnown.max!)} dominantBaseline="middle" fontSize={10} fill="var(--muted)">
+      <text x={endX + 4} y={y(lastKnown.max!)} dominantBaseline="middle" fontSize={13} fill="var(--muted)">
         {pending.length ? `${pending[0]!.name}: TBD` : "current"}
       </text>
 
@@ -120,10 +120,10 @@ function BlobSvg({ width, known, pending, now }: { width: number; known: BlobSte
             <line x1={cx} x2={cx} y1={y(s.max!)} y2={height - m.bottom} stroke="var(--line-strong)" strokeDasharray="1 2" />
             <circle className="mark" cx={cx} cy={y(s.max!)} r={4} fill="var(--track-surge)" stroke="var(--surface)" />
             <circle className="mark" cx={cx} cy={y(s.target!)} r={3.5} fill="var(--fg)" stroke="var(--surface)" />
-            <text x={cx + 4} y={y(s.max!) - 8} fontSize={10} fill="var(--fg)" fontWeight={600}>
+            <text x={cx + 4} y={y(s.max!) - 8} fontSize={13} fill="var(--fg)" fontWeight={600}>
               {s.name}
             </text>
-            <text x={cx + 4} y={y(s.target!) + 13} fontSize={10} fill="var(--muted)" className="num">
+            <text x={cx + 4} y={y(s.target!) + 13} fontSize={13} fill="var(--muted)" className="num">
               {s.target}/{s.max}
             </text>
           </g>

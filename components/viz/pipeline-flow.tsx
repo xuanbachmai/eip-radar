@@ -181,14 +181,14 @@ function FlowSvg({ width, counts }: { width: number; counts: StatusTrackCounts }
               strokeWidth={0.5}
             />
             {isSink ? (
-              <text x={n.x + nodeW + 6} y={n.y + Math.max(n.h, 10) / 2} dominantBaseline="middle" fontSize={12} fill="var(--fg)">
+              <text x={n.x + nodeW + 6} y={n.y + Math.max(n.h, 10) / 2} dominantBaseline="middle" fontSize={15} fill="var(--fg)">
                 <tspan fontWeight={600}>{name}</tspan>
                 <tspan className="num" fill="var(--muted)" dx={6}>
                   {Math.round(n.h / k)}
                 </tspan>
               </text>
             ) : (
-              <text x={n.x + (name === "Draft" ? 0 : nodeW / 2)} y={n.y - 7} textAnchor={name === "Draft" ? "start" : "middle"} fontSize={12} fontWeight={600} fill="var(--fg)">
+              <text x={n.x + (name === "Draft" ? 0 : nodeW / 2)} y={n.y - 7} textAnchor={name === "Draft" ? "start" : "middle"} fontSize={15} fontWeight={600} fill="var(--fg)">
                 {name}
               </text>
             )}
@@ -201,7 +201,7 @@ function FlowSvg({ width, counts }: { width: number; counts: StatusTrackCounts }
         const n = nodes[o.node];
         const y = o.node === "Draft" ? n.y + sum(reachedReview) * k + (o.n * k) / 2 : n.y + n.h - (o.n * k) / 2;
         return (
-          <text key={o.node} x={n.x + nodeW + 4} y={y} dominantBaseline="middle" fontSize={11} fill="var(--muted)">
+          <text key={o.node} x={n.x + nodeW + 4} y={y} dominantBaseline="middle" fontSize={14} fill="var(--muted)">
             <tspan className="num">{o.n}</tspan> {o.label}
           </text>
         );

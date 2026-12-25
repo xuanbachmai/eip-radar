@@ -13,13 +13,22 @@ No prices, tokens, or governance opinions.
 
 ## Features
 
-- **Dashboard:** the next upgrade with countdown, readiness and track mix. Also a grouped change feed, status by track, Last Call deadlines (with overdue ones flagged), the upgrade timeline and the pipeline flow.
+- **This week (home):** a headline, the changes that matter explained in plain language, and a table of who is affected and what to do. Readers pick who they are and the page remembers it. Below that, the next upgrade and its path to mainnet.
+- **Week pages:** `/week/<monday>`, a permanent address for each week with a ready-made citation.
 - **Inclusion board:** a kanban of EIP-7723 stages for upgrades still being negotiated, such as Hegotá.
 - **Explorer:** search, filters in the URL, sorting, CSV export, copy link, a detail drawer and a "watched only" filter.
 - **Watchlist:** star any EIP to follow it on the dashboard. Stored in your browser only; no account.
 - **Quick search:** press `⌘K` / `Ctrl+K` or `/` to jump to any EIP, upgrade or track.
 - **Share cards:** Open Graph images for the site, each EIP and each upgrade.
 - **Feeds:** `/feed.xml` (RSS), `/api/changes` (JSON), `/api/index` (compact index).
+
+## Writing a weekly brief
+
+1. Add `content/briefs/<monday>.json` with `"status": "draft"` (see the existing files). Every claim needs a source link.
+2. Push a branch. Drafts show in local runs and Vercel previews with a "Draft for review" note.
+3. After a person has checked it, set `"status": "approved"` and merge. Production never shows drafts; a week without an approved brief lists its changes only.
+
+`lib/brief-types.ts` holds the format and `tests/briefs.test.ts` checks every file against it.
 
 ## Quick start
 

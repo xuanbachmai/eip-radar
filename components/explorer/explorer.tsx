@@ -183,7 +183,7 @@ export function Explorer({ rows, upgrades }: { rows: EipRow[]; upgrades: { slug:
 
   return (
     <div>
-      <div className="flex flex-col gap-3 rounded border border-line bg-surface p-3">
+      <div className="flex flex-col gap-3 border border-line bg-surface p-3">
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex min-w-0 flex-1 items-center gap-2">
             <span className="sr-only">Search Core EIPs</span>
@@ -192,25 +192,25 @@ export function Explorer({ rows, upgrades }: { rows: EipRow[]; upgrades: { slug:
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search number, title, abstract, author…"
-              className="w-full min-w-0 rounded border border-line bg-bg px-2 py-1.5 text-sm"
+              className="w-full min-w-0 border border-line bg-bg px-2 py-1.5 text-[16px]"
               data-testid="explorer-search"
             />
           </label>
-          <span className="num text-sm text-muted" aria-live="polite" data-testid="explorer-count">
+          <span className="num text-[16px] text-muted" aria-live="polite" data-testid="explorer-count">
             {visible.length} of {rows.length}
           </span>
-          <button type="button" onClick={copyLink} className="rounded border border-line px-2 py-1 text-sm hover:border-line-strong" aria-live="polite">
+          <button type="button" onClick={copyLink} className="border border-line px-2 py-1 text-[16px] hover:border-line-strong" aria-live="polite">
             {copied ? "Link copied" : "Copy link"}
           </button>
           <button
             type="button"
             aria-pressed={filters.watched}
             onClick={() => update({ watched: filters.watched ? null : "1" })}
-            className={`rounded border px-2 py-1 text-sm ${filters.watched ? "border-fg bg-surface-2" : "border-line hover:border-line-strong"}`}
+            className={`border px-2 py-1 text-[16px] ${filters.watched ? "border-fg bg-surface-2" : "border-line hover:border-line-strong"}`}
           >
             ★ Watched{watchlist.length ? ` (${watchlist.length})` : ""}
           </button>
-          <button type="button" onClick={exportCsv} className="rounded border border-line px-2 py-1 text-sm hover:border-line-strong">
+          <button type="button" onClick={exportCsv} className="border border-line px-2 py-1 text-[16px] hover:border-line-strong">
             Export CSV
           </button>
           {anyFilter ? (
@@ -220,7 +220,7 @@ export function Explorer({ rows, upgrades }: { rows: EipRow[]; upgrades: { slug:
                 setQ("");
                 router.replace(pathname, { scroll: false });
               }}
-              className="text-sm text-muted underline hover:text-fg"
+              className="text-[16px] text-muted underline hover:text-fg"
             >
               Clear filters
             </button>
@@ -228,7 +228,7 @@ export function Explorer({ rows, upgrades }: { rows: EipRow[]; upgrades: { slug:
         </div>
 
         <fieldset className="flex flex-wrap items-center gap-1.5">
-          <legend className="eyebrow mr-2 float-left pt-1">Status</legend>
+          <legend className="label mr-2 float-left pt-1">Status</legend>
           {STATUSES.map((s) => (
             <ToggleChip key={s} pressed={filters.status.includes(s)} onClick={() => toggleList("status", s)}>
               <StatusPill status={s} />
@@ -236,14 +236,14 @@ export function Explorer({ rows, upgrades }: { rows: EipRow[]; upgrades: { slug:
           ))}
         </fieldset>
         <fieldset className="flex flex-wrap items-center gap-1.5">
-          <legend className="eyebrow mr-2 float-left pt-1">Track</legend>
+          <legend className="label mr-2 float-left pt-1">Track</legend>
           {TRACKS.map((t) => (
             <ToggleChip key={t} pressed={filters.track.includes(t)} onClick={() => toggleList("track", t)}>
               <TrackPill track={t as Track} />
             </ToggleChip>
           ))}
         </fieldset>
-        <div className="flex flex-wrap gap-3 text-sm">
+        <div className="flex flex-wrap gap-3 text-[16px]">
           <Select label="Upgrade" value={filters.upgrade} onChange={(v) => update({ upgrade: v })} options={upgrades.map((u) => [u.slug, u.name])} />
           <Select label="Stage" value={filters.stage} onChange={(v) => update({ stage: v })} options={STAGES.map((s) => [s, s])} />
           <Select label="Year" value={filters.year} onChange={(v) => update({ year: v })} options={years.map((y) => [String(y), String(y)])} />
@@ -253,7 +253,7 @@ export function Explorer({ rows, upgrades }: { rows: EipRow[]; upgrades: { slug:
               list="authors"
               defaultValue={filters.author}
               onChange={(e) => update({ author: e.target.value || null })}
-              className="w-40 rounded border border-line bg-bg px-2 py-1"
+              className="w-40 border border-line bg-bg px-2 py-1"
             />
             <datalist id="authors">
               {authors.map((a) => (
@@ -277,7 +277,7 @@ function ToggleChip({ pressed, onClick, children }: { pressed: boolean; onClick:
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className={`rounded border px-2 py-0.5 ${pressed ? "border-fg bg-surface-2" : "border-line hover:border-line-strong"}`}
+      className={`border px-2 py-0.5 ${pressed ? "border-fg bg-surface-2" : "border-line hover:border-line-strong"}`}
     >
       {children}
     </button>
@@ -288,7 +288,7 @@ function Select({ label, value, onChange, options }: { label: string; value: str
   return (
     <label className="flex items-center gap-1.5">
       <span className="text-muted">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="rounded border border-line bg-bg px-2 py-1">
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="border border-line bg-bg px-2 py-1">
         <option value="">Any</option>
         {options.map(([v, l]) => (
           <option key={v} value={v}>
@@ -320,9 +320,9 @@ function VirtualTable({ rows, filters, onSort, onOpen }: { rows: EipRow[]; filte
   const end = Math.min(rows.length, Math.ceil((scroll + viewH) / ROW_H) + OVERSCAN);
 
   return (
-    <div role="table" aria-label="Core EIPs" aria-rowcount={rows.length + 1} className="mt-4 rounded border border-line bg-surface" data-testid="explorer-table">
+    <div role="table" aria-label="Core EIPs" aria-rowcount={rows.length + 1} className="mt-4 border border-line bg-surface" data-testid="explorer-table">
       <div role="rowgroup">
-        <div role="row" aria-rowindex={1} className="flex items-center gap-3 border-b border-line px-3 py-2 text-xs text-muted">
+        <div role="row" aria-rowindex={1} className="flex items-center gap-3 border-b border-line px-3 py-2 text-[15px] text-muted">
           {COLUMNS.map((c) => {
             const on = filters.sort === c.key;
             return (
@@ -340,7 +340,7 @@ function VirtualTable({ rows, filters, onSort, onOpen }: { rows: EipRow[]; filte
         </div>
       </div>
       <div ref={ref} role="rowgroup" onScroll={(e) => setScroll(e.currentTarget.scrollTop)} className="relative h-[70vh] min-h-[360px] overflow-y-auto">
-        {rows.length === 0 ? <div className="p-6 text-sm text-muted">No Core EIPs match these filters.</div> : null}
+        {rows.length === 0 ? <div className="p-6 text-[16px] text-muted">No Core EIPs match these filters.</div> : null}
         <div style={{ height: rows.length * ROW_H }} className="relative">
           {rows.slice(start, end).map((r, i) => {
             const index = start + i;
@@ -358,7 +358,7 @@ function VirtualTable({ rows, filters, onSort, onOpen }: { rows: EipRow[]; filte
                   }
                 }}
                 data-testid="explorer-row"
-                className="absolute inset-x-0 flex cursor-pointer items-center gap-3 border-b border-line/70 px-3 text-sm hover:bg-surface-2 focus-visible:bg-surface-2"
+                className="absolute inset-x-0 flex cursor-pointer items-center gap-3 border-b border-line/70 px-3 text-[16px] hover:bg-surface-2 focus-visible:bg-surface-2"
                 style={{ top: index * ROW_H, height: ROW_H }}
               >
                 <div role="cell" className={`${COLUMNS[0]!.className} num`}>
@@ -420,15 +420,15 @@ function Drawer({ row, onClose }: { row?: EipRow; onClose: () => void }) {
       {row ? (
         <div className="p-5">
           <div className="mb-3 flex items-center justify-between gap-3">
-            <a href={`/eips/${row.eip}`} className="text-sm">
-              Open full page →
+            <a href={`/eips/${row.eip}`} className="text-[16px]">
+              Open full page
             </a>
-            <button type="button" onClick={onClose} className="rounded border border-line px-2 py-0.5 text-sm hover:border-line-strong" autoFocus>
+            <button type="button" onClick={onClose} className="border border-line px-2 py-0.5 text-[16px] hover:border-line-strong" autoFocus>
               Close
             </button>
           </div>
           <EipSummary row={row} />
-          <p className="mt-6 text-xs text-muted">Track: {TRACK_LABEL[row.track]}. Press Esc to close.</p>
+          <p className="mt-6 text-[15px] text-muted">Track: {TRACK_LABEL[row.track]}. Press Esc to close.</p>
         </div>
       ) : null}
     </dialog>

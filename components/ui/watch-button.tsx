@@ -22,7 +22,7 @@ export function WatchButton({ eip, compact = false }: { eip: number; compact?: b
       }}
       onKeyDown={(e) => e.stopPropagation()}
       data-testid="watch-button"
-      className={`inline-flex shrink-0 items-center gap-1 rounded border text-xs ${
+      className={`inline-flex shrink-0 items-center gap-1 border text-[15px] ${
         compact ? "h-7 w-7 justify-center border-transparent" : "border-line px-2 py-1 hover:border-line-strong"
       } ${on ? "text-[var(--track-verge)]" : "text-muted hover:text-fg"}`}
     >

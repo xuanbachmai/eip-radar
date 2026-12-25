@@ -88,14 +88,14 @@ export function Figure({ caption, table, tableLabel = "Data table", children, mi
 
   return (
     <figure className={`m-0 min-w-0 ${className}`}>
-      {controls ? <div className="mb-3 flex flex-wrap items-center gap-3 text-sm">{controls}</div> : null}
+      {controls ? <div className="mb-3 flex flex-wrap items-center gap-3 text-[16px]">{controls}</div> : null}
       <TipContext.Provider value={{ show, hide }}>
         <div ref={ref} className="relative w-full" style={{ minHeight: width === null ? minHeight : undefined }}>
           {width !== null && width > 0 ? children(width) : null}
           {tip ? (
             <div
               role="tooltip"
-              className="pointer-events-none absolute z-20 max-w-[260px] rounded border border-line-strong bg-surface px-2 py-1.5 text-xs shadow-lg"
+              className="pointer-events-none absolute z-20 max-w-[260px] border border-line-strong bg-surface px-2 py-1.5 text-[15px] shadow-lg"
               style={{
                 left: Math.min(Math.max(tip.x, 90), (width ?? 0) - 90),
                 top: tip.y,
@@ -107,8 +107,8 @@ export function Figure({ caption, table, tableLabel = "Data table", children, mi
           ) : null}
         </div>
       </TipContext.Provider>
-      <figcaption className="mt-2 text-sm text-muted">{caption}</figcaption>
-      <details className="mt-2 text-sm">
+      <figcaption className="mt-2 text-[16px] text-muted">{caption}</figcaption>
+      <details className="mt-2 text-[16px]">
         <summary className="cursor-pointer text-muted hover:text-fg">{tableLabel}</summary>
         <div className="mt-2 max-h-[420px] overflow-auto">{table}</div>
       </details>
@@ -135,7 +135,7 @@ export function HighlightProvider({ children }: { children: ReactNode }) {
 
 export function DataTable({ columns, rows, numeric = [] }: { columns: string[]; rows: (string | number)[][]; numeric?: number[] }) {
   return (
-    <table className="w-full border-collapse text-left text-[13px]">
+    <table className="w-full border-collapse text-left text-[15px]">
       <thead>
         <tr>
           {columns.map((c, i) => (
@@ -162,7 +162,7 @@ export function DataTable({ columns, rows, numeric = [] }: { columns: string[]; 
 
 export function Legend({ items }: { items: { label: string; color: string; hatch?: boolean; round?: boolean }[] }) {
   return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-muted">
       {items.map((i) => (
         <li key={i.label} className="inline-flex items-center gap-1.5">
           <span
