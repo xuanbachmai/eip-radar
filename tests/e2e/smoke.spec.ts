@@ -95,7 +95,11 @@ test("feeds are served", async ({ request }) => {
 
 test("command palette jumps to an EIP", async ({ page }) => {
   await page.goto("/");
-  await page.keyboard.press("Control+k");
+  // The shortcut exists once the page has hydrated, which "load" doesn't wait for.
+  await expect(async () => {
+    await page.keyboard.press("Control+k");
+    await expect(page.getByTestId("palette-input")).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 10_000 });
   await page.getByTestId("palette-input").fill("7732");
   await expect(page.getByRole("option").first()).toContainText("EIP-7732");
   await page.keyboard.press("Enter");
