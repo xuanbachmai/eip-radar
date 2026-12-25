@@ -15,6 +15,7 @@ export const PAGES: Hit[] = [
   { href: "/", kind: "Page", label: "Dashboard" },
   { href: "/upgrades", kind: "Page", label: "Upgrades" },
   { href: "/tracks", kind: "Page", label: "Tracks" },
+  { href: "/beyond", kind: "Page", label: "Beyond EIPs" },
   { href: "/eips", kind: "Page", label: "Explorer" },
   { href: "/about", kind: "Page", label: "About" },
 ];

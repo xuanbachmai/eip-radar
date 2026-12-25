@@ -48,6 +48,13 @@ jobs:
           git checkout -- data/changes.jsonl
           pnpm backfill --since "$SINCE"
 
+      # Each source inside fails on its own and keeps its last data; a crash must not block the EIPs.
+      - name: Refresh everything besides EIPs
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm signals
+
       # Structure only. Unit tests assert facts against fixtures and must not gate live data.
       - name: Validate the new snapshot
         run: pnpm vitest run tests/live-data.test.ts

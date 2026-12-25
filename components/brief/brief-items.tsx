@@ -13,9 +13,11 @@ export function BriefItems({ items, eips, upgradeNames }: { items: BriefItem[]; 
       {items.map((item) => {
         const eip = item.eip ? eips.get(item.eip) : undefined;
         return (
-          <article key={item.eip ?? item.upgrade} className="grid grid-cols-1 gap-x-10 gap-y-4 border-b border-line py-12 first:pt-10 last:border-0 lg:grid-cols-[220px_minmax(0,1fr)]" data-testid="brief-item">
+          <article key={item.eip ?? item.upgrade ?? item.topic?.name} className="grid grid-cols-1 gap-x-10 gap-y-4 border-b border-line py-12 first:pt-10 last:border-0 lg:grid-cols-[220px_minmax(0,1fr)]" data-testid="brief-item">
             <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 lg:block">
-              {item.upgrade ? (
+              {item.topic ? (
+                <p className="display text-[40px]">{item.topic.name}</p>
+              ) : item.upgrade ? (
                 <Link href={`/upgrades/${item.upgrade}`} className="display block text-[40px] no-underline hover:underline">
                   {upgradeNames[item.upgrade] ?? item.upgrade}
                 </Link>
@@ -30,7 +32,7 @@ export function BriefItems({ items, eips, upgradeNames }: { items: BriefItem[]; 
                   {TRACK_LABEL[eip.track]}
                 </p>
               ) : null}
-              <p className="text-muted lg:mt-1">{eip ? eip.status : "Network upgrade"}</p>
+              <p className="text-muted lg:mt-1">{eip ? eip.status : (item.topic?.kind ?? "Network upgrade")}</p>
             </div>
             <div className="min-w-0">
               <h2 className="display text-[clamp(1.9rem,3.4vw,2.6rem)]">{item.headline}</h2>

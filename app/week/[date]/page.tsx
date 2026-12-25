@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { WeekView } from "@/components/brief/week-view";
+import { notableInWeek } from "@/lib/signals-data";
 import { getWeeks } from "@/lib/week-data";
 
 export const revalidate = 21600;
@@ -27,7 +28,7 @@ export default async function WeekPage({ params }: Params) {
   const [newer, older] = [list[i - 1], list[i + 1]];
   return (
     <>
-      <WeekView week={w.week} brief={w.brief} events={w.events} eips={eips} upgradeNames={upgradeNames} current={w.week === thisWeek} />
+      <WeekView week={w.week} brief={w.brief} events={w.events} eips={eips} upgradeNames={upgradeNames} current={w.week === thisWeek} signals={await notableInWeek(w.week)} />
       <nav aria-label="Other weeks" className="wrap mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2">
         {[
           { w: older, label: "Previous week" },

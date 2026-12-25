@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/", label: "This week" },
   { href: "/upgrades", label: "Upgrades" },
   { href: "/tracks", label: "Roadmap" },
+  { href: "/beyond", label: "Beyond EIPs" },
   { href: "/eips", label: "All EIPs" },
   { href: "/about", label: "About" },
 ];
