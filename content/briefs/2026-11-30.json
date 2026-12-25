@@ -1,0 +1,44 @@
+{
+  "week": "2026-11-30",
+  "status": "draft",
+  "title": "A curve behind many zero-knowledge apps is no longer safe",
+  "summary": "The Ethereum Foundation says BN254 should now be treated as insecure. Ordinary wallets are not affected, but some privacy apps, rollups and bridges rely on it.",
+  "items": [
+    {
+      "topic": {
+        "name": "BN254",
+        "kind": "Cryptography"
+      },
+      "headline": "The Ethereum Foundation says to treat BN254 as insecure",
+      "what": "BN254 is the mathematics behind many zero-knowledge proofs on Ethereum, and the EVM has built-in operations for it. On 6 December the Ethereum Foundation said it should be treated as insecure, including against ordinary computers, not only future quantum ones.",
+      "why": "Apps that rely on these proofs trust that nobody can fake one. If that stops being true, an attacker could claim something false and have a contract accept it. Ethereum itself is not at risk, and most apps are not affected.",
+      "certainty": "This is an official warning. The Foundation's post does not describe an attack that has happened.",
+      "size": "high",
+      "sizeReason": "Funds in some apps depend on this mathematics.",
+      "impact": {
+        "holders": {
+          "change": "ETH and tokens in ordinary wallets are not affected. Money inside privacy apps such as Tornado Cash, RAILGUN or Privacy Pools may be.",
+          "action": "Nothing to do for ordinary wallets. If you use a privacy app, read the Foundation's warning and that app's own guidance. Beware of fake sites and recovery services."
+        },
+        "developers": {
+          "change": "Contracts that check BN254 proofs can no longer count on those proofs alone.",
+          "action": "Find out whether your app or anything it depends on uses BN254, and review what else protects it."
+        },
+        "rollups": {
+          "change": "Rollups and bridges that use BN254 proofs, on any chain, are asked to review their protections.",
+          "action": "Re-examine your backup protections, as the Foundation asks."
+        }
+      },
+      "sources": [
+        {
+          "label": "Ethereum Foundation warning",
+          "url": "https://blog.ethereum.org/en/2026/12/06/bn254-security-warning"
+        },
+        {
+          "label": "BN254 operations in the EVM (EIP-197)",
+          "url": "https://eips.ethereum.org/EIPS/eip-197"
+        }
+      ]
+    }
+  ]
+}

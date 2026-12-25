@@ -1,9 +1,41 @@
 {
   "week": "2026-12-07",
   "status": "draft",
-  "title": "Hegotá drops its censorship-resistance proposal",
-  "summary": "The 11 December update to the Hegotá plan declined FOCIL, which would have let validators force transactions into blocks. It also scheduled two changes that prepare staking for quantum-safe signatures.",
+  "title": "The Ethereum Foundation puts quantum safety first",
+  "summary": "The Ethereum Foundation made quantum-safe cryptography its top priority and wants the Hegotá upgrade live by the end of March. The same week, Hegotá's plan dropped a censorship-resistance proposal.",
   "items": [
+    {
+      "topic": {
+        "name": "Quantum safety",
+        "kind": "Ethereum Foundation"
+      },
+      "headline": "The Foundation puts quantum safety ahead of everything else",
+      "what": "On 8 December the Ethereum Foundation said protecting Ethereum from quantum computers and advanced AI is now the top priority for everyone who works there. It wants Hegotá, the upgrade after Glamsterdam, on mainnet in the first quarter of 2027.",
+      "why": "The signatures that protect accounts today could be broken by a strong enough quantum computer. Hegotá would give people a way to use safer ones. Glamsterdam goes live on 26 January, so this would mean two major upgrades within a few months.",
+      "certainty": "This is the Foundation's goal, not a decision. Core developers have not set a date for Hegotá.",
+      "size": "high",
+      "sizeReason": "It changes what gets built next, and how fast.",
+      "impact": {
+        "holders": {
+          "change": "Nothing changes in your wallet yet. Safer account types are being built.",
+          "action": "Nothing to do. Ignore anyone who asks you to move funds to become \"quantum safe\"."
+        },
+        "developers": {
+          "change": "Wallets and apps can start building support for the new signatures.",
+          "action": "If you build a wallet, follow the Foundation's updates."
+        },
+        "nodes": {
+          "change": "A second major upgrade could follow Glamsterdam within months.",
+          "action": "Plan for another client update if core developers agree a date."
+        }
+      },
+      "sources": [
+        {
+          "label": "Ethereum Foundation post",
+          "url": "https://blog.ethereum.org/en/2026/12/08/pqai-2"
+        }
+      ]
+    },
     {
       "eip": 7805,
       "headline": "FOCIL will not ship in Hegotá",
@@ -26,7 +58,48 @@
           "action": "Nothing to do."
         }
       },
-      "sources": [{ "label": "EIP-7805 text", "url": "https://eips.ethereum.org/EIPS/eip-7805" }, { "label": "Hegotá plan, 11 December", "url": "https://github.com/ethereum/EIPs/commit/c4f09a4" }]
+      "sources": [
+        {
+          "label": "EIP-7805 text",
+          "url": "https://eips.ethereum.org/EIPS/eip-7805"
+        },
+        {
+          "label": "Hegotá plan, 11 December",
+          "url": "https://github.com/ethereum/EIPs/commit/c4f09a4"
+        }
+      ]
+    },
+    {
+      "topic": {
+        "name": "Solidity 0.9.0",
+        "kind": "Contract compiler"
+      },
+      "headline": "Solidity makes its first breaking release in six years",
+      "what": "Solidity 0.9.0 came out on 8 December. It mostly removes old features, such as virtual modifiers and the first version of its data encoder. The team also plans more frequent breaking releases from now on.",
+      "why": "Some existing code will not compile without changes. Contracts already on Ethereum are not affected. Separately, the team listed 11 numbered bugs this year, and one that is rated high affects versions 0.8.28 up to its fix in 0.8.34.",
+      "certainty": "Released.",
+      "size": "medium",
+      "sizeReason": "It affects developers when they next update their compiler.",
+      "impact": {
+        "developers": {
+          "change": "Code that uses the removed features will not compile. Some older versions have known bugs.",
+          "action": "Read the list of breaking changes before you upgrade, and check the known bugs for the version you use."
+        }
+      },
+      "sources": [
+        {
+          "label": "Release notes",
+          "url": "https://github.com/argotorg/solidity/releases/tag/v0.9.0"
+        },
+        {
+          "label": "Breaking changes",
+          "url": "https://docs.soliditylang.org/en/v0.9.0/090-breaking-changes.html"
+        },
+        {
+          "label": "Known bugs",
+          "url": "https://docs.soliditylang.org/en/latest/bugs.html"
+        }
+      ]
     },
     {
       "eip": 8365,
@@ -42,7 +115,12 @@
           "action": "If you still have 0x00 validators, plan to convert them to 0x01."
         }
       },
-      "sources": [{ "label": "EIP-8365 text", "url": "https://eips.ethereum.org/EIPS/eip-8365" }]
+      "sources": [
+        {
+          "label": "EIP-8365 text",
+          "url": "https://eips.ethereum.org/EIPS/eip-8365"
+        }
+      ]
     },
     {
       "eip": 8483,
@@ -58,7 +136,12 @@
           "action": "Nothing to do until Hegotá is live."
         }
       },
-      "sources": [{ "label": "EIP-8483 text", "url": "https://eips.ethereum.org/EIPS/eip-8483" }]
+      "sources": [
+        {
+          "label": "EIP-8483 text",
+          "url": "https://eips.ethereum.org/EIPS/eip-8483"
+        }
+      ]
     }
   ]
 }
