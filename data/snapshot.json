@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-24T04:52:43.005Z",
+  "generatedAt": "2026-12-25T06:20:59.758Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "ac34b0a5761332f33805f910d6aab52ccc495954",
-    "treeSha": "db69e631794933e0941585cfe342eef4e2e6fd38",
-    "committedAt": "2026-12-23T20:43:26Z"
+    "commitSha": "ab15ef231550cb202792fa99e16e821ba10fbc7b",
+    "treeSha": "cb068d4deca1c76923b1be5c817e82bc387d30d0",
+    "committedAt": "2026-12-24T20:36:27Z"
   },
   "eips": [
     {
@@ -10481,6 +10481,7 @@
         7825,
         7851,
         7976,
+        7997,
         8037,
         8565
       ],
@@ -10488,7 +10489,7 @@
       "abstract": "Adds a new transaction whose validity and gas payment can be defined abstractly. This is achieved by decomposing the transaction into a sequence of frames which are contract calls that validate the transaction, approve gas payment, and execute standard user operations.",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "0038a5c3fe6a9f2606a06bfad3cf1c0c4fd0721d"
+      "blob": "02aa23432f244d3341b375e59474f892cb170f5c"
     },
     {
       "eip": 8142,
@@ -21542,7 +21543,7 @@
     },
     {
       "eip": 8141,
-      "blob": "0038a5c3fe6a9f2606a06bfad3cf1c0c4fd0721d",
+      "blob": "02aa23432f244d3341b375e59474f892cb170f5c",
       "title": "Frame Transaction",
       "status": "Draft",
       "type": "Standards Track",
