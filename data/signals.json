@@ -1,6 +1,15 @@
 {
   "signals": [
     {
+      "id": "ChainSafe/lodestar@v2.1.1",
+      "at": "2026-12-25T19:39:53Z",
+      "kind": "client",
+      "source": "Lodestar",
+      "title": "Lodestar 2.1.1",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.1",
+      "mandatory": true
+    },
+    {
       "id": "ChainSafe/lodestar@v2.1.0",
       "at": "2026-12-25T12:15:17Z",
       "kind": "client",
@@ -1686,9 +1695,9 @@
     {
       "name": "Lodestar",
       "layer": "consensus",
-      "version": "v2.1.0",
-      "at": "2026-12-25T12:15:17Z",
-      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.0",
+      "version": "v2.1.1",
+      "at": "2026-12-25T19:39:53Z",
+      "url": "https://github.com/ChainSafe/lodestar/releases/tag/v2.1.1",
       "confirmed": {
         "eip-8560": {
           "version": "v2.1.0",
