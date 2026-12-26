@@ -1,6 +1,14 @@
 {
   "signals": [
     {
+      "id": "Consensys/teku@26.12.1",
+      "at": "2026-12-26T08:43:25Z",
+      "kind": "client",
+      "source": "Teku",
+      "title": "Teku 26.12.1",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.12.1"
+    },
+    {
       "id": "ChainSafe/lodestar@v2.1.1",
       "at": "2026-12-25T19:39:53Z",
       "kind": "client",
@@ -1679,10 +1687,19 @@
     {
       "name": "Teku",
       "layer": "consensus",
-      "version": "26.12.0",
-      "at": "2026-12-16T00:10:33Z",
-      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.12.0",
-      "confirmed": {}
+      "version": "26.12.1",
+      "at": "2026-12-26T08:43:25Z",
+      "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.12.1",
+      "confirmed": {
+        "eip-8560": {
+          "version": "26.12.1",
+          "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.12.1"
+        },
+        "glamsterdam": {
+          "version": "26.12.1",
+          "url": "https://github.com/Consensys-Incorporated/teku/releases/tag/26.12.1"
+        }
+      }
     },
     {
       "name": "Nimbus",
@@ -1833,6 +1850,11 @@
       "title": "All Core Devs - Execution (ACDE) #252",
       "date": "2026-12-29",
       "url": "https://github.com/ethereum/pm/issues/2353"
+    },
+    {
+      "title": "All Core Devs - Consensus (ACDC) #195",
+      "date": "2027-01-07",
+      "url": "https://github.com/ethereum/pm/issues/2358"
     }
   ],
   "gasLimitM": 60
