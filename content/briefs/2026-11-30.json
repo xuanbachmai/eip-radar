@@ -1,6 +1,6 @@
 {
   "week": "2026-11-30",
-  "status": "draft",
+  "status": "approved",
   "title": "A curve behind many zero-knowledge apps is no longer safe",
   "summary": "The Ethereum Foundation says BN254 should now be treated as insecure. Ordinary wallets are not affected, but some privacy apps, rollups and bridges rely on it.",
   "items": [
