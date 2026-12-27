@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-25T06:20:59.758Z",
+  "generatedAt": "2026-12-27T05:56:39.897Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "ab15ef231550cb202792fa99e16e821ba10fbc7b",
-    "treeSha": "cb068d4deca1c76923b1be5c817e82bc387d30d0",
-    "committedAt": "2026-12-24T20:36:27Z"
+    "commitSha": "7107043e221513e888054c266b6fb0b1b53b7c1d",
+    "treeSha": "2873ec1b934fb81c10dd46490c713e4bb60bddc1",
+    "committedAt": "2026-12-26T22:24:48Z"
   },
   "eips": [
     {
@@ -12792,6 +12792,10 @@
         {
           "name": "Toni Wahrstätter",
           "handle": "nerolation"
+        },
+        {
+          "name": "Maria Silva",
+          "handle": "misilva73"
         }
       ],
       "status": "Draft",
@@ -12810,7 +12814,7 @@
       "abstract": "This EIP adds an EIP-7685 request type and a predeploy contract with which the execution address in a validator's withdrawal credentials can commit 80 bytes of post-quantum (PQ) material for that validator. The consensus layer records the registered material. How it validates requests and records that material is specified in the consensus-specs repository. A second request type and predeploy…",
       "track": "merge",
       "trackSource": "rule",
-      "blob": "37f7b109e9dffd31afd109dfaebc1041113339c8"
+      "blob": "2a5790511900a26c70025350c2de8bc0d03e3875"
     },
     {
       "eip": 8488,
@@ -22242,7 +22246,7 @@
     },
     {
       "eip": 8483,
-      "blob": "37f7b109e9dffd31afd109dfaebc1041113339c8",
+      "blob": "2a5790511900a26c70025350c2de8bc0d03e3875",
       "title": "Post-Quantum Material Registration",
       "status": "Draft",
       "type": "Standards Track",
