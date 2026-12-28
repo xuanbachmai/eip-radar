@@ -1859,14 +1859,14 @@
   ],
   "calls": [
     {
-      "title": "All Core Devs - Testing (ACDT) #109",
-      "date": "2026-12-28",
-      "url": "https://github.com/ethereum/pm/issues/2354"
-    },
-    {
       "title": "All Core Devs - Execution (ACDE) #252",
       "date": "2026-12-29",
       "url": "https://github.com/ethereum/pm/issues/2353"
+    },
+    {
+      "title": "All Core Devs - Testing (ACDT) #110",
+      "date": "2027-01-04",
+      "url": "https://github.com/ethereum/pm/issues/2360"
     },
     {
       "title": "All Core Devs - Consensus (ACDC) #195",

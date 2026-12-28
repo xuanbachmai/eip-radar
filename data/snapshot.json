@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-27T05:56:39.897Z",
+  "generatedAt": "2026-12-28T22:37:48.669Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "7107043e221513e888054c266b6fb0b1b53b7c1d",
-    "treeSha": "2873ec1b934fb81c10dd46490c713e4bb60bddc1",
-    "committedAt": "2026-12-26T22:24:48Z"
+    "commitSha": "0c6b1c1a5e0bace5f6fdb9ce7c03a2fb6fea5df1",
+    "treeSha": "99155ad9d9caa70826ba2d94b126609e7f60ac92",
+    "committedAt": "2026-12-28T22:32:50Z"
   },
   "eips": [
     {
@@ -7967,7 +7967,7 @@
       "abstract": "This EIP extends EIP-7702 with an ECDSA-disabled delegation prefix 0xef0101 and a self-only EVM instruction SETSELFDELEGATE. EIP-7702 bootstraps delegation by writing 0xef0100 || delegate_address through the original EOA key. Delegated wallet code can then call SETSELFDELEGATE to write 0xef0101 || delegate_address, permanently disabling residual ECDSA authority while preserving code-controlled…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "e267720a388ec68bc79d3fbde9f8b187cdc078a2"
+      "blob": "f438c92ed87344766467d2fe5bb18fdcc28c85c8"
     },
     {
       "eip": 7862,
@@ -13046,7 +13046,7 @@
       "abstract": "This EIP lets the consensus layer adopt post-quantum eXtended Merkle Signature Scheme (XMSS) signatures without proof aggregation. It builds on EIP-8530 and removes its attestation proofs. Instead, at most CORE_SIZE + ORBIT_SIZE validators attest in each epoch, and blocks carry their signatures directly. The core is made up of up to CORE_SIZE validators chosen by effective balance and is a…",
       "track": "merge",
       "trackSource": "rule",
-      "blob": "758f0f1c026ce33979311e77cfbd9895a04f497e"
+      "blob": "4b71f490904415efac5c3e2cbfb6a4aa0dd8d24e"
     },
     {
       "eip": 8560,
@@ -13171,6 +13171,125 @@
       "track": "splurge",
       "trackSource": "rule",
       "blob": "93d98cc8e76dc88bae14aa07943008b0d1678b65"
+    },
+    {
+      "eip": 8581,
+      "title": "Post-Quantum Validator Key Rotation",
+      "description": "Let a validator's execution address replace the validator's XMSS key and VRF root without exiting",
+      "authors": [
+        {
+          "name": "Satyajit Das",
+          "handle": "satushh"
+        },
+        {
+          "name": "Terence",
+          "handle": "terencechain"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-12-18",
+      "requires": [
+        7685,
+        8483,
+        8530
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-8581-post-quantum-validator-key-rotation/30932",
+      "abstract": "EIP-8530 gives every validator an eXtended Merkle Signature Scheme (XMSS) public key and a verifiable random function (VRF) root, and neither can be changed afterwards. This EIP lets the validator's execution address replace both in place. It keeps the registration request and system contract of EIP-8483 in use after the migration to XMSS. A request that names an existing validator and proves…",
+      "track": "merge",
+      "trackSource": "rule",
+      "blob": "6956f06ab74db615c9327ee8e5c5658adb28c5e5"
+    },
+    {
+      "eip": 8585,
+      "title": "Codeless Post-Quantum EOAs",
+      "description": "Post-quantum EOAs, key rotation for existing accounts using a protocol keystore and ecrecover compatibility for migrated and new accounts",
+      "authors": [
+        {
+          "name": "Kushal Babel",
+          "handle": "babelkushal"
+        },
+        {
+          "name": "Jan Camenisch"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-12-20",
+      "requires": [
+        1014,
+        2929,
+        7702,
+        8037,
+        8038,
+        8141
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-codeless-post-quantum-eoas/30949",
+      "abstract": "Crypto-agility requires the protocol to support new cryptographic signature schemes and to let accounts switch between them. This EIP allows users to create externally owned accounts (EOAs) using any scheme that has a verifier in the sense of frame transactions, and to rotate their keys. By EOA, we mean any account that has no code or delegated code (starting with the prefix 0xef0100) under…",
+      "track": "splurge",
+      "trackSource": "rule",
+      "blob": "4c43feea503c25dd1733628ab84088ab694dff12"
+    },
+    {
+      "eip": 8586,
+      "title": "Application Code for Keyed Accounts",
+      "description": "Keyed accounts run application code when called, while the default code keeps authenticating them",
+      "authors": [
+        {
+          "name": "Kushal Babel",
+          "handle": "babelkushal"
+        },
+        {
+          "name": "Jan Camenisch",
+          "handle": "jcamenisch-cat"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-12-24",
+      "requires": [
+        7702,
+        7851,
+        8037,
+        8141
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-application-code-for-keyed-accounts/30970",
+      "abstract": "EIP-7702 delegation allows EOAs to authorize other parties to perform actions on the account's behalf and to enforce restrictions of such actions. Wallets, applications and deployed delegate contracts are built on these flows, so they must keep working when accounts move to post-quantum keys. However, EIP-8141 moves an account to a post-quantum key by delegating it to the default code, which…",
+      "track": "splurge",
+      "trackSource": "rule",
+      "blob": "6fb15369fec589edb74b91bf68445f1cc2565016"
+    },
+    {
+      "eip": 8588,
+      "title": "Disable Post-Quantum Material Registration",
+      "description": "Disable the EIP-8483 registration contracts with a system call and stop dequeuing their requests",
+      "authors": [
+        {
+          "name": "Ignacio Hagopian",
+          "handle": "jsign"
+        },
+        {
+          "name": "Toni Wahrstätter",
+          "handle": "nerolation"
+        }
+      ],
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "created": "2026-12-27",
+      "requires": [
+        7685,
+        7928,
+        8483
+      ],
+      "discussionsTo": "https://ethereum-magicians.org/t/eip-8588-disable-post-quantum-material-registration/30992",
+      "abstract": "At a fixed timestamp, this EIP disables the two EIP-8483 post-quantum (PQ) registration request contracts with one system call each, and ends the per-block system calls that dequeue their requests. From the first block at or after that timestamp, the contracts accept no requests and the execution layer produces no PQ registration requests.",
+      "track": "splurge",
+      "trackSource": "rule",
+      "blob": "da04e3ca15772953722e5548ae49e3be6c432688"
     }
   ],
   "upgrades": [
@@ -14116,6 +14235,11 @@
         },
         {
           "eip": 8282,
+          "stage": "Scheduled",
+          "section": "core"
+        },
+        {
+          "eip": 8560,
           "stage": "Scheduled",
           "section": "core"
         }
@@ -20473,7 +20597,7 @@
     },
     {
       "eip": 7773,
-      "blob": "937c8bd90f16f4cd140de5fa32a5913ff966dbc7",
+      "blob": "e3a82a638ea200487674aa7cd2ac1b228b975344",
       "title": "Hardfork Meta - Glamsterdam",
       "status": "Last Call",
       "type": "Meta"
@@ -20684,7 +20808,7 @@
     },
     {
       "eip": 7851,
-      "blob": "e267720a388ec68bc79d3fbde9f8b187cdc078a2",
+      "blob": "f438c92ed87344766467d2fe5bb18fdcc28c85c8",
       "title": "Code-Controlled EOA Delegation",
       "status": "Draft",
       "type": "Standards Track",
@@ -22318,7 +22442,7 @@
     },
     {
       "eip": 8558,
-      "blob": "758f0f1c026ce33979311e77cfbd9895a04f497e",
+      "blob": "4b71f490904415efac5c3e2cbfb6a4aa0dd8d24e",
       "title": "Post-Quantum Orbit Consensus",
       "status": "Draft",
       "type": "Standards Track",
@@ -22360,6 +22484,46 @@
       "eip": 8571,
       "blob": "93d98cc8e76dc88bae14aa07943008b0d1678b65",
       "title": "Minimal Ethereum Keystore",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
+      "eip": 8576,
+      "blob": "48352d1fbdfa4da486f5061f4def9733f94af411",
+      "title": "PQ Light Client Verification",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Networking"
+    },
+    {
+      "eip": 8581,
+      "blob": "6956f06ab74db615c9327ee8e5c5658adb28c5e5",
+      "title": "Post-Quantum Validator Key Rotation",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
+      "eip": 8585,
+      "blob": "4c43feea503c25dd1733628ab84088ab694dff12",
+      "title": "Codeless Post-Quantum EOAs",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
+      "eip": 8586,
+      "blob": "6fb15369fec589edb74b91bf68445f1cc2565016",
+      "title": "Application Code for Keyed Accounts",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core"
+    },
+    {
+      "eip": 8588,
+      "blob": "da04e3ca15772953722e5548ae49e3be6c432688",
+      "title": "Disable Post-Quantum Material Registration",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Core"

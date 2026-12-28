@@ -278,3 +278,8 @@
 {"at":"2026-12-22T14:42:19.000Z","commit":"6b55002e22016ff9519217efee695bba00a3a3c4","source":"backfill","type":"new_eip","eip":8560,"title":"Temporarily Disable Attester Slashings","track":"merge","status":"Draft"}
 {"at":"2026-12-23T16:24:14.000Z","commit":"e9ce5c346c224354d21092e1c03e022e816857b5","source":"backfill","type":"status_change","eip":8560,"title":"Temporarily Disable Attester Slashings","track":"merge","from":"Draft","to":"Last Call"}
 {"at":"2026-12-23T16:28:15.000Z","commit":"4289f36de37548c346516783c44091441c18c423","source":"backfill","type":"new_eip","eip":8571,"title":"Minimal Ethereum Keystore","track":"splurge","status":"Draft"}
+{"at":"2026-12-28T22:37:48.669Z","commit":"0c6b1c1a5e0bace5f6fdb9ce7c03a2fb6fea5df1","type":"new_eip","eip":8581,"title":"Post-Quantum Validator Key Rotation","track":"merge","status":"Draft"}
+{"at":"2026-12-28T22:37:48.669Z","commit":"0c6b1c1a5e0bace5f6fdb9ce7c03a2fb6fea5df1","type":"new_eip","eip":8585,"title":"Codeless Post-Quantum EOAs","track":"splurge","status":"Draft"}
+{"at":"2026-12-28T22:37:48.669Z","commit":"0c6b1c1a5e0bace5f6fdb9ce7c03a2fb6fea5df1","type":"new_eip","eip":8586,"title":"Application Code for Keyed Accounts","track":"splurge","status":"Draft"}
+{"at":"2026-12-28T22:37:48.669Z","commit":"0c6b1c1a5e0bace5f6fdb9ce7c03a2fb6fea5df1","type":"new_eip","eip":8588,"title":"Disable Post-Quantum Material Registration","track":"splurge","status":"Draft"}
+{"at":"2026-12-28T22:37:48.669Z","commit":"0c6b1c1a5e0bace5f6fdb9ce7c03a2fb6fea5df1","type":"fork_inclusion_change","eip":8560,"title":"Temporarily Disable Attester Slashings","track":"merge","upgrade":"glamsterdam","from":null,"to":"Scheduled"}
