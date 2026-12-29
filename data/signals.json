@@ -1,6 +1,15 @@
 {
   "signals": [
     {
+      "id": "OffchainLabs/prysm@v7.5.0",
+      "at": "2026-12-29T02:41:24Z",
+      "kind": "client",
+      "source": "Prysm",
+      "title": "Prysm 7.5.0",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.5.0",
+      "mandatory": true
+    },
+    {
       "id": "status-im/nimbus-eth2@v26.12.1",
       "at": "2026-12-27T18:50:17Z",
       "kind": "client",
@@ -1687,10 +1696,19 @@
     {
       "name": "Prysm",
       "layer": "consensus",
-      "version": "v7.4.0",
-      "at": "2026-12-07T19:59:12Z",
-      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.4.0",
-      "confirmed": {}
+      "version": "v7.5.0",
+      "at": "2026-12-29T02:41:24Z",
+      "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.5.0",
+      "confirmed": {
+        "eip-8560": {
+          "version": "v7.5.0",
+          "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.5.0"
+        },
+        "glamsterdam": {
+          "version": "v7.5.0",
+          "url": "https://github.com/OffchainLabs/prysm/releases/tag/v7.5.0"
+        }
+      }
     },
     {
       "name": "Teku",
