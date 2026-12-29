@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-28T22:37:48.669Z",
+  "generatedAt": "2026-12-29T20:05:45.227Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "0c6b1c1a5e0bace5f6fdb9ce7c03a2fb6fea5df1",
-    "treeSha": "99155ad9d9caa70826ba2d94b126609e7f60ac92",
-    "committedAt": "2026-12-28T22:32:50Z"
+    "commitSha": "29924da5c9bda1e8d953e63407aa260d551a6892",
+    "treeSha": "95405eee3e2fce4f2aca69d9ecdb6465c4e916bd",
+    "committedAt": "2026-12-29T19:15:35Z"
   },
   "eips": [
     {
@@ -9453,7 +9453,7 @@
       "abstract": "This EIP introduces a new Simple Serialize (SSZ) type to represent unions with forward-compatible Merkleization: A given field is always assigned the same stable generalized index (gindex) across all type options.",
       "track": "verge",
       "trackSource": "override",
-      "blob": "526c513184d2bf8cb2397ad9474517fc751602f6"
+      "blob": "dd969a1c6d4b7402ca1648d169d1a3b90808b830"
     },
     {
       "eip": 8024,
@@ -13046,7 +13046,7 @@
       "abstract": "This EIP lets the consensus layer adopt post-quantum eXtended Merkle Signature Scheme (XMSS) signatures without proof aggregation. It builds on EIP-8530 and removes its attestation proofs. Instead, at most CORE_SIZE + ORBIT_SIZE validators attest in each epoch, and blocks carry their signatures directly. The core is made up of up to CORE_SIZE validators chosen by effective balance and is a…",
       "track": "merge",
       "trackSource": "rule",
-      "blob": "4b71f490904415efac5c3e2cbfb6a4aa0dd8d24e"
+      "blob": "d0344a88e897e602a999fe8a1acc93c0106247c2"
     },
     {
       "eip": 8560,
@@ -21325,7 +21325,7 @@
     },
     {
       "eip": 8016,
-      "blob": "526c513184d2bf8cb2397ad9474517fc751602f6",
+      "blob": "dd969a1c6d4b7402ca1648d169d1a3b90808b830",
       "title": "SSZ CompatibleUnion",
       "status": "Draft",
       "type": "Standards Track",
@@ -22442,7 +22442,7 @@
     },
     {
       "eip": 8558,
-      "blob": "4b71f490904415efac5c3e2cbfb6a4aa0dd8d24e",
+      "blob": "d0344a88e897e602a999fe8a1acc93c0106247c2",
       "title": "Post-Quantum Orbit Consensus",
       "status": "Draft",
       "type": "Standards Track",

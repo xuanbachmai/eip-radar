@@ -10,6 +10,14 @@
       "mandatory": true
     },
     {
+      "id": "https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727",
+      "at": "2026-12-29T00:00:00.000Z",
+      "kind": "announcement",
+      "source": "Ethereum Foundation",
+      "title": "Consensus Layer upgrade for January 7, 2027: temporarily pausing automatic attester slashings",
+      "url": "https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727"
+    },
+    {
       "id": "status-im/nimbus-eth2@v26.12.1",
       "at": "2026-12-27T18:50:17Z",
       "kind": "client",
