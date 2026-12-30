@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-29T20:05:45.227Z",
+  "generatedAt": "2026-12-30T06:44:09.509Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "29924da5c9bda1e8d953e63407aa260d551a6892",
-    "treeSha": "95405eee3e2fce4f2aca69d9ecdb6465c4e916bd",
-    "committedAt": "2026-12-29T19:15:35Z"
+    "commitSha": "b02c5f5f8915879a3fad6748505c53c9709d3742",
+    "treeSha": "d5b7874448687a8b214302ae083b43a0a4b8df19",
+    "committedAt": "2026-12-30T03:22:00Z"
   },
   "eips": [
     {
@@ -10461,6 +10461,10 @@
         {
           "name": "Thomas Thiery",
           "handle": "soispoke"
+        },
+        {
+          "name": "Etan Kissling",
+          "handle": "etan-status"
         }
       ],
       "status": "Draft",
@@ -10474,22 +10478,29 @@
         3529,
         3607,
         4844,
+        6493,
+        6780,
+        7495,
         7594,
         7702,
         7708,
         7778,
         7825,
         7851,
+        7916,
         7976,
         7997,
+        8016,
         8037,
+        8246,
+        8526,
         8565
       ],
       "discussionsTo": "https://ethereum-magicians.org/t/frame-transaction/27617",
       "abstract": "Adds a new transaction whose validity and gas payment can be defined abstractly. This is achieved by decomposing the transaction into a sequence of frames which are contract calls that validate the transaction, approve gas payment, and execute standard user operations.",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "02aa23432f244d3341b375e59474f892cb170f5c"
+      "blob": "57833ce06bad744c0636e0f9e3af735b1e01262a"
     },
     {
       "eip": 8142,
@@ -12814,7 +12825,7 @@
       "abstract": "This EIP adds an EIP-7685 request type and a predeploy contract with which the execution address in a validator's withdrawal credentials can commit 80 bytes of post-quantum (PQ) material for that validator. The consensus layer records the registered material. How it validates requests and records that material is specified in the consensus-specs repository. A second request type and predeploy…",
       "track": "merge",
       "trackSource": "rule",
-      "blob": "2a5790511900a26c70025350c2de8bc0d03e3875"
+      "blob": "0aa626bfba13e567164f650db66c2bfe8bb89697"
     },
     {
       "eip": 8488,
@@ -12984,15 +12995,14 @@
       "created": "2026-12-03",
       "requires": [
         7732,
-        8025,
-        8205,
+        8390,
         8483
       ],
       "discussionsTo": "https://ethereum-magicians.org/t/eip-8530-post-quantum-consensus-signatures/30592",
-      "abstract": "This EIP replaces the Boneh-Lynn-Shacham (BLS) signature scheme with the eXtended Merkle Signature Scheme (XMSS) for consensus signatures. XMSS is a hash-based signature scheme that is believed to be post-quantum secure. Because XMSS has no native aggregation, scalable transparent argument of knowledge (STARK) proofs replace aggregate signatures. Before the fork, validators and builders submit…",
+      "abstract": "This EIP replaces the Boneh-Lynn-Shacham (BLS) signature scheme with the eXtended Merkle Signature Scheme (XMSS) for consensus signatures. XMSS is a hash-based signature scheme that is believed to be post-quantum secure. Before the fork, validators and builders submit their XMSS keys through EIP-8483 post-quantum material registration. At the fork, those that registered switch to their XMSS keys…",
       "track": "splurge",
       "trackSource": "rule",
-      "blob": "3cd391bbf63ff7e0423c19c0d36d18d85082da50"
+      "blob": "acf066a94609d7b489e443c3232b5486582a8da6"
     },
     {
       "eip": 8538,
@@ -21671,7 +21681,7 @@
     },
     {
       "eip": 8141,
-      "blob": "02aa23432f244d3341b375e59474f892cb170f5c",
+      "blob": "57833ce06bad744c0636e0f9e3af735b1e01262a",
       "title": "Frame Transaction",
       "status": "Draft",
       "type": "Standards Track",
@@ -22370,7 +22380,7 @@
     },
     {
       "eip": 8483,
-      "blob": "2a5790511900a26c70025350c2de8bc0d03e3875",
+      "blob": "0aa626bfba13e567164f650db66c2bfe8bb89697",
       "title": "Post-Quantum Material Registration",
       "status": "Draft",
       "type": "Standards Track",
@@ -22426,7 +22436,7 @@
     },
     {
       "eip": 8530,
-      "blob": "3cd391bbf63ff7e0423c19c0d36d18d85082da50",
+      "blob": "acf066a94609d7b489e443c3232b5486582a8da6",
       "title": "Post-Quantum Consensus Signatures",
       "status": "Draft",
       "type": "Standards Track",
