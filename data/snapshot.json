@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-30T06:44:09.509Z",
+  "generatedAt": "2026-12-30T19:40:33.770Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "b02c5f5f8915879a3fad6748505c53c9709d3742",
-    "treeSha": "d5b7874448687a8b214302ae083b43a0a4b8df19",
-    "committedAt": "2026-12-30T03:22:00Z"
+    "commitSha": "7e9692c7af4ce1a83de5d62e9716bac94f24c732",
+    "treeSha": "c7197246468b42b2700bf87bc449263d6a18a725",
+    "committedAt": "2026-12-30T15:04:33Z"
   },
   "eips": [
     {
@@ -12153,7 +12153,7 @@
       "abstract": "This EIP introduces a new EVM opcode, TCREATE, where T stands for transient, providing an official, gas-efficient, and state-aware mechanism for deploying temporary contracts.",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "d524a188a3c8c4b36c37a11a58952af95645e8c1"
+      "blob": "33032ca27e3b33f056b03749ad8e2291745d4ce9"
     },
     {
       "eip": 8363,
@@ -13002,7 +13002,7 @@
       "abstract": "This EIP replaces the Boneh-Lynn-Shacham (BLS) signature scheme with the eXtended Merkle Signature Scheme (XMSS) for consensus signatures. XMSS is a hash-based signature scheme that is believed to be post-quantum secure. Before the fork, validators and builders submit their XMSS keys through EIP-8483 post-quantum material registration. At the fork, those that registered switch to their XMSS keys…",
       "track": "splurge",
       "trackSource": "rule",
-      "blob": "acf066a94609d7b489e443c3232b5486582a8da6"
+      "blob": "1a407acc653eb5b2d2b268d44017f5d769502311"
     },
     {
       "eip": 8538,
@@ -22134,7 +22134,7 @@
     },
     {
       "eip": 8360,
-      "blob": "d524a188a3c8c4b36c37a11a58952af95645e8c1",
+      "blob": "33032ca27e3b33f056b03749ad8e2291745d4ce9",
       "title": "TCREATE Opcode",
       "status": "Draft",
       "type": "Standards Track",
@@ -22436,7 +22436,7 @@
     },
     {
       "eip": 8530,
-      "blob": "acf066a94609d7b489e443c3232b5486582a8da6",
+      "blob": "1a407acc653eb5b2d2b268d44017f5d769502311",
       "title": "Post-Quantum Consensus Signatures",
       "status": "Draft",
       "type": "Standards Track",
