@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-30T19:40:33.770Z",
+  "generatedAt": "2026-12-31T19:57:07.894Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "7e9692c7af4ce1a83de5d62e9716bac94f24c732",
-    "treeSha": "c7197246468b42b2700bf87bc449263d6a18a725",
-    "committedAt": "2026-12-30T15:04:33Z"
+    "commitSha": "13161a65002e280aa3de6bf331b3dd32a3c25258",
+    "treeSha": "68d79b3d718acf4e9c8650f5a100b38875a5b9d9",
+    "committedAt": "2026-12-31T18:09:27Z"
   },
   "eips": [
     {
@@ -6736,7 +6736,7 @@
       "abstract": "This EIP defines the changes needed to adopt ProgressiveContainer from EIP-7495 and ProgressiveList from EIP-7916 in consensus data structures. Only merkleization changes; serialization of affected types is unchanged.",
       "track": "verge",
       "trackSource": "override",
-      "blob": "f2bd022768aceab036dac0291f8d4ace323aa147"
+      "blob": "e05509334f32e481477d6f2a3cff842762192ea9"
     },
     {
       "eip": 7691,
@@ -10666,7 +10666,7 @@
       "abstract": "This EIP modifies the ecRecover precompile at address 0x0000000000000000000000000000000000000001 to apply the EIP-3607 account-code restriction, except for delegation indicators specified by EIP-7702. After performing ECDSA public key recovery, the precompile returns the recovered address only if its current raw account code is empty, or exactly an EIP-7702 delegation indicator. Otherwise, it…",
       "track": "splurge",
       "trackSource": "override",
-      "blob": "7579d18427a0419ca8e570b1cba7ea2ee86bec7b"
+      "blob": "d4bcf5155750592ba4b62d7e290a4aa1a03e5cee"
     },
     {
       "eip": 8163,
@@ -12402,8 +12402,8 @@
     },
     {
       "eip": 8394,
-      "title": "Post-quantum-ready deposit contract",
-      "description": "Predeploy fixed-size post-quantum validator deposit request contract on the EIP-7685 request bus",
+      "title": "Post-Quantum Deposit System Contract",
+      "description": "System contracts for post-quantum validator and builder deposits",
       "authors": [
         {
           "name": "Kevaundray Wedderburn",
@@ -12412,6 +12412,10 @@
         {
           "name": "Tom Wambsgans",
           "handle": "tomWambsgans"
+        },
+        {
+          "name": "Francesco Risitano",
+          "handle": "frisitano"
         }
       ],
       "status": "Draft",
@@ -12419,19 +12423,14 @@
       "category": "Core",
       "created": "2026-08-23",
       "requires": [
-        1559,
-        6110,
-        7002,
-        7251,
         7685,
-        7997,
         8483
       ],
       "discussionsTo": "https://ethereum-magicians.org/t/pq-deposit/30728",
-      "abstract": "This EIP introduces a post-quantum validator deposit predeploy contract and a corresponding EIP-7685 request type. Initial deposits carry a lean eXtended Merkle Signature Scheme (leanXMSS) public key, credential metadata (intended for verifiable random function (VRF) data, as in EIP-8483), withdrawal credentials, an amount, and a leanXMSS proof of possession that the contract verifies and…",
+      "abstract": "This EIP introduces a registry-backed execution-layer (EL) system contract for post-quantum validator and builder deposits and top-ups. A validator operator can preregister a configuration for a separate funder to finalize. The EL forwards four funding request types to the consensus layer (CL).",
       "track": "merge",
       "trackSource": "rule",
-      "blob": "8e0a46304ca458a0702264085f9a6705ff457163"
+      "blob": "c66d2c0626762d26ca69f30c6c73631955d90045"
     },
     {
       "eip": 8397,
@@ -12486,7 +12485,7 @@
       "abstract": "Before activation, owners can keep their address and migrate to quantum-resistant wallet code through an ECDSA-disabled delegation under EIP-7851. Once the retirement rules take effect, clients reject transactions carrying protocol-validated secp256k1 signatures and remove the ecRecover precompile. An owner who missed migration can use a hash-based zero-knowledge proof of the wallet seed to set…",
       "track": "verge",
       "trackSource": "rule",
-      "blob": "52d4342f79a6251d6ff7d2e4b42479a6df0fd1b7"
+      "blob": "9e5ec2c8c1b621e99b810696cfb746580e62ecfd"
     },
     {
       "eip": 8430,
@@ -12825,7 +12824,7 @@
       "abstract": "This EIP adds an EIP-7685 request type and a predeploy contract with which the execution address in a validator's withdrawal credentials can commit 80 bytes of post-quantum (PQ) material for that validator. The consensus layer records the registered material. How it validates requests and records that material is specified in the consensus-specs repository. A second request type and predeploy…",
       "track": "merge",
       "trackSource": "rule",
-      "blob": "0aa626bfba13e567164f650db66c2bfe8bb89697"
+      "blob": "26d8e0525107e538c961199167744e25643ed84e"
     },
     {
       "eip": 8488,
@@ -20402,7 +20401,7 @@
     },
     {
       "eip": 7688,
-      "blob": "f2bd022768aceab036dac0291f8d4ace323aa147",
+      "blob": "e05509334f32e481477d6f2a3cff842762192ea9",
       "title": "Forward Compatible Consensus Data Structures",
       "status": "Last Call",
       "type": "Standards Track",
@@ -21721,7 +21720,7 @@
     },
     {
       "eip": 8151,
-      "blob": "7579d18427a0419ca8e570b1cba7ea2ee86bec7b",
+      "blob": "d4bcf5155750592ba4b62d7e290a4aa1a03e5cee",
       "title": "Account Code Restricted ecRecover",
       "status": "Draft",
       "type": "Standards Track",
@@ -22237,8 +22236,8 @@
     },
     {
       "eip": 8394,
-      "blob": "8e0a46304ca458a0702264085f9a6705ff457163",
-      "title": "Post-quantum-ready deposit contract",
+      "blob": "c66d2c0626762d26ca69f30c6c73631955d90045",
+      "title": "Post-Quantum Deposit System Contract",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Core"
@@ -22269,7 +22268,7 @@
     },
     {
       "eip": 8425,
-      "blob": "52d4342f79a6251d6ff7d2e4b42479a6df0fd1b7",
+      "blob": "9e5ec2c8c1b621e99b810696cfb746580e62ecfd",
       "title": "secp256k1 Retirement and Account Recovery",
       "status": "Draft",
       "type": "Standards Track",
@@ -22380,7 +22379,7 @@
     },
     {
       "eip": 8483,
-      "blob": "0aa626bfba13e567164f650db66c2bfe8bb89697",
+      "blob": "26d8e0525107e538c961199167744e25643ed84e",
       "title": "Post-Quantum Material Registration",
       "status": "Draft",
       "type": "Standards Track",
