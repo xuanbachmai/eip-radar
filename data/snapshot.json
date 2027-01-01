@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2026-12-31T19:57:07.894Z",
+  "generatedAt": "2027-01-01T19:58:18.995Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "13161a65002e280aa3de6bf331b3dd32a3c25258",
-    "treeSha": "68d79b3d718acf4e9c8650f5a100b38875a5b9d9",
-    "committedAt": "2026-12-31T18:09:27Z"
+    "commitSha": "77f1e2641eb80daf0f9ad8847565cd190bbc83d4",
+    "treeSha": "c016186d5c7afddd4fe5ca1e3a574d43ee399c01",
+    "committedAt": "2027-01-01T17:54:52Z"
   },
   "eips": [
     {
@@ -12416,6 +12416,10 @@
         {
           "name": "Francesco Risitano",
           "handle": "frisitano"
+        },
+        {
+          "name": "Ignacio Hagopian",
+          "handle": "jsign"
         }
       ],
       "status": "Draft",
@@ -12427,10 +12431,10 @@
         8483
       ],
       "discussionsTo": "https://ethereum-magicians.org/t/pq-deposit/30728",
-      "abstract": "This EIP introduces a registry-backed execution-layer (EL) system contract for post-quantum validator and builder deposits and top-ups. A validator operator can preregister a configuration for a separate funder to finalize. The EL forwards four funding request types to the consensus layer (CL).",
+      "abstract": "This EIP introduces a registry-backed execution-layer (EL) system contract for post-quantum validator and builder deposits and top-ups. A validator operator can preregister a configuration for a separate funder to finalize. The EL forwards deposits and top-ups to the consensus layer (CL) using one execution request type for validators and one for builders.",
       "track": "merge",
       "trackSource": "rule",
-      "blob": "c66d2c0626762d26ca69f30c6c73631955d90045"
+      "blob": "3c4aa9a42014e9be175784346b41907af95918a5"
     },
     {
       "eip": 8397,
@@ -22236,7 +22240,7 @@
     },
     {
       "eip": 8394,
-      "blob": "c66d2c0626762d26ca69f30c6c73631955d90045",
+      "blob": "3c4aa9a42014e9be175784346b41907af95918a5",
       "title": "Post-Quantum Deposit System Contract",
       "status": "Draft",
       "type": "Standards Track",
