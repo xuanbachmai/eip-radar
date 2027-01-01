@@ -1899,14 +1899,6 @@
       "severity": "high",
       "introduced": "0.8.28",
       "fixed": "0.8.34"
-    },
-    {
-      "id": "SOL-2025-1",
-      "name": "LostStorageArrayWriteOnSlotOverflow",
-      "summary": "Operations that involve clearing or copying from arrays that straddle the end of storage could result in silent data retention.",
-      "severity": "low",
-      "introduced": "0.1.0",
-      "fixed": "0.8.32"
     }
   ],
   "calls": [
