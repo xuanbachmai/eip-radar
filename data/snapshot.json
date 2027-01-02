@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "parserVersion": 2,
-  "generatedAt": "2027-01-01T19:58:18.995Z",
+  "generatedAt": "2027-01-02T06:40:34.223Z",
   "source": {
     "repo": "ethereum/EIPs",
     "branch": "master",
-    "commitSha": "77f1e2641eb80daf0f9ad8847565cd190bbc83d4",
-    "treeSha": "c016186d5c7afddd4fe5ca1e3a574d43ee399c01",
-    "committedAt": "2027-01-01T17:54:52Z"
+    "commitSha": "052f084ebe44492b87fe912043768dab98860df1",
+    "treeSha": "cf7fd0e92421b666df37184dd80ed87ac7380a02",
+    "committedAt": "2027-01-02T01:22:08Z"
   },
   "eips": [
     {
@@ -12434,7 +12434,7 @@
       "abstract": "This EIP introduces a registry-backed execution-layer (EL) system contract for post-quantum validator and builder deposits and top-ups. A validator operator can preregister a configuration for a separate funder to finalize. The EL forwards deposits and top-ups to the consensus layer (CL) using one execution request type for validators and one for builders.",
       "track": "merge",
       "trackSource": "rule",
-      "blob": "3c4aa9a42014e9be175784346b41907af95918a5"
+      "blob": "04f61ffe80634ed22e35d05b812ec06ce5824869"
     },
     {
       "eip": 8397,
@@ -22240,7 +22240,7 @@
     },
     {
       "eip": 8394,
-      "blob": "3c4aa9a42014e9be175784346b41907af95918a5",
+      "blob": "04f61ffe80634ed22e35d05b812ec06ce5824869",
       "title": "Post-Quantum Deposit System Contract",
       "status": "Draft",
       "type": "Standards Track",
